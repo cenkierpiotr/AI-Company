@@ -1,0 +1,10 @@
+# W52 Task 4: cykliczny przeglad aktywa. Agent przygotowuje liste przegladow do wykonania; odnotowanie wykonania to czynnosc czlowieka.
+id: 00000000-0000-4000-8000-000000095410
+name: maintenance-inspection
+trigger:
+  event_type: evt.inspection.due
+steps:
+  - id: prepare_inspection
+    kind: assign_task
+    agent: maintenance-planner
+    task_type: maintenance.prepare_inspection

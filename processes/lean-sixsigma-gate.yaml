@@ -1,0 +1,14 @@
+# W49 lean-sixsigma: bramka fazy DMAIC. Analityk proponuje przejscie; decyzja zawsze czlowiek (intent.lean_sixsigma.gate_approval).
+id: 00000000-0000-4000-8000-000000004955
+name: lean-sixsigma-gate
+trigger:
+  event_type: evt.lean_sixsigma.gate_proposed
+steps:
+  - id: gate_review
+    kind: assign_task
+    agent: lean-sixsigma-dmaic-analyst
+    task_type: lean_sixsigma.review_gate
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.lean_sixsigma.gate_approval

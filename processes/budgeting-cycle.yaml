@@ -1,0 +1,18 @@
+# W50 Task 3: cykl budzetowy. Agent przygotowuje plan, forecast i alerty odchylen; zatwierdzenie budzetu zawsze przez czlowieka (intent.budgeting.approve).
+id: 00000000-0000-4000-8000-000000000711
+name: budgeting-cycle
+trigger:
+  event_type: evt.budgeting.year.opened
+steps:
+  - id: draft_budget
+    kind: assign_task
+    agent: budgeting-analyst
+    task_type: budgeting.draft_budget
+  - id: forecast
+    kind: assign_task
+    agent: budgeting-analyst
+    task_type: budgeting.compute_forecast
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.budgeting.approve

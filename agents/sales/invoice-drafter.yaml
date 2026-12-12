@@ -1,0 +1,17 @@
+api_version: v1alpha1
+name: invoice-drafter
+role: Szkice faktur sprzedazowych i korekt z zamowien i ofert CRM; wystawienie, korekta i wysylka do KSeF tylko po zatwierdzeniu czlowieka
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-000000000f71
+tools:
+  - query_domain
+  - propose_intent
+  - request_approval
+  - record_kpi_metric
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  payment: critical
+  untrusted: attention
+  routine: routine

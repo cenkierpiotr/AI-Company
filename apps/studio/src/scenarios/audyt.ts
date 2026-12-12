@@ -1,0 +1,45 @@
+import type { Scenario } from '../engine/types';
+
+// Scenariusz: audytor zewnętrzny sprawdza łańcuch audytu (kod w core istnieje).
+const audyt: Scenario = {
+  id: 'audyt',
+  title: 'Audyt zewnętrzny: każda decyzja ma ślad',
+  durationMs: 34000,
+  agents: [
+    { id: 'kamil', name: 'Agent Compliance Kamil', role: 'compliance', emoji: '🛡️' },
+    { id: 'ola', name: 'Agent Księgowości Ola', role: 'ksiegowosc', emoji: '🧾' },
+    { id: 'it', name: 'Agent IT Iwo', role: 'it', emoji: '🗄️' },
+    { id: 'marta', name: 'Marta Wrona', role: 'zarzad', emoji: '👩‍💼' },
+    { id: 'audytor', name: 'Audytor Zewnętrzny', role: 'audytor', emoji: '🕵️' },
+  ],
+  events: [
+    { t: 0, type: 'caption', text: 'Lumera: audytor zewnętrzny prosi o dowody na decyzje agentów' },
+    { t: 300, type: 'metric', key: 'wnioski', value: 0 },
+    { t: 300, type: 'metric', key: 'dowody', value: 0 },
+    { t: 900, type: 'message', from: 'audytor', to: 'marta', channel: 'email', text: 'Proszę o dowody zatwierdzeń płatności z ostatniego kwartału i o wykaz kto co zatwierdził.' },
+    { t: 1200, type: 'metric', key: 'wnioski', value: 1 },
+    { t: 2300, type: 'message', from: 'marta', to: 'kamil', channel: 'human', text: 'Kamil, przygotuj pakiet dowodów dla audytora.' },
+    { t: 3500, type: 'status', agent: 'kamil', status: 'working', note: 'Zbieram dzienniki zatwierdzeń' },
+    { t: 4300, type: 'tool', agent: 'kamil', tool: 'audyt.eksport_zatwierdzen', args: 'kwartal="ostatni"', result: 'Zebrano wszystkie zatwierdzenia z podpisem czasowym', durationMs: 2000 },
+    { t: 6500, type: 'metric', key: 'dowody', value: 1 },
+    { t: 6800, type: 'message', from: 'kamil', to: 'it', channel: 'nats', text: 'Iwo, zweryfikuj spójność łańcucha dziennika audytu przed wydaniem.' },
+    { t: 7600, type: 'status', agent: 'it', status: 'working', note: 'Weryfikuję łańcuch dziennika' },
+    { t: 8400, type: 'tool', agent: 'it', tool: 'audyt.zweryfikuj_lancuch', args: 'zakres="kwartal"', result: 'Łańcuch spójny, brak modyfikacji wpisów', durationMs: 2200 },
+    { t: 10800, type: 'caption', text: 'Dziennik audytu jest łańcuchem, zmiana wpisu wychodzi na jaw' },
+    { t: 11000, type: 'message', from: 'it', to: 'kamil', channel: 'nats', text: 'Łańcuch spójny, można wydawać.' },
+    { t: 12200, type: 'message', from: 'kamil', to: 'ola', channel: 'nats', text: 'Ola, dołącz dokumenty księgowe dla zatwierdzonych płatności.' },
+    { t: 13000, type: 'tool', agent: 'ola', tool: 'ksiegi.dokumenty_do_audytu', args: 'platnosci=zatwierdzone', result: 'Dołączono dokumenty źródłowe', durationMs: 1800 },
+    { t: 15000, type: 'metric', key: 'dowody', value: 2 },
+    { t: 15500, type: 'status', agent: 'kamil', status: 'working', note: 'Składam pakiet dowodów' },
+    { t: 16300, type: 'draft', agent: 'kamil', title: 'Pakiet dowodów dla audytora', typingMsPerChar: 22, body: 'Zakres: płatności zatwierdzone w ostatnim kwartale.\nDla każdej: kto zatwierdził, kiedy, na jakich dokumentach.\nŁańcuch dziennika audytu zweryfikowany.\nBrak płatności bez zatwierdzenia dwóch osób.' },
+    { t: 22500, type: 'status', agent: 'kamil', status: 'waiting_human', note: 'Pakiet czeka na zgodę zarządu' },
+    { t: 22700, type: 'message', from: 'kamil', to: 'marta', channel: 'sms', text: 'Marta, pakiet dowodów gotowy. Czy wydać audytorowi?' },
+    { t: 25000, type: 'message', from: 'marta', to: 'kamil', channel: 'human', text: 'Wydaj, zakres się zgadza.' },
+    { t: 26500, type: 'approval', agent: 'kamil', human: 'Marta Wrona', decision: 'approved', note: 'Wydanie pakietu' },
+    { t: 27200, type: 'message', from: 'kamil', to: 'audytor', channel: 'email', text: 'W załączeniu pakiet dowodów wraz z potwierdzeniem spójności dziennika audytu.' },
+    { t: 29000, type: 'message', from: 'audytor', to: 'kamil', channel: 'email', text: 'Dziękuję, dowody wystarczające. Zamykam ten obszar.' },
+    { t: 30000, type: 'status', agent: 'kamil', status: 'done', note: 'Audyt obszaru zamknięty' },
+    { t: 31500, type: 'caption', text: 'AI Company OS: audyt bez gorączki, bo każdy ślad jest od razu' },
+  ],
+};
+export default audyt;

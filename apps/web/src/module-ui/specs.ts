@@ -1,0 +1,20 @@
+import type { ModuleSpec } from './model';
+import { ismsSpec } from '../isms/spec';
+import { qmsSpec } from '../qms/spec';
+import { itsmSpec } from '../itsm/spec';
+import { bhpEsgSpec } from '../bhp-esg/spec';
+import { policiesSpec } from '../policies/spec';
+import { insuranceSpec } from '../insurance/spec';
+import { riskSpec } from '../risk/spec';
+import { internalAuditSpec } from '../internal-audit/spec';
+import { controlsSpec } from '../controls/spec';
+import { boardSpec } from '../board/spec';
+import { strategySpec } from '../strategy/spec';
+import { investorRelationsSpec } from '../investor-relations/spec';
+import { prCommsSpec } from '../pr-comms/spec';
+import { legalSpec } from '../legal/spec';
+import { authoritiesSpec } from '../authorities/spec';
+import { groupSpec } from '../group/spec';
+import { biSpec } from '../bi/spec';
+
+export const ZGODNOSC_ZARZAD_SPECS: readonly ModuleSpec[] = [ismsSpec, qmsSpec, itsmSpec, bhpEsgSpec, policiesSpec, insuranceSpec, riskSpec, internalAuditSpec, controlsSpec, boardSpec, strategySpec, investorRelationsSpec, prCommsSpec, legalSpec, authoritiesSpec, groupSpec, biSpec];

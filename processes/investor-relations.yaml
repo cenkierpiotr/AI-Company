@@ -1,0 +1,18 @@
+# W53 Task 3: komunikat dla inwestorow. Agent przygotowuje szkic; publikacja zawsze przez decyzje czlowieka (intent.ir.publish).
+id: 00000000-0000-4000-8000-000000005304
+name: investor-relations
+trigger:
+  event_type: evt.ir.announcement_requested
+steps:
+  - id: calendar
+    kind: assign_task
+    agent: ir-calendar-keeper
+    task_type: ir.check_calendar
+  - id: draft
+    kind: assign_task
+    agent: ir-drafter
+    task_type: ir.draft_announcement
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.ir.publish

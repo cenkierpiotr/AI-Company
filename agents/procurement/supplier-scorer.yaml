@@ -1,0 +1,15 @@
+api_version: v1alpha1
+name: supplier-scorer
+role: Okresowa ocena dostawcow (terminowosc, jakosc) i ostrzezenia o wygasajacych umowach
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-000000095212
+tools:
+  - query_domain
+  - propose_intent
+  - record_kpi_metric
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  untrusted: attention
+  routine: routine

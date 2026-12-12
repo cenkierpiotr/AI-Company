@@ -1,0 +1,18 @@
+# W53 B+R: zgloszenie patentowe. Agent przygotowuje szkic; zlozenie w urzedzie zawsze przez decyzje czlowieka (intent.rnd.patent_filing).
+id: 00000000-0000-4000-8000-000000005320
+name: rd-patent-filing
+trigger:
+  event_type: evt.rnd.patent_filing_requested
+steps:
+  - id: project
+    kind: assign_task
+    agent: rd-project-keeper
+    task_type: rnd.check_project
+  - id: draft
+    kind: assign_task
+    agent: rd-patent-drafter
+    task_type: rnd.draft_patent_filing
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.rnd.patent_filing

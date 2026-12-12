@@ -1,0 +1,15 @@
+id: manufacturing
+label: "Produkcja"
+description: "Zakład produkcyjny z łańcuchem dostaw, zakupami surowców, jakością i zgodnością wyrobów."
+min_profile: medium
+departments: [finance, p2p, compliance, audit, it, sales, support, hr, collections, logistics, authorities]
+processes: [p2p, sales-lead, support-ticket, hr-recruitment, collections, logistics-fulfilment, authority-filing]
+agent_roles: [ai-finance, ai-p2p, ai-compliance, ai-audit, ai-it, ai-sales, ai-support, ai-hr, ai-collections, ai-logistics, ai-authorities]
+compliance: [rodo, ai_act, ksef, jpk_vat, bhp, kodeks_pracy, ce_reach, iso_9001]
+flags:
+  PROCUREMENT_ENABLED: true
+  LOGISTICS_ENABLED: true
+  HR_ENABLED: true
+  RISK_ENABLED: true
+  LEDGER_ENABLED: true
+  ERP_IMPORT_ENABLED: true

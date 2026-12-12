@@ -1,0 +1,14 @@
+# W2: dobor i zastosowanie pakietu branzowego. Agent tylko proponuje; zastosowanie przez decyzje czlowieka (intent.industry.apply).
+id: 00000000-0000-4000-8000-000000006201
+name: industry-apply
+trigger:
+  event_type: evt.industry.selection_requested
+steps:
+  - id: propose
+    kind: assign_task
+    agent: industry-advisor
+    task_type: industry.propose_pack
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.industry.apply

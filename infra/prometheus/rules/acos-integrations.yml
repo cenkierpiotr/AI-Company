@@ -1,0 +1,73 @@
+# I-07: alerty integracji (KSeF, ERP, telefonia). Metryki: apps/core/src/metrics (GET /metrics, Bearer ACOS_METRICS_TOKEN).
+# Okno pracy eksportu: 07:00-18:30 Europe/Warsaw. hour() w Prometheusie jest UTC, wiec 06:00-17:00 UTC pokrywa CET i CEST z zapasem.
+groups:
+  - name: acos-ksef
+    rules:
+      - alert: KsefExportErrors
+        expr: sum(increase(ksef_export_errors_total{code!="RATE_LIMITED"}[30m])) > 0
+        for: 5m
+        labels: { severity: warning, component: ksef }
+        annotations:
+          summary: "Bledy eksportu KSeF"
+          description: "Eksport KSeF konczy sie bledem (kod w etykiecie code). Runbook: docs/runbooks/ksef-erp.md"
+      - alert: KsefExportRateLimited
+        expr: sum(increase(ksef_export_errors_total{code="RATE_LIMITED"}[30m])) > 0
+        for: 5m
+        labels: { severity: warning, component: ksef }
+        annotations:
+          summary: "KSeF zwraca HTTP 429"
+          description: "Limit zapytan KSeF przekroczony. Runbook: docs/runbooks/ksef-erp.md"
+      - alert: KsefExportNoSuccessInWorkWindow
+        expr: >-
+          (time() - ksef_export_last_success_timestamp_seconds) > 4 * 3600
+          and on() (hour() >= 6 and hour() < 17 and day_of_week() > 0 and day_of_week() < 6)
+        for: 15m
+        labels: { severity: critical, component: ksef }
+        annotations:
+          summary: "Brak udanego eksportu KSeF od ponad 4 godzin w oknie pracy"
+          description: "Ostatni sukces ponad 4 h temu (dni robocze, okno pracy). Runbook: docs/runbooks/ksef-erp.md"
+  - name: acos-erp
+    rules:
+      - alert: ErpImportErrors
+        expr: sum(increase(erp_import_errors_total[30m])) > 0
+        for: 5m
+        labels: { severity: warning, component: erp }
+        annotations:
+          summary: "Bledy importu ERP"
+          description: "Import z ERP konczy sie bledem (powod w etykiecie reason). Runbook: docs/runbooks/ksef-erp.md"
+      - alert: ErpImportNoSuccessInWorkWindow
+        expr: >-
+          (time() - erp_import_last_success_timestamp_seconds) > 6 * 3600
+          and on() (hour() >= 6 and hour() < 17 and day_of_week() > 0 and day_of_week() < 6)
+        for: 15m
+        labels: { severity: critical, component: erp }
+        annotations:
+          summary: "Brak udanego importu ERP od ponad 6 godzin w oknie pracy"
+          description: "Runbook: docs/runbooks/ksef-erp.md"
+  - name: acos-telephony
+    rules:
+      - alert: TelephonySendErrors
+        expr: sum by (channel, provider) (increase(telephony_send_errors_total[15m])) > 5
+        for: 5m
+        labels: { severity: warning, component: telephony }
+        annotations:
+          summary: "Bledy wysylki telefonii (kanal {{ $labels.channel }})"
+          description: "Wiecej niz 5 bledow wysylki w 15 min. Runbook: docs/runbooks/telephony.md"
+      - alert: TelephonySendErrorRatioHigh
+        expr: >-
+          sum by (channel) (increase(telephony_send_errors_total[30m]))
+          / clamp_min(sum by (channel) (increase(telephony_sent_total[30m])) + sum by (channel) (increase(telephony_send_errors_total[30m])), 1) > 0.3
+        for: 10m
+        labels: { severity: critical, component: telephony }
+        annotations:
+          summary: "Ponad 30% wysylek telefonii konczy sie bledem (kanal {{ $labels.channel }})"
+          description: "Runbook: docs/runbooks/telephony.md"
+      - alert: TelephonyNoDlr
+        expr: >-
+          sum by (provider) (increase(telephony_sent_total{channel=~"sms-.*"}[1h])) > 5
+          and on (provider) sum by (provider) (increase(telephony_dlr_total[1h])) == 0
+        for: 15m
+        labels: { severity: critical, component: telephony }
+        annotations:
+          summary: "Brak DLR mimo wysylek SMS (dostawca {{ $labels.provider }})"
+          description: "Wysylki rosna, a raporty dostarczenia nie wracaja. Runbook: docs/runbooks/telephony.md"

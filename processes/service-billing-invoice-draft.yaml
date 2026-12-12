@@ -1,0 +1,14 @@
+# W49 service-billing: szkic faktury z rozliczenia T&M. Agent przygotowuje szkic (tryb draft, ADR-0023); zatwierdzenie zawsze czlowiek (intent.service_billing.invoice_draft_approval).
+id: 00000000-0000-4000-8000-000000004953
+name: service-billing-invoice-draft
+trigger:
+  event_type: evt.service_billing.period_closed
+steps:
+  - id: prepare_draft
+    kind: assign_task
+    agent: service-billing-drafter
+    task_type: service_billing.prepare_draft
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.service_billing.invoice_draft_approval

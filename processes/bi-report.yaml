@@ -1,0 +1,18 @@
+# W53 Task 53: raport BI. Agent odswieza metryki i przygotowuje szkic; rozeslanie/publikacja zawsze przez decyzje czlowieka (intent.bi.report_publish).
+id: 00000000-0000-4000-8000-000000005330
+name: bi-report
+trigger:
+  event_type: evt.bi.report_requested
+steps:
+  - id: metrics
+    kind: assign_task
+    agent: bi-metrics-keeper
+    task_type: bi.refresh_metrics
+  - id: draft
+    kind: assign_task
+    agent: bi-report-drafter
+    task_type: bi.draft_report
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.bi.report_publish

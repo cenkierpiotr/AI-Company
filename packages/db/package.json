@@ -1,0 +1,27 @@
+{
+  "name": "@acos/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "migrate": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@acos/contracts": "workspace:*",
+    "@acos/crypto": "workspace:*",
+    "postgres": "^4.1.1"
+  },
+  "files": [
+    "dist",
+    "migrations"
+  ]
+}

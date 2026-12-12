@@ -1,0 +1,26 @@
+{
+  "name": "@acos/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "e2e:server": "node --experimental-strip-types e2e/server.ts",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@acos/contracts": "workspace:*",
+    "motion": "^15.0.2",
+    "next": "16.4.6",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
+  },
+  "devDependencies": {
+    "@acos/core": "workspace:*",
+    "@acos/testing": "workspace:*",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0"
+  }
+}

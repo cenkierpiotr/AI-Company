@@ -1,0 +1,14 @@
+# W53 Task 7: rozliczenie wewnatrzgrupowe. Agent przygotowuje szkic; zatwierdzenie zawsze przez czlowieka (intent.group.settle).
+id: 00000000-0000-4000-8000-000000005306
+name: group-settlement
+trigger:
+  event_type: evt.group.settlement_requested
+steps:
+  - id: draft
+    kind: assign_task
+    agent: group-settlement-drafter
+    task_type: group.draft_settlement
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.group.settle

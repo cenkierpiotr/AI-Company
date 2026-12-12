@@ -1,0 +1,13 @@
+api_version: v1alpha1
+name: p2p-matcher
+role: Dopasowanie 3-way faktury do zamowienia i przyjecia
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-0000000000b3
+tools:
+  - query_domain
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  untrusted: attention
+  routine: routine

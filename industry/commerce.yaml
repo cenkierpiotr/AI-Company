@@ -1,0 +1,14 @@
+id: commerce
+label: "Handel i e-commerce"
+description: "Sprzedaż towarów online i stacjonarnie z magazynem, zwrotami i fakturowaniem KSeF."
+min_profile: small
+departments: [finance, p2p, compliance, audit, sales, support, marketing, collections, logistics, authorities]
+processes: [p2p, sales-lead, support-ticket, marketing-campaign, collections, logistics-fulfilment, authority-filing]
+agent_roles: [ai-finance, ai-p2p, ai-compliance, ai-audit, ai-sales, ai-support, ai-marketing, ai-collections, ai-logistics, ai-authorities]
+compliance: [rodo, ai_act, ksef, jpk_vat]
+flags:
+  LOGISTICS_ENABLED: true
+  SUPPORT_ENABLED: true
+  LEDGER_ENABLED: true
+  ERP_IMPORT_ENABLED: true
+  AUTHORITIES_ENABLED: true

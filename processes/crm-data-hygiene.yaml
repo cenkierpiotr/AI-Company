@@ -1,0 +1,14 @@
+# W2: przeglad higieny danych CRM (duplikaty, zgody). Agent tylko proponuje; scalenie i usuniecie danych przez czlowieka.
+id: 00000000-0000-4000-8000-000000006101
+name: crm-data-hygiene
+trigger:
+  event_type: evt.crm.hygiene_requested
+steps:
+  - id: review
+    kind: assign_task
+    agent: crm-hygiene-agent
+    task_type: crm.review_data_quality
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.crm.apply_cleanup

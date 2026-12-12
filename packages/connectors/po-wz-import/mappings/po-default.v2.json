@@ -1,0 +1,16 @@
+{
+  "name": "po-default",
+  "version": 2,
+  "kind": "purchase_orders",
+  "format": { "delimiter": "auto", "encoding": "auto", "decimalSeparator": ".", "dateFormat": "YYYY-MM-DD" },
+  "columns": {
+    "poNumber": "nr_zamowienia",
+    "lineNo": "line_no",
+    "sku": "sku",
+    "qty": "qty",
+    "unit": "unit",
+    "unitPrice": "unit_price",
+    "orderDate": "order_date",
+    "supplierNip": "supplier_nip"
+  }
+}

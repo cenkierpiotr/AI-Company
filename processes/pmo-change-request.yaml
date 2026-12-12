@@ -1,0 +1,14 @@
+# W49 Task 6: proces zmiany w projekcie. Analiza wplywu to rekomendacja; decyzja o zmianie zawsze czlowiek (intent.pmo.change_decision).
+id: 00000000-0000-4000-8000-000000004921
+name: pmo-change-request
+trigger:
+  event_type: evt.pmo.change_submitted
+steps:
+  - id: impact_analysis
+    kind: assign_task
+    agent: pmo-change-analyst
+    task_type: pmo.analyze_change
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.pmo.change_decision

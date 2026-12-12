@@ -1,0 +1,16 @@
+api_version: v1alpha1
+name: ledger-bank-reconciler
+role: Import wyciagow bankowych (odczyt, tryb draft) i dopasowanie do rozrachunkow jako szkice zapisow
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-000000000ea2
+tools:
+  - query_domain
+  - propose_intent
+  - request_approval
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  payment: critical
+  untrusted: attention
+  routine: routine

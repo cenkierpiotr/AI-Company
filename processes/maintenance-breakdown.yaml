@@ -1,0 +1,14 @@
+# W52 Task 4: awaria i zlecenie serwisowe. Przestoj aktywa tylko po decyzji czlowieka (intent.maintenance.downtime).
+id: 00000000-0000-4000-8000-000000095412
+name: maintenance-breakdown
+trigger:
+  event_type: evt.maintenance_order.reported
+steps:
+  - id: assess
+    kind: assign_task
+    agent: maintenance-planner
+    task_type: maintenance.assess
+  - id: downtime_approval
+    kind: approval
+    zone: critical
+    intent_type: intent.maintenance.downtime

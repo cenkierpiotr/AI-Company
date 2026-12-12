@@ -1,0 +1,19 @@
+# W52 Task 1-2: zakupy od zapotrzebowania do zamowienia. Zamowienie u dostawcy dopiero po decyzji czlowieka (intent.procurement.order).
+# Po dostawie fakture obsluguje proces p2p (numer zamowienia = po_ref).
+id: 00000000-0000-4000-8000-000000095210
+name: purchase-to-order
+trigger:
+  event_type: evt.requisition.approved
+steps:
+  - id: prepare_rfq
+    kind: assign_task
+    agent: rfq-agent
+    task_type: procurement.prepare_rfq
+  - id: score_suppliers
+    kind: assign_task
+    agent: supplier-scorer
+    task_type: procurement.score_suppliers
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.procurement.order

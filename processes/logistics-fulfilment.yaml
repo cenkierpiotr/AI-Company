@@ -1,0 +1,18 @@
+# W47: realizacja zamowienia w logistyce. Zlecenie odbioru u przewoznika dopiero po decyzji czlowieka (intent.logistics.pickup).
+id: 00000000-0000-4000-8000-0000000000d2
+name: logistics-fulfilment
+trigger:
+  event_type: evt.order.confirmed
+steps:
+  - id: reserve_stock
+    kind: assign_task
+    agent: warehouse-agent
+    task_type: logistics.reserve_stock
+  - id: prepare_shipment
+    kind: assign_task
+    agent: carrier-liaison
+    task_type: logistics.prepare_shipment
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.logistics.pickup

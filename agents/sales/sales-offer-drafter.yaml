@@ -1,0 +1,15 @@
+api_version: v1alpha1
+name: sales-offer-drafter
+role: Szkic oferty do zatwierdzenia przez czlowieka (wysylka tylko przez bramke email-out w trybie draft)
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-0000000000d3
+tools:
+  - query_domain
+  - propose_intent
+  - request_approval
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  untrusted: attention
+  routine: routine

@@ -1,0 +1,18 @@
+# W50 Task 1-2: proces oceny ryzyka (ISO 31000). Agent ocenia i proponuje; akceptacja ryzyka zawsze przez czlowieka (intent.risk.accept).
+id: 00000000-0000-4000-8000-000000000352
+name: risk-assessment
+trigger:
+  event_type: evt.risk.registered
+steps:
+  - id: assess
+    kind: assign_task
+    agent: risk-analyst
+    task_type: risk.assess
+  - id: link_context
+    kind: assign_task
+    agent: risk-analyst
+    task_type: risk.link_context
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.risk.accept

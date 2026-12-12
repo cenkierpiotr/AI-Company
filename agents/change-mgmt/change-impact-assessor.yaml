@@ -1,0 +1,15 @@
+api_version: v1alpha1
+name: change-mgmt-impact-assessor
+role: Ocena wplywu inicjatywy zmiany na grupy (dzialy/role), szkice komunikatow zmiany; propozycja, nigdy zatwierdzenie ani wysylka
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-000000004944
+tools:
+  - query_domain
+  - propose_intent
+  - request_approval
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  untrusted: attention
+  routine: routine

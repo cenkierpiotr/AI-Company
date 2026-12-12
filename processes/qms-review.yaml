@@ -1,0 +1,18 @@
+# W51 Task 4: przeglad zarzadzania jakoscia. Ocena agenta to propozycja; zatwierdzenie przegladu zawsze przez czlowieka (intent.qms.review_approve).
+id: 00000000-0000-4000-8000-000000511002
+name: qms-review
+trigger:
+  event_type: evt.qms.review_due
+steps:
+  - id: collect
+    kind: assign_task
+    agent: qms-auditor
+    task_type: qms.collect_nonconformities
+  - id: chase_capa
+    kind: assign_task
+    agent: qms-auditor
+    task_type: qms.chase_overdue_capa
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.qms.review_approve

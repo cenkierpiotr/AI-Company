@@ -1,0 +1,26 @@
+# W48 Task 8: zamkniecie okresu ksiegowego. Agenci tylko proponuja (szkice zapisow, dopasowania, wniosek); zamkniecie to dokladnie jedna decyzja czlowieka (intent.ledger.close).
+id: 00000000-0000-4000-8000-0000000000ea
+name: accounting-close
+trigger:
+  event_type: evt.period.close_due
+steps:
+  - id: import_statements
+    kind: assign_task
+    agent: ledger-bank-reconciler
+    task_type: ledger.import_statements
+  - id: match_bank_lines
+    kind: assign_task
+    agent: ledger-bank-reconciler
+    task_type: ledger.match_bank_lines
+  - id: draft_entries
+    kind: assign_task
+    agent: ledger-poster
+    task_type: ledger.draft_entries
+  - id: prepare_close
+    kind: assign_task
+    agent: ledger-period-closer
+    task_type: ledger.prepare_close
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.ledger.close

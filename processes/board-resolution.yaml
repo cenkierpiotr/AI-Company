@@ -1,0 +1,18 @@
+# W50 Task 5: uchwala zarzadu. Agent przygotowuje szkic uchwaly i protokolu; glosowanie i podpis zawsze przez czlowieka (intent.board.sign).
+id: 00000000-0000-4000-8000-000000000773
+name: board-resolution
+trigger:
+  event_type: evt.board.resolution.requested
+steps:
+  - id: draft_resolution
+    kind: assign_task
+    agent: board-secretary
+    task_type: board.draft_resolution
+  - id: draft_minutes
+    kind: assign_task
+    agent: board-secretary
+    task_type: board.draft_minutes
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.board.sign

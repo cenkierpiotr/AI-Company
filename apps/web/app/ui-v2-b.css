@@ -1,0 +1,123 @@
+/* Strumien B (R1): poprawki wizualne i nowe komponenty. Tylko body[data-ui='v2'] i klasy ui-/om-/ach-. */
+
+/* R1-09: plakietka AI czytelniejsza, mniej zakrywana */
+.ui-avatar-ai { font-size: 0.7rem; padding: 2px 5px; z-index: 2; }
+.dept-pile .ui-avatar + .ui-avatar, .hero-team-faces .ui-avatar + .ui-avatar { margin-left: 4px; }
+
+/* R1-11: status = kolor + ksztalt, >= 14 px */
+.ui-dot { width: 16px; height: 16px; display: grid; place-items: center; color: var(--on-accent); }
+.ui-dot svg { width: 100%; height: 100%; padding: 1px; }
+.ui-dot[data-status='idle'] { color: var(--bg); }
+.ui-dot[data-status='waiting'] { color: var(--on-accent); }
+.ui-status-txt { font-size: 0.8125rem; color: var(--text-dim); }
+
+/* R1-05: odznaki z ikonami, kontrast >= 4,5:1 */
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.6rem; list-style: none; padding: 0; margin: 0; }
+.ach-card { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.2rem 0.6rem; align-items: center; padding: 0.6rem; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); }
+.ach-card[data-earned='true'] { border-color: var(--accent); box-shadow: 0 0 14px var(--accent-glow); }
+.ach-ico { grid-row: span 2; width: 2.5rem; height: 2.5rem; border-radius: 999px; display: grid; place-items: center; background: var(--bg); color: #d3dac6; border: 1px solid #8a9479; }
+.ach-card[data-earned='true'] .ach-ico { color: var(--accent); border-color: var(--accent); }
+.ach-ico svg { width: 1.4rem; height: 1.4rem; }
+.ach-name { font-weight: 600; color: var(--text); }
+.ach-cond { font-size: 0.8125rem; color: #c3cab4; grid-column: 2; }
+.ach-prog { grid-column: 1 / -1; }
+.ach-rarity { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: #c3cab4; }
+
+/* UX-09 / R1-18: poziom, misja, seria, baner awansu */
+.lv-banner { display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1.1rem; border-radius: 16px; border: 1px solid var(--accent); background: var(--surface-2); box-shadow: 0 0 28px var(--accent-glow); animation: ui-pop var(--dur-base, 200ms) var(--ease-out, ease-out); }
+.lv-banner strong { font-size: 1.1rem; }
+.lv-quest { display: grid; gap: 0.4rem; }
+.lv-streak { display: inline-flex; gap: 0.4rem; align-items: center; }
+
+/* UX-12 / R1-06: biuro, panel agenta, AI CEO */
+.om-ceo { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-radius: 16px; border: 1px solid var(--accent); background: var(--surface-2); }
+.om-pause { margin-left: auto; }
+.om-desk-btn { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 0.35rem; width: 100%; min-height: 44px; border-radius: 12px; }
+body[data-ui='v2'] .om-desk-btn { background: transparent; color: var(--text); font-weight: inherit; box-shadow: none; transform: none; }
+body[data-ui='v2'] .om-desk-btn:hover:not(:disabled) { background: var(--surface-2); box-shadow: none; transform: none; }
+.om-desk-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.om-hire-first { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; min-height: 8rem; border: 2px dashed var(--accent); border-radius: 16px; color: var(--text); text-decoration: none; text-align: center; padding: 1rem; }
+.om-panel { position: fixed; z-index: 60; right: 0; top: 0; bottom: 0; width: min(24rem, 100%); background: var(--surface); border-left: 1px solid var(--border); padding: 1.25rem; overflow-y: auto; display: grid; align-content: start; gap: 0.75rem; box-shadow: -20px 0 50px rgba(0,0,0,.5); }
+.om-panel-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.om-desk[data-status='active'] .om-person { animation: om-type 2.4s ease-in-out infinite; }
+@keyframes om-type { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+html[data-pause-anim='true'] .om-desk .om-person, html[data-pause-anim='true'] .ui-dot { animation: none !important; }
+@media (max-width: 768px) { .om-panel { top: auto; width: 100%; max-height: 75vh; border-left: 0; border-top: 1px solid var(--border); border-radius: 20px 20px 0 0; } }
+
+/* R1-24: przy ograniczonym ruchu zatrzymaj nieskonczone animacje calkowicie */
+@media (prefers-reduced-motion: reduce) { .ui-skeleton, .ui-dot, .om-desk .om-person { animation: none !important; } }
+html[data-motion='reduced'] .ui-skeleton, html[data-motion='reduced'] .ui-dot, html[data-motion='reduced'] .om-desk .om-person { animation: none !important; }
+
+/* Kreator, karty, zespoly, zadania */
+.hr-cost { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.hr-can { display: grid; gap: 0.25rem; margin: 0; padding-left: 1.1rem; }
+.hr-progress { font-weight: 600; color: var(--text); }
+.tm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin: 0.75rem 0; }
+.tm-card { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); }
+.tm-remove { background: transparent; color: var(--text-dim); border: 1px solid var(--border); min-height: 44px; min-width: 44px; }
+.tm-remove:hover { color: var(--danger, #ff5a4d); border-color: var(--danger, #ff5a4d); }
+.tk-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.tk-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.8rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); text-decoration: none; color: var(--text); min-height: 44px; }
+.tk-item span.muted { margin-left: auto; }
+.mf-resp { display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0; color: var(--text-dim); font-size: 0.875rem; }
+.mf-soon { display: grid; justify-items: center; gap: 0.5rem; text-align: center; padding: 2rem 1rem; }
+.econ-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.75rem; }
+.econ-card { padding: 1rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); display: grid; gap: 0.25rem; }
+.econ-n { font-size: 1.75rem; font-weight: 700; color: var(--text); font-family: var(--font-body, inherit); }
+.st-nav { position: sticky; top: 4rem; align-self: start; }
+.st-nav a[aria-current='true'] { color: var(--accent); font-weight: 600; }
+.st-nav a { color: var(--text); min-height: 44px; display: inline-flex; align-items: center; }
+.mf-detail summary { cursor: pointer; color: var(--text-dim); }
+.ui-level-xp { font-size: 0.8125rem; color: var(--text-dim); white-space: nowrap; }
+.ui-guide-who { display: block; font-size: 0.8125rem; }
+.ui-label { font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 0.8125rem; }
+.dash-kpi[data-tone='warn'] .ui-stat-value { color: var(--warn); }
+.dash-kpi[data-tone='warn'] { box-shadow: 0 0 0 1px var(--warn); }
+.ui-progress { height: 12px; border: 1px solid var(--text-dim); }
+
+/* HireWizard (UX-13,14,15) */
+body[data-ui='v2'] .hr-progress { font-size: 0.9rem; color: var(--text-dim); margin: 0 0 0.5rem; }
+body[data-ui='v2'] .hr-cands { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+body[data-ui='v2'] .hr-can { margin: 0.25rem 0 0.75rem; padding-left: 1.2rem; }
+body[data-ui='v2'] .hr-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* Raport (UX-16,17) */
+body[data-ui='v2'] .rp-cap { display: block; font-size: 0.85rem; }
+body[data-ui='v2'] ul.rp-timeline { list-style: none; padding: 0; }
+body[data-ui='v2'] .tk-adv { margin-top: 1rem; }
+
+/* UX-18: karty członków zespołu i wyszukiwarka osób */
+.team-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
+.team-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.team-card-meta { display: flex; align-items: center; gap: 0.5rem; }
+.member-picker { position: relative; display: grid; gap: 0.25rem; }
+.member-list { list-style: none; margin: 0; padding: 0.25rem; position: absolute; top: 100%; left: 0; right: 0; z-index: 10; background: var(--surface); border: 1px solid #7c8670; border-radius: 12px; max-height: 280px; overflow-y: auto; }
+.member-opt { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; text-align: left; background: transparent; color: var(--text); border: 0; }
+.member-opt:hover, .member-opt:focus-visible { background: var(--surface-2); }
+
+/* UX-22: integracje jako karty, przelacznik z widoczna etykieta */
+.set-features { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
+.set-feature-head { display: flex; align-items: center; gap: 0.75rem; }
+.set-feature-ico { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); color: var(--accent); font-weight: 700; }
+.set-check-label { display: inline; margin-left: 0.5rem; }
+.field input[type='checkbox'] { min-height: 24px; width: 24px; height: 24px; }
+
+/* Widok dowodu pola (EvidenceView): wartosci jako spokojne chipy, nie przyciski akcji */
+body[data-ui='v2'] .ev-value { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 36px; padding: 0.15rem 0.7rem; font-weight: 600; margin: 0 0.4rem; }
+body[data-ui='v2'] .ev-value:hover:not(:disabled) { border-color: var(--accent); }
+.ev-conf, .ev-source { margin-left: 0.4rem; color: var(--text-dim); font-size: 0.8125rem; }
+
+/* Listy zadan i dokumentow: tytul nad statusem */
+.tk-t { display: flex; flex-direction: column; gap: 0.15rem; flex: 1; min-width: 0; }
+.tk-t span.muted { margin-left: 0; }
+@media (max-width: 768px) { .om-ceo { flex-wrap: wrap; } .om-ceo > * { min-width: 0; } .om-ceo .om-pause { margin-left: 0; width: 100%; } }
+
+/* Polityki akceptacji (ADR-0025) */
+.ap-presets { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: 1rem 0; }
+.ap-preset { display: grid; gap: 0.4rem; padding: 0.9rem 1rem; }
+.ap-matrix { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.ap-matrix th, .ap-matrix td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border, #d8dce3); text-align: left; vertical-align: middle; }
+.ap-matrix td input[type='radio'] { width: 1.4rem; height: 1.4rem; }
+.ap-lock { font-weight: 400; font-size: 0.85rem; }
+.ap-consent { display: grid; gap: 0.6rem; padding: 1rem; margin: 1rem 0; }
+@media (max-width: 720px) { .ap-matrix { display: block; overflow-x: auto; } }

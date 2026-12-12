@@ -1,0 +1,14 @@
+# W48 Task 1-4: proces konfiguracji profilu firmy. Agent tylko proponuje; zmiana profilu i trybu jednoosobowego zawsze przez decyzje czlowieka (intent.profiles.apply).
+id: 00000000-0000-4000-8000-000000048010
+name: company-profile
+trigger:
+  event_type: evt.company.profile_requested
+steps:
+  - id: propose
+    kind: assign_task
+    agent: profiles-configurator
+    task_type: profiles.propose_profile
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.profiles.apply

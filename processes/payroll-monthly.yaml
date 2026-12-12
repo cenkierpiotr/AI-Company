@@ -1,0 +1,18 @@
+# W50 Task 6: miesieczny cykl plac. Agent przygotowuje szkic listy plac i szkic DRA; zatwierdzenie i wyplata zawsze przez czlowieka (intent.payroll.approve). Dane osobowe poza ai-ceo.
+id: 00000000-0000-4000-8000-000000000783
+name: payroll-monthly
+trigger:
+  event_type: evt.payroll.period.closed
+steps:
+  - id: prepare_run
+    kind: assign_task
+    agent: payroll-clerk
+    task_type: payroll.prepare_run
+  - id: draft_dra
+    kind: assign_task
+    agent: payroll-clerk
+    task_type: payroll.draft_dra
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.payroll.approve

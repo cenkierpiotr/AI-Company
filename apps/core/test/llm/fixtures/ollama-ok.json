@@ -1,0 +1,5 @@
+{
+  "message": { "role": "assistant", "content": "Odpowiedź z Ollama" },
+  "prompt_eval_count": 10,
+  "eval_count": 4
+}

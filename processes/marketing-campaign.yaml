@@ -1,0 +1,19 @@
+# W47-T7: proces kampanii marketingowej (szkic, kontrola zgodnosci, zatwierdzenie czlowieka). Dokladnie jedna decyzja czlowieka.
+# Odbiorcy tylko z CRM (aktualna zgoda marketingowa, bez wypisanych). Wysylka tylko szkicem partii w bramce email-out.
+id: 00000000-0000-4000-8000-0000000000e1
+name: marketing-campaign
+trigger:
+  event_type: evt.campaign.requested
+steps:
+  - id: draft
+    kind: assign_task
+    agent: campaign-drafter
+    task_type: marketing.draft
+  - id: compliance
+    kind: assign_task
+    agent: compliance-checker
+    task_type: marketing.check_compliance
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.campaign.send

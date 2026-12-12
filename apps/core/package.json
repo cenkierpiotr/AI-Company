@@ -1,0 +1,68 @@
+{
+  "name": "@acos/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "photos:generate": "node dist/identity-photo/generate-cli.js --agents ../../agents",
+    "photos:import": "node dist/identity-photo/import-cli.js",
+    "identities:seed": "node dist/agent-identity/seed-cli.js",
+    "accreditations:backfill": "node dist/bootstrap/accredit-backfill-cli.js"
+  },
+  "dependencies": {
+    "@acos/connector-bank-exec": "workspace:*",
+    "@acos/connector-carrier": "workspace:*",
+    "@acos/connector-edeklaracje": "workspace:*",
+    "@acos/connector-jpk": "workspace:*",
+    "@acos/connector-zus": "workspace:*",
+    "@acos/contracts": "workspace:*",
+    "@acos/crypto": "workspace:*",
+    "@acos/db": "workspace:*",
+    "@acos/erp-adapter": "workspace:*",
+    "@acos/guardrails": "workspace:*",
+    "@acos/ksef-read": "workspace:*",
+    "@acos/storage": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/context-async-hooks": "^3.1.2",
+    "@opentelemetry/core": "^3.1.2",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
+    "@opentelemetry/resources": "^3.1.2",
+    "@opentelemetry/sdk-trace-base": "^2.12.0",
+    "@simplewebauthn/server": "^14.1.0",
+    "fastify": "^5.12.8",
+    "nats": "^2.29.3",
+    "nodemailer": "^10.6.2",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "postgres": "^4.1.1",
+    "web-push": "^4.0.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@acos/connector-gus": "workspace:*",
+    "@acos/connector-ksef-write": "workspace:*",
+    "@acos/connector-sdk": "workspace:*",
+    "@acos/connector-vies": "workspace:*",
+    "@acos/connector-whitelist": "workspace:*",
+    "@acos/testing": "workspace:*",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/web-push": "^3.6.4",
+    "fast-check": "4.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  }
+}

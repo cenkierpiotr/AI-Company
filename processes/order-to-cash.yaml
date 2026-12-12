@@ -1,0 +1,18 @@
+# W48 Task 7: obieg zamowienie-do-gotowki. Szkic faktury i korekty przygotowuje agent; wystawienie (numer, naleznosc, wysylka KSeF sandbox/draft) zawsze po decyzji czlowieka (intent.sales_invoicing.issue).
+id: 00000000-0000-4000-8000-000000000f07
+name: order-to-cash
+trigger:
+  event_type: evt.order.fulfilled
+steps:
+  - id: draft_invoice
+    kind: assign_task
+    agent: invoice-drafter
+    task_type: sales_invoicing.draft_invoice
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.sales_invoicing.issue
+  - id: register_receivable
+    kind: assign_task
+    agent: invoice-drafter
+    task_type: sales_invoicing.register_receivable

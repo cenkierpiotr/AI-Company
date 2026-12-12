@@ -1,0 +1,10 @@
+{
+  "_comment": "Strumienie ACOS. max_age/duplicate_window w nanosekundach. AUDIT niezmienny (deny_delete, deny_purge).",
+  "streams": [
+    { "name": "EVT", "subjects": ["evt.>"], "storage": "file", "retention": "limits", "max_age": 2592000000000000, "max_bytes": 2147483648, "duplicate_window": 120000000000 },
+    { "name": "CMD", "subjects": ["cmd.>"], "storage": "file", "retention": "limits", "max_age": 604800000000000, "max_bytes": 1073741824, "duplicate_window": 120000000000 },
+    { "name": "INTENT", "subjects": ["intent.>"], "storage": "file", "retention": "limits", "max_age": 604800000000000, "max_bytes": 1073741824, "duplicate_window": 120000000000 },
+    { "name": "AUDIT", "subjects": ["audit"], "storage": "file", "retention": "limits", "max_age": 0, "max_bytes": 2147483648, "duplicate_window": 120000000000, "deny_delete": true, "deny_purge": true },
+    { "name": "DLQ", "subjects": ["dlq.>"], "storage": "file", "retention": "limits", "max_age": 7776000000000000, "max_bytes": 536870912, "duplicate_window": 120000000000 }
+  ]
+}

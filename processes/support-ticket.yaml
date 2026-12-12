@@ -1,0 +1,18 @@
+# W47: proces obslugi zgloszenia klienta. Wyjatek od standardu wymaga decyzji czlowieka (intent.support.exception).
+id: 00000000-0000-4000-8000-0000000000d7
+name: support-ticket
+trigger:
+  event_type: evt.support.ticket_opened
+steps:
+  - id: triage
+    kind: assign_task
+    agent: support-triage
+    task_type: support.triage
+  - id: resolve_proposal
+    kind: assign_task
+    agent: support-resolver
+    task_type: support.propose_resolution
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.support.exception

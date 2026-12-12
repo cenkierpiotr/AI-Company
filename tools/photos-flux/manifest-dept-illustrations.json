@@ -1,0 +1,212 @@
+[
+ {
+  "id": "dept-agile",
+  "seed": 500000,
+  "prompt": "clean modern flat vector illustration, agile team sprint board with sticky notes, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-authorities",
+  "seed": 500001,
+  "prompt": "clean modern flat vector illustration, government building and official documents, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-bhp",
+  "seed": 500002,
+  "prompt": "clean modern flat vector illustration, workplace safety helmet and checklist, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-bi",
+  "seed": 500003,
+  "prompt": "clean modern flat vector illustration, business intelligence dashboard with charts, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-board",
+  "seed": 500004,
+  "prompt": "clean modern flat vector illustration, boardroom table with executives silhouettes, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-budgeting",
+  "seed": 500005,
+  "prompt": "clean modern flat vector illustration, budget spreadsheet and calculator, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-change-mgmt",
+  "seed": 500006,
+  "prompt": "clean modern flat vector illustration, road with a fork and change arrows, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-collections",
+  "seed": 500007,
+  "prompt": "clean modern flat vector illustration, invoice and payment reminder envelope, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-controls",
+  "seed": 500008,
+  "prompt": "clean modern flat vector illustration, control panel with checkmarks, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-facilities",
+  "seed": 500009,
+  "prompt": "clean modern flat vector illustration, modern office building interior, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-group",
+  "seed": 500010,
+  "prompt": "clean modern flat vector illustration, holding company group structure of connected buildings, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-hr",
+  "seed": 500011,
+  "prompt": "clean modern flat vector illustration, diverse team recruitment and handshake, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-insurance",
+  "seed": 500012,
+  "prompt": "clean modern flat vector illustration, umbrella shielding documents, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-internal-audit",
+  "seed": 500013,
+  "prompt": "clean modern flat vector illustration, magnifying glass over ledger, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-investor-relations",
+  "seed": 500014,
+  "prompt": "clean modern flat vector illustration, stock chart and investor meeting, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-isms",
+  "seed": 500015,
+  "prompt": "clean modern flat vector illustration, padlock and server with shield, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-itsm",
+  "seed": 500016,
+  "prompt": "clean modern flat vector illustration, service desk headset and tickets, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-knowledge-mgmt",
+  "seed": 500017,
+  "prompt": "clean modern flat vector illustration, library of glowing books and network, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-leadgen",
+  "seed": 500018,
+  "prompt": "clean modern flat vector illustration, funnel with leads, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-lean-sixsigma",
+  "seed": 500019,
+  "prompt": "clean modern flat vector illustration, process flow with gears and bell curve, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-ledger",
+  "seed": 500020,
+  "prompt": "clean modern flat vector illustration, accounting ledger books and coins, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-legal",
+  "seed": 500021,
+  "prompt": "clean modern flat vector illustration, scales of justice and contract, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-logistics",
+  "seed": 500022,
+  "prompt": "clean modern flat vector illustration, warehouse trucks and packages, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-maintenance",
+  "seed": 500023,
+  "prompt": "clean modern flat vector illustration, wrench and machine maintenance, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-marketing",
+  "seed": 500024,
+  "prompt": "clean modern flat vector illustration, megaphone and campaign billboard, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-p2p",
+  "seed": 500025,
+  "prompt": "clean modern flat vector illustration, purchase order and invoice flow, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-payroll",
+  "seed": 500026,
+  "prompt": "clean modern flat vector illustration, payslip and coins, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-pmo",
+  "seed": 500027,
+  "prompt": "clean modern flat vector illustration, gantt chart project portfolio, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-policies",
+  "seed": 500028,
+  "prompt": "clean modern flat vector illustration, policy document stack with stamp, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-portals",
+  "seed": 500029,
+  "prompt": "clean modern flat vector illustration, web portal on laptop screen, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-pr-comms",
+  "seed": 500030,
+  "prompt": "clean modern flat vector illustration, press conference microphones, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-procurement",
+  "seed": 500031,
+  "prompt": "clean modern flat vector illustration, shopping cart supplier contract, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-production",
+  "seed": 500032,
+  "prompt": "clean modern flat vector illustration, factory production line robot arms, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-profiles",
+  "seed": 500033,
+  "prompt": "clean modern flat vector illustration, company profile card and building, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-projects",
+  "seed": 500034,
+  "prompt": "clean modern flat vector illustration, project roadmap with milestones flags, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-qms",
+  "seed": 500035,
+  "prompt": "clean modern flat vector illustration, quality certificate and magnifier, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-r-and-d",
+  "seed": 500036,
+  "prompt": "clean modern flat vector illustration, laboratory flasks and light bulb, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-risk",
+  "seed": 500037,
+  "prompt": "clean modern flat vector illustration, risk matrix with warning triangle, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-sales",
+  "seed": 500038,
+  "prompt": "clean modern flat vector illustration, handshake closing a deal and rising graph, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-service-billing",
+  "seed": 500039,
+  "prompt": "clean modern flat vector illustration, time sheet and invoice, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-strategy",
+  "seed": 500040,
+  "prompt": "clean modern flat vector illustration, chess pieces and compass, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ },
+ {
+  "id": "dept-support",
+  "seed": 500041,
+  "prompt": "clean modern flat vector illustration, customer support chat bubbles, teal and navy palette with warm orange accent, soft gradient background, minimal, high quality, no text, no letters, no watermark"
+ }
+]

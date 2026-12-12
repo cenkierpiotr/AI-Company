@@ -1,0 +1,11 @@
+[Unit]
+Description=ACOS metryka wieku aktywnego kill switcha (textfile collector)
+After=docker.service
+
+[Service]
+Type=oneshot
+Environment=TZ=Europe/Warsaw
+Environment="PSQL_CMD=docker exec acos-prod-postgres-1 psql -U acos -d acos -Atc"
+Environment=KILLSWITCH_METRICS_FILE=/var/lib/node_exporter/textfile/acos_killswitch.prom
+ExecStart=/opt/acos-prod-src/infra/ops/killswitch-metric.sh
+Nice=19

@@ -1,0 +1,19 @@
+# Szablon Alertmanagera. Renderuj skryptem infra/ops/render-alertmanager.sh (adres odbiorcy z ALERT_EMAIL, poza repo).
+# Mail wymaga konta SMTP: haslo (np. haslo aplikacji Gmail) w pliku wskazanym przez ACOS_ALERT_SMTP_PASS_FILE.
+global:
+  smtp_smarthost: '__SMTP_HOST__'
+  smtp_from: '__ALERT_EMAIL__'
+  smtp_auth_username: '__ALERT_EMAIL__'
+  smtp_auth_password_file: /run/secrets/acos_alert_smtp_pass
+  smtp_require_tls: true
+route:
+  receiver: operator
+  group_by: [alertname, component]
+  group_wait: 1m
+  group_interval: 10m
+  repeat_interval: 6h
+receivers:
+  - name: operator
+    email_configs:
+      - to: '__ALERT_EMAIL__'
+        send_resolved: true

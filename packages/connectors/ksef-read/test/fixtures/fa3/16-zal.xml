@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+  <Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza></Naglowek>
+  <Podmiot1><DaneIdentyfikacyjne><NIP>9910000002</NIP><Nazwa>Gamma Serwis Jan Nowak</Nazwa></DaneIdentyfikacyjne></Podmiot1>
+  <Podmiot2><DaneIdentyfikacyjne><NIP>5260001246</NIP><Nazwa>Przykladowa Sp. z o.o.</Nazwa></DaneIdentyfikacyjne></Podmiot2>
+  <Fa>
+    <KodWaluty>PLN</KodWaluty>
+    <P_1>2026-11-17</P_1>
+    <P_2>FV/2026/11/116</P_2>
+    <P_6>2026-11-17</P_6>
+    <P_13_1>5000.00</P_13_1>
+    <P_14_1>1150.00</P_14_1>
+    <P_15>6150.00</P_15>
+    <RodzajFaktury>ZAL</RodzajFaktury>
+    <FaWiersz>
+      <NrWierszaFa>1</NrWierszaFa>
+      <P_7>Zaliczka na dostawe</P_7>
+      <P_8B>1</P_8B>
+      <P_9A>5000.00</P_9A>
+      <P_11>5000.00</P_11>
+      <P_12>23</P_12>
+    </FaWiersz>
+    <Platnosc>
+      <TerminPlatnosci><Termin>2026-12-16</Termin></TerminPlatnosci>
+      <RachunekBankowy><NrRB>61109010140000071219812874</NrRB></RachunekBankowy>
+    </Platnosc>
+  </Fa>
+</Faktura>

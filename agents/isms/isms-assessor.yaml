@@ -1,0 +1,17 @@
+api_version: v1alpha1
+name: isms-assessor
+role: Ocena kontroli ISO 27001, przygotowanie deklaracji stosowania i harmonogramu testow BCP/DR; akceptacja i wyniki testow tylko czlowiek
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-000000510003
+tools:
+  - query_domain
+  - propose_intent
+  - request_approval
+  - record_kpi_metric
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  payment: critical
+  untrusted: attention
+  routine: routine

@@ -1,0 +1,14 @@
+id: education
+label: "Edukacja"
+description: "Szkoła, uczelnia lub firma szkoleniowa: ochrona małoletnich, rekrutacja uczniów i sprawozdawczość oświatowa."
+min_profile: small
+departments: [finance, p2p, compliance, audit, it, support, marketing, hr, authorities]
+processes: [p2p, support-ticket, marketing-campaign, hr-recruitment, authority-filing]
+agent_roles: [ai-finance, ai-p2p, ai-compliance, ai-audit, ai-it, ai-support, ai-marketing, ai-hr, ai-authorities]
+compliance: [rodo, ai_act, jpk_vat, prawo_oswiatowe, ochrona_maloletnich, kodeks_pracy]
+flags:
+  SUPPORT_ENABLED: true
+  HR_ENABLED: true
+  PR_ENABLED: true
+  BUDGETING_ENABLED: true
+  AUTHORITIES_ENABLED: true

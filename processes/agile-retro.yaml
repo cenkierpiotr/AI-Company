@@ -1,0 +1,14 @@
+# W49 agile: retrospektywa sprintu. Akcje doskonalace tylko proponowane; zatwierdza czlowiek (intent.agile.retro_action).
+id: 00000000-0000-4000-8000-000000004952
+name: agile-retro
+trigger:
+  event_type: evt.agile.sprint_closed
+steps:
+  - id: draft_actions
+    kind: assign_task
+    agent: agile-retro-facilitator
+    task_type: agile.draft_retro_actions
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.agile.retro_action

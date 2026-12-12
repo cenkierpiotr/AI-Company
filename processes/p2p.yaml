@@ -1,0 +1,26 @@
+# M3-T11: proces P2P (faktura kosztowa do szkicu platnosci). Dokladnie jedna decyzja czlowieka (krok approval).
+id: 00000000-0000-4000-8000-0000000000a1
+name: p2p
+trigger:
+  event_type: evt.invoice.ingested
+steps:
+  - id: ingest
+    kind: assign_task
+    agent: p2p-ingest
+    task_type: p2p.ingest
+  - id: verify_counterparty
+    kind: assign_task
+    agent: p2p-verifier
+    task_type: p2p.verify_counterparty
+  - id: match
+    kind: assign_task
+    agent: p2p-matcher
+    task_type: p2p.match
+  - id: propose_payment_draft
+    kind: assign_task
+    agent: p2p-drafter
+    task_type: p2p.propose_payment_draft
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.payment.draft

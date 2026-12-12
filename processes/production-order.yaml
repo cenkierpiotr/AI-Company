@@ -1,0 +1,23 @@
+# W52 Task 3: zlecenie produkcyjne od planu do rozliczenia. Uruchomienie i zamkniecie tylko po decyzji czlowieka
+# (intent.production.release, intent.production.close). Agent planuje i przygotowuje propozycje.
+id: 00000000-0000-4000-8000-000000095310
+name: production-order
+trigger:
+  event_type: evt.production_order.planned
+steps:
+  - id: check_plan
+    kind: assign_task
+    agent: production-planner
+    task_type: production.check_plan
+  - id: release_approval
+    kind: approval
+    zone: critical
+    intent_type: intent.production.release
+  - id: prepare_settlement
+    kind: assign_task
+    agent: production-planner
+    task_type: production.prepare_settlement
+  - id: close_approval
+    kind: approval
+    zone: critical
+    intent_type: intent.production.close

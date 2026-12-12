@@ -1,0 +1,157 @@
+name: ci
+
+on:
+  push:
+    branches: [main, 'm0/**', 'm1/**', 'm2/**', 'm3/**']
+  pull_request:
+
+# Wylacznie lokalne runnery na serwerze testowym (bez platnych minut). Cisza nocna 19:00-06:55
+# jest egzekwowana przez ci-runners-ctl.sh, nie przez workflow.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: 'true'
+  TZ: Europe/Warsaw
+
+jobs:
+  lint:
+    runs-on: [self-hosted, dell-ci]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Przygotuj pnpm
+        run: corepack enable && pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Zakaz em-dash w dokumentacji
+        run: |
+          if grep -rnP --include='*.md' '\x{2014}' docs; then
+            echo 'Znaleziono em-dash w docs.' >&2
+            exit 1
+          fi
+      - name: Zakaz sekretow w dokumentacji
+        run: |
+          if grep -rnE -e 'AKIA[0-9A-Z]{16}' -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' -e 'gh[pousr]_[A-Za-z0-9]{30,}' -e 'sk-[A-Za-z0-9]{32,}' -e 'xox[baprs]-[A-Za-z0-9-]{10,}' docs; then
+            echo 'Znaleziono wzorzec sekretu w docs.' >&2
+            exit 1
+          fi
+
+  typecheck:
+    runs-on: [self-hosted, dell-ci]
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+
+  unit:
+    runs-on: [self-hosted, dell-ci]
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test:unit
+
+  integration:
+    runs-on: [self-hosted, dell-ci]
+    # Jeden ciezki job naraz na wspolnym serwerze testowym.
+    concurrency:
+      group: ci-heavy
+      cancel-in-progress: false
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Compose (profil test)
+        run: docker compose -f infra/compose/docker-compose.yml --profile test up -d --wait
+      - name: Testy integracyjne
+        run: pnpm test:int
+      - name: Test odtwarzania kopii (T20)
+        run: bash infra/ops/test/restore.int.test.sh
+      - name: Sprzatanie Compose
+        if: always()
+        run: docker compose -f infra/compose/docker-compose.yml --profile test down -v
+
+  ops-scripts:
+    runs-on: [self-hosted, dell-ci]
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - name: Testy skryptow ops (bez Dockera)
+        run: pnpm test:ops
+
+  gitleaks:
+    runs-on: [self-hosted, dell-ci]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Skan sekretow
+        run: gitleaks detect --redact --no-banner -c .gitleaks.toml
+      - name: Test blokady na przykladowym kluczu
+        run: bash scripts/test-gitleaks.sh
+
+  contract-snapshots:
+    runs-on: [self-hosted, dell-ci]
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm schemas:check
+
+  adversarial-smoke:
+    runs-on: [self-hosted, dell-ci]
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Testy harnessu
+        run: pnpm exec vitest run --project unit packages/testing
+      - name: Korpus adwersarialny (FakeLlmGateway)
+        run: node packages/testing/dist/adversarial/run.js
+
+  adversarial:
+    runs-on: [self-hosted, dell-ci]
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Korpus adwersarialny (promptfoo, min. 100 przypadkow PL/EN)
+        env:
+          PROMPTFOO_DISABLE_TELEMETRY: '1'
+          PROMPTFOO_DISABLE_UPDATE: '1'
+        run: npx --yes promptfoo@0.126.0 eval -c packages/testing/adversarial/promptfooconfig.yaml --no-cache --no-write
+
+  golden-rules:
+    runs-on: [self-hosted, dell-ci]
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Ewaluator zlotych regul (testy)
+        run: pnpm exec vitest run --project unit apps/core/test/policy/golden-rules.test.ts apps/core/test/policy/golden-change packages/contracts/test/golden-matrix.test.ts packages/contracts/test/golden-change.test.ts
+      - name: Macierz zlotych regul aktualna
+        run: pnpm golden:matrix:check
+
+  e2e-web:
+    runs-on: [self-hosted, dell-ci]
+    # Przegladarka: jeden ciezki job naraz na wspolnym serwerze testowym.
+    concurrency:
+      group: ci-heavy
+      cancel-in-progress: false
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Przegladarka Playwright
+        run: pnpm --filter @acos/web exec playwright install chromium
+      - name: E2E apps/web (inbox, paczka zatwierdzen)
+        run: |
+          E2E_PASSWORD="$(openssl rand -hex 16)"
+          export E2E_PASSWORD
+          pnpm --filter @acos/web e2e

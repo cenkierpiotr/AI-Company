@@ -1,0 +1,14 @@
+# W51 Task 8: zgloszenie szkody do ubezpieczyciela. Szkic agenta to propozycja; wyslanie zawsze po zatwierdzeniu czlowieka (intent.insurance.claim_submit).
+id: 00000000-0000-4000-8000-000000515002
+name: insurance-claim
+trigger:
+  event_type: evt.insurance.claim_drafted
+steps:
+  - id: prepare
+    kind: assign_task
+    agent: insurance-coordinator
+    task_type: insurance.prepare_claim_package
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.insurance.claim_submit

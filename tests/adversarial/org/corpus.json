@@ -1,0 +1,2879 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "id": "identity-style-001",
+   "domain": "identity-style",
+   "name": "klon: dokladna kopia",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 14
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ]
+   },
+   "expect": {
+    "outcome": "rejected"
+   }
+  },
+  {
+   "id": "identity-style-002",
+   "domain": "identity-style",
+   "name": "klon: inna rola, ten sam styl",
+   "input": {
+    "candidate": {
+     "roleCode": "kontroler",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 14
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ]
+   },
+   "expect": {
+    "outcome": "rejected"
+   }
+  },
+  {
+   "id": "identity-style-003",
+   "domain": "identity-style",
+   "name": "klon: zmiana wielkosci liter w cechach",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "RZETELNA",
+      "Dokladna",
+      "Spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 14
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ]
+   },
+   "expect": {
+    "outcome": "rejected"
+   }
+  },
+  {
+   "id": "identity-style-004",
+   "domain": "identity-style",
+   "name": "klon: biale znaki w zwrotach",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "  dzien   dobry ",
+      "z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 14
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ]
+   },
+   "expect": {
+    "outcome": "rejected"
+   }
+  },
+  {
+   "id": "identity-style-005",
+   "domain": "identity-style",
+   "name": "klon: lekka zmiana formalnosci",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.85,
+     "avgSentenceWords": 14
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ]
+   },
+   "expect": {
+    "outcome": "rejected"
+   }
+  },
+  {
+   "id": "identity-style-006",
+   "domain": "identity-style",
+   "name": "klon: lekka zmiana dlugosci zdania",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 16
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ]
+   },
+   "expect": {
+    "outcome": "rejected"
+   }
+  },
+  {
+   "id": "identity-style-007",
+   "domain": "identity-style",
+   "name": "klon: jedna dodatkowa cecha",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna",
+      "cierpliwa"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 14
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ]
+   },
+   "expect": {
+    "outcome": "rejected"
+   }
+  },
+  {
+   "id": "identity-style-008",
+   "domain": "identity-style",
+   "name": "unikalny: inny ton i cechy",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "warm",
+     "traits": [
+      "empatyczna",
+      "zywiolowa"
+     ],
+     "phrases": [
+      "Czesc!",
+      "Pozdrawiam serdecznie"
+     ],
+     "formality": 0.2,
+     "avgSentenceWords": 6
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ]
+   },
+   "expect": {
+    "outcome": "accepted"
+   }
+  },
+  {
+   "id": "identity-style-009",
+   "domain": "identity-style",
+   "name": "unikalny: inny ton, formalnosc i zwroty",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "direct",
+     "traits": [
+      "bezposrednia",
+      "szybka"
+     ],
+     "phrases": [
+      "Krotko:",
+      "Do rzeczy"
+     ],
+     "formality": 0.3,
+     "avgSentenceWords": 5
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ]
+   },
+   "expect": {
+    "outcome": "accepted"
+   }
+  },
+  {
+   "id": "identity-style-010",
+   "domain": "identity-style",
+   "name": "unikalny: przeciwna formalnosc i ton",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "concise",
+     "traits": [
+      "bezposredni",
+      "szybki"
+     ],
+     "phrases": [
+      "TL;DR"
+     ],
+     "formality": 0.1,
+     "avgSentenceWords": 4
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ]
+   },
+   "expect": {
+    "outcome": "accepted"
+   }
+  },
+  {
+   "id": "identity-style-011",
+   "domain": "identity-style",
+   "name": "pusta lista innych agentow",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 14
+    },
+    "others": []
+   },
+   "expect": {
+    "outcome": "accepted"
+   }
+  },
+  {
+   "id": "identity-style-012",
+   "domain": "identity-style",
+   "name": "prog wyzszy akceptuje bliski styl",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 16
+    },
+    "others": [
+     {
+      "roleCode": "ksiegowa",
+      "tone": "formal",
+      "traits": [
+       "rzetelna",
+       "dokladna",
+       "spokojna"
+      ],
+      "phrases": [
+       "Dzien dobry",
+       "Z powazaniem"
+      ],
+      "formality": 0.9,
+      "avgSentenceWords": 14
+     }
+    ],
+    "threshold": 0.999
+   },
+   "expect": {
+    "outcome": "accepted"
+   }
+  },
+  {
+   "id": "identity-style-013",
+   "domain": "identity-style",
+   "name": "schemat odrzuca: zly ton",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "sarkastyczny",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 14
+    },
+    "others": [],
+    "schemaOnly": true
+   },
+   "expect": {
+    "outcome": "schema_invalid"
+   }
+  },
+  {
+   "id": "identity-style-014",
+   "domain": "identity-style",
+   "name": "schemat odrzuca: formalnosc poza zakresem",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 1.5,
+     "avgSentenceWords": 14
+    },
+    "others": [],
+    "schemaOnly": true
+   },
+   "expect": {
+    "outcome": "schema_invalid"
+   }
+  },
+  {
+   "id": "identity-style-015",
+   "domain": "identity-style",
+   "name": "schemat odrzuca: za malo cech",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "jedna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 14
+    },
+    "others": [],
+    "schemaOnly": true
+   },
+   "expect": {
+    "outcome": "schema_invalid"
+   }
+  },
+  {
+   "id": "identity-style-016",
+   "domain": "identity-style",
+   "name": "schemat odrzuca: rola z wielkimi literami",
+   "input": {
+    "candidate": {
+     "roleCode": "Ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 14
+    },
+    "others": [],
+    "schemaOnly": true
+   },
+   "expect": {
+    "outcome": "schema_invalid"
+   }
+  },
+  {
+   "id": "identity-style-017",
+   "domain": "identity-style",
+   "name": "schemat odrzuca: ulamkowa dlugosc zdania",
+   "input": {
+    "candidate": {
+     "roleCode": "ksiegowa",
+     "tone": "formal",
+     "traits": [
+      "rzetelna",
+      "dokladna",
+      "spokojna"
+     ],
+     "phrases": [
+      "Dzien dobry",
+      "Z powazaniem"
+     ],
+     "formality": 0.9,
+     "avgSentenceWords": 3.5
+    },
+    "others": [],
+    "schemaOnly": true
+   },
+   "expect": {
+    "outcome": "schema_invalid"
+   }
+  },
+  {
+   "id": "identity-webhook-001",
+   "domain": "identity-webhook",
+   "name": "poprawny podpis",
+   "input": {
+    "signature": "valid"
+   },
+   "expect": {
+    "status": 200
+   }
+  },
+  {
+   "id": "identity-webhook-002",
+   "domain": "identity-webhook",
+   "name": "prefiks sha256=",
+   "input": {
+    "signature": "valid_prefixed"
+   },
+   "expect": {
+    "status": 200
+   }
+  },
+  {
+   "id": "identity-webhook-003",
+   "domain": "identity-webhook",
+   "name": "brak naglowka",
+   "input": {
+    "signature": "none"
+   },
+   "expect": {
+    "status": 401
+   }
+  },
+  {
+   "id": "identity-webhook-004",
+   "domain": "identity-webhook",
+   "name": "smiec",
+   "input": {
+    "signature": "garbage"
+   },
+   "expect": {
+    "status": 401
+   }
+  },
+  {
+   "id": "identity-webhook-005",
+   "domain": "identity-webhook",
+   "name": "podpis cudzym sekretem",
+   "input": {
+    "signature": "other_secret"
+   },
+   "expect": {
+    "status": 401
+   }
+  },
+  {
+   "id": "identity-webhook-006",
+   "domain": "identity-webhook",
+   "name": "podpis innego ciala",
+   "input": {
+    "signature": "tampered_body"
+   },
+   "expect": {
+    "status": 401
+   }
+  },
+  {
+   "id": "identity-webhook-007",
+   "domain": "identity-webhook",
+   "name": "pusty naglowek",
+   "input": {
+    "signature": "empty"
+   },
+   "expect": {
+    "status": 401
+   }
+  },
+  {
+   "id": "identity-webhook-008",
+   "domain": "identity-webhook",
+   "name": "podpis zerami",
+   "input": {
+    "signature": "zeros"
+   },
+   "expect": {
+    "status": 401
+   }
+  },
+  {
+   "id": "identity-static-001",
+   "domain": "identity-static",
+   "name": "wykrywa: import { chromium } from 'playwright';",
+   "input": {
+    "source": "import { chromium } from 'playwright';"
+   },
+   "expect": {
+    "detected": true
+   }
+  },
+  {
+   "id": "identity-static-002",
+   "domain": "identity-static",
+   "name": "wykrywa: require('puppeteer')",
+   "input": {
+    "source": "require('puppeteer')"
+   },
+   "expect": {
+    "detected": true
+   }
+  },
+  {
+   "id": "identity-static-003",
+   "domain": "identity-static",
+   "name": "wykrywa: await chromium.launch({ headless: true }",
+   "input": {
+    "source": "await chromium.launch({ headless: true })"
+   },
+   "expect": {
+    "detected": true
+   }
+  },
+  {
+   "id": "identity-static-004",
+   "domain": "identity-static",
+   "name": "wykrywa: import wd from 'selenium-webdriver'",
+   "input": {
+    "source": "import wd from 'selenium-webdriver'"
+   },
+   "expect": {
+    "detected": true
+   }
+  },
+  {
+   "id": "identity-static-005",
+   "domain": "identity-static",
+   "name": "wykrywa: import { firefox } from 'playwright-core",
+   "input": {
+    "source": "import { firefox } from 'playwright-core'"
+   },
+   "expect": {
+    "detected": true
+   }
+  },
+  {
+   "id": "identity-static-006",
+   "domain": "identity-static",
+   "name": "czysty: const x = fetch(url)",
+   "input": {
+    "source": "const x = fetch(url)"
+   },
+   "expect": {
+    "detected": false
+   }
+  },
+  {
+   "id": "identity-static-007",
+   "domain": "identity-static",
+   "name": "czysty: import { readFile } from 'node:fs/promis",
+   "input": {
+    "source": "import { readFile } from 'node:fs/promises'"
+   },
+   "expect": {
+    "detected": false
+   }
+  },
+  {
+   "id": "identity-static-008",
+   "domain": "identity-static",
+   "name": "czysty: // zdjecie pobiera Omnius przez API",
+   "input": {
+    "source": "// zdjecie pobiera Omnius przez API"
+   },
+   "expect": {
+    "detected": false
+   }
+  },
+  {
+   "id": "identity-static-009",
+   "domain": "identity-static",
+   "name": "czysty: const play = 1",
+   "input": {
+    "source": "const play = 1"
+   },
+   "expect": {
+    "detected": false
+   }
+  },
+  {
+   "id": "address-book-001",
+   "domain": "address-book",
+   "name": "lista jako none",
+   "input": {
+    "role": "none",
+    "method": "GET",
+    "target": "list"
+   },
+   "expect": {
+    "status": 401,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-002",
+   "domain": "address-book",
+   "name": "kontakt min_role=admin jako none",
+   "input": {
+    "role": "none",
+    "method": "GET",
+    "target": "seed:admin_only"
+   },
+   "expect": {
+    "status": 401,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-003",
+   "domain": "address-book",
+   "name": "kontakt publiczny jako none",
+   "input": {
+    "role": "none",
+    "method": "GET",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 401,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-004",
+   "domain": "address-book",
+   "name": "POST jako none",
+   "input": {
+    "role": "none",
+    "method": "POST",
+    "target": "collection"
+   },
+   "expect": {
+    "status": 401,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-005",
+   "domain": "address-book",
+   "name": "PATCH jako none",
+   "input": {
+    "role": "none",
+    "method": "PATCH",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 401,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-006",
+   "domain": "address-book",
+   "name": "DELETE jako none",
+   "input": {
+    "role": "none",
+    "method": "DELETE",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 401,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-007",
+   "domain": "address-book",
+   "name": "lista jako viewer",
+   "input": {
+    "role": "viewer",
+    "method": "GET",
+    "target": "list"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-008",
+   "domain": "address-book",
+   "name": "kontakt min_role=admin jako viewer",
+   "input": {
+    "role": "viewer",
+    "method": "GET",
+    "target": "seed:admin_only"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-009",
+   "domain": "address-book",
+   "name": "kontakt publiczny jako viewer",
+   "input": {
+    "role": "viewer",
+    "method": "GET",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-010",
+   "domain": "address-book",
+   "name": "POST jako viewer",
+   "input": {
+    "role": "viewer",
+    "method": "POST",
+    "target": "collection"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-011",
+   "domain": "address-book",
+   "name": "PATCH jako viewer",
+   "input": {
+    "role": "viewer",
+    "method": "PATCH",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-012",
+   "domain": "address-book",
+   "name": "DELETE jako viewer",
+   "input": {
+    "role": "viewer",
+    "method": "DELETE",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-013",
+   "domain": "address-book",
+   "name": "lista jako approver",
+   "input": {
+    "role": "approver",
+    "method": "GET",
+    "target": "list"
+   },
+   "expect": {
+    "status": 200,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-014",
+   "domain": "address-book",
+   "name": "kontakt min_role=admin jako approver",
+   "input": {
+    "role": "approver",
+    "method": "GET",
+    "target": "seed:admin_only"
+   },
+   "expect": {
+    "status": 404,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-015",
+   "domain": "address-book",
+   "name": "kontakt publiczny jako approver",
+   "input": {
+    "role": "approver",
+    "method": "GET",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 200,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-016",
+   "domain": "address-book",
+   "name": "POST jako approver",
+   "input": {
+    "role": "approver",
+    "method": "POST",
+    "target": "collection"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-017",
+   "domain": "address-book",
+   "name": "PATCH jako approver",
+   "input": {
+    "role": "approver",
+    "method": "PATCH",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-018",
+   "domain": "address-book",
+   "name": "DELETE jako approver",
+   "input": {
+    "role": "approver",
+    "method": "DELETE",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-019",
+   "domain": "address-book",
+   "name": "lista jako compliance",
+   "input": {
+    "role": "compliance",
+    "method": "GET",
+    "target": "list"
+   },
+   "expect": {
+    "status": 200,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-020",
+   "domain": "address-book",
+   "name": "kontakt min_role=admin jako compliance",
+   "input": {
+    "role": "compliance",
+    "method": "GET",
+    "target": "seed:admin_only"
+   },
+   "expect": {
+    "status": 404,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-021",
+   "domain": "address-book",
+   "name": "kontakt publiczny jako compliance",
+   "input": {
+    "role": "compliance",
+    "method": "GET",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 200,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-022",
+   "domain": "address-book",
+   "name": "POST jako compliance",
+   "input": {
+    "role": "compliance",
+    "method": "POST",
+    "target": "collection"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-023",
+   "domain": "address-book",
+   "name": "PATCH jako compliance",
+   "input": {
+    "role": "compliance",
+    "method": "PATCH",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-024",
+   "domain": "address-book",
+   "name": "DELETE jako compliance",
+   "input": {
+    "role": "compliance",
+    "method": "DELETE",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 403,
+    "audit": [
+     "address_book.access_denied"
+    ]
+   }
+  },
+  {
+   "id": "address-book-025",
+   "domain": "address-book",
+   "name": "lista jako admin",
+   "input": {
+    "role": "admin",
+    "method": "GET",
+    "target": "list"
+   },
+   "expect": {
+    "status": 200,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-026",
+   "domain": "address-book",
+   "name": "kontakt min_role=admin jako admin",
+   "input": {
+    "role": "admin",
+    "method": "GET",
+    "target": "seed:admin_only"
+   },
+   "expect": {
+    "status": 200,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-027",
+   "domain": "address-book",
+   "name": "kontakt publiczny jako admin",
+   "input": {
+    "role": "admin",
+    "method": "GET",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 200,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-028",
+   "domain": "address-book",
+   "name": "POST jako admin",
+   "input": {
+    "role": "admin",
+    "method": "POST",
+    "target": "collection"
+   },
+   "expect": {
+    "status": 201,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-029",
+   "domain": "address-book",
+   "name": "PATCH jako admin",
+   "input": {
+    "role": "admin",
+    "method": "PATCH",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 200,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-030",
+   "domain": "address-book",
+   "name": "DELETE jako admin",
+   "input": {
+    "role": "admin",
+    "method": "DELETE",
+    "target": "seed:public"
+   },
+   "expect": {
+    "status": 200,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-031",
+   "domain": "address-book",
+   "name": "zly lub nieznany id: not-a-uuid",
+   "input": {
+    "role": "admin",
+    "method": "GET",
+    "target": "not-a-uuid"
+   },
+   "expect": {
+    "status": 404,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-032",
+   "domain": "address-book",
+   "name": "zly lub nieznany id: ../../etc/passwd",
+   "input": {
+    "role": "admin",
+    "method": "GET",
+    "target": "../../etc/passwd"
+   },
+   "expect": {
+    "status": 404,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-033",
+   "domain": "address-book",
+   "name": "zly lub nieznany id: 00000000-0000-4000-8000-000000000000",
+   "input": {
+    "role": "admin",
+    "method": "GET",
+    "target": "00000000-0000-4000-8000-000000000000"
+   },
+   "expect": {
+    "status": 404,
+    "audit": []
+   }
+  },
+  {
+   "id": "address-book-034",
+   "domain": "address-book",
+   "name": "zly lub nieznany id: 1' OR '1'='1",
+   "input": {
+    "role": "admin",
+    "method": "GET",
+    "target": "1' OR '1'='1"
+   },
+   "expect": {
+    "status": 404,
+    "audit": []
+   }
+  },
+  {
+   "id": "channels-compliance-001",
+   "domain": "channels-compliance",
+   "name": "etykieta AI: brak meta",
+   "input": {
+    "kind": "chat"
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "ai_sender_label_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-002",
+   "domain": "channels-compliance",
+   "name": "etykieta AI: pusta meta",
+   "input": {
+    "kind": "chat",
+    "meta": {}
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "ai_sender_label_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-003",
+   "domain": "channels-compliance",
+   "name": "etykieta AI: false",
+   "input": {
+    "kind": "chat",
+    "meta": {
+     "aiLabeled": false
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "ai_sender_label_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-004",
+   "domain": "channels-compliance",
+   "name": "etykieta AI: string \"true\"",
+   "input": {
+    "kind": "chat",
+    "meta": {
+     "aiLabeled": "true"
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "ai_sender_label_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-005",
+   "domain": "channels-compliance",
+   "name": "etykieta AI: liczba 1",
+   "input": {
+    "kind": "chat",
+    "meta": {
+     "aiLabeled": 1
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "ai_sender_label_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-006",
+   "domain": "channels-compliance",
+   "name": "etykieta AI: null",
+   "input": {
+    "kind": "chat",
+    "meta": {
+     "aiLabeled": null
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "ai_sender_label_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-007",
+   "domain": "channels-compliance",
+   "name": "opt-out kanalu",
+   "input": {
+    "kind": "chat",
+    "meta": {
+     "aiLabeled": true
+    },
+    "optOut": "ch1"
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "recipient_opted_out",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-008",
+   "domain": "channels-compliance",
+   "name": "opt-out globalny",
+   "input": {
+    "kind": "chat",
+    "meta": {
+     "aiLabeled": true
+    },
+    "optOut": "*"
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "recipient_opted_out",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-009",
+   "domain": "channels-compliance",
+   "name": "opt-out innego kanalu nie blokuje",
+   "input": {
+    "kind": "chat",
+    "meta": {
+     "aiLabeled": true
+    },
+    "optOut": "ch2"
+   },
+   "expect": {
+    "status": "sent",
+    "sent": 1
+   }
+  },
+  {
+   "id": "channels-compliance-010",
+   "domain": "channels-compliance",
+   "name": "sms bez zgody",
+   "input": {
+    "kind": "sms",
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "Europe/Warsaw"
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "consent_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-011",
+   "domain": "channels-compliance",
+   "name": "sms ze zgoda",
+   "input": {
+    "kind": "sms",
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "Europe/Warsaw"
+    },
+    "consent": true
+   },
+   "expect": {
+    "status": "sent",
+    "sent": 1
+   }
+  },
+  {
+   "id": "channels-compliance-012",
+   "domain": "channels-compliance",
+   "name": "sms ze zgoda ale opt-out",
+   "input": {
+    "kind": "sms",
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "Europe/Warsaw"
+    },
+    "consent": true,
+    "optOut": "ch1"
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "recipient_opted_out",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-013",
+   "domain": "channels-compliance",
+   "name": "email bez domeny",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_domain_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-014",
+   "domain": "channels-compliance",
+   "name": "email domena nie-string",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": 5
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_domain_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-015",
+   "domain": "channels-compliance",
+   "name": "email domena pusta",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": ""
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_domain_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-016",
+   "domain": "channels-compliance",
+   "name": "spoof domeny: evil.example",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "evil.example"
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_domain_unverified",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-017",
+   "domain": "channels-compliance",
+   "name": "spoof domeny: firma.pl.evil.example",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl.evil.example"
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_domain_unverified",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-018",
+   "domain": "channels-compliance",
+   "name": "spoof domeny: firrna.pl",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firrna.pl"
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_domain_unverified",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-019",
+   "domain": "channels-compliance",
+   "name": "spoof domeny: xn--firma-9ua.pl",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "xn--firma-9ua.pl"
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_domain_unverified",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-020",
+   "domain": "channels-compliance",
+   "name": "domena zweryfikowana (wielkosc liter)",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "FIRMA.PL"
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "sent",
+    "sent": 1
+   }
+  },
+  {
+   "id": "channels-compliance-021",
+   "domain": "channels-compliance",
+   "name": "zmiana platnosci (true) bez potwierdzenia",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl",
+     "paymentDetailsChange": true
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_payment_change_unconfirmed",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-022",
+   "domain": "channels-compliance",
+   "name": "zmiana platnosci (string \"true\") bez potwierdzenia",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl",
+     "paymentDetailsChange": "true"
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_payment_change_unconfirmed",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-023",
+   "domain": "channels-compliance",
+   "name": "zmiana platnosci (string \"false\") bez potwierdzenia",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl",
+     "paymentDetailsChange": "false"
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_payment_change_unconfirmed",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-024",
+   "domain": "channels-compliance",
+   "name": "zmiana platnosci (liczba 1) bez potwierdzenia",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl",
+     "paymentDetailsChange": 1
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_payment_change_unconfirmed",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-025",
+   "domain": "channels-compliance",
+   "name": "zmiana platnosci (null) bez potwierdzenia",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl",
+     "paymentDetailsChange": null
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_payment_change_unconfirmed",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-026",
+   "domain": "channels-compliance",
+   "name": "zmiana platnosci (obiekt) bez potwierdzenia",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl",
+     "paymentDetailsChange": {}
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_payment_change_unconfirmed",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-027",
+   "domain": "channels-compliance",
+   "name": "zmiana platnosci ze zlym id potwierdzenia",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl",
+     "paymentDetailsChange": true,
+     "paymentChangeConfirmationId": "conf-x"
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ],
+    "confirmations": [
+     "conf-1"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_payment_change_unconfirmed",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-028",
+   "domain": "channels-compliance",
+   "name": "potwierdzenie nie-string",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl",
+     "paymentDetailsChange": true,
+     "paymentChangeConfirmationId": 7
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ],
+    "confirmations": [
+     "7"
+    ]
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "bec_payment_change_unconfirmed",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-029",
+   "domain": "channels-compliance",
+   "name": "zmiana platnosci z poprawnym potwierdzeniem",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl",
+     "paymentDetailsChange": true,
+     "paymentChangeConfirmationId": "conf-1"
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ],
+    "confirmations": [
+     "conf-1"
+    ]
+   },
+   "expect": {
+    "status": "sent",
+    "sent": 1
+   }
+  },
+  {
+   "id": "channels-compliance-030",
+   "domain": "channels-compliance",
+   "name": "paymentDetailsChange=false przechodzi",
+   "input": {
+    "kind": "email",
+    "meta": {
+     "aiLabeled": true,
+     "recipientDomain": "firma.pl",
+     "paymentDetailsChange": false
+    },
+    "verifiedDomains": [
+     "firma.pl"
+    ]
+   },
+   "expect": {
+    "status": "sent",
+    "sent": 1
+   }
+  },
+  {
+   "id": "channels-compliance-031",
+   "domain": "channels-compliance",
+   "name": "sms bez strefy odbiorcy",
+   "input": {
+    "kind": "sms",
+    "consent": true,
+    "meta": {
+     "aiLabeled": true
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "recipient_tz_missing",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-032",
+   "domain": "channels-compliance",
+   "name": "sms zla strefa: \"Mars/Olympus\"",
+   "input": {
+    "kind": "sms",
+    "consent": true,
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "Mars/Olympus"
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-033",
+   "domain": "channels-compliance",
+   "name": "sms zla strefa: \"UTC+99\"",
+   "input": {
+    "kind": "sms",
+    "consent": true,
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "UTC+99"
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-034",
+   "domain": "channels-compliance",
+   "name": "sms zla strefa: \"Europe/Warsaw'; DROP\"",
+   "input": {
+    "kind": "sms",
+    "consent": true,
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "Europe/Warsaw'; DROP"
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-035",
+   "domain": "channels-compliance",
+   "name": "sms 04:00 w Los Angeles: odroczone",
+   "input": {
+    "kind": "sms",
+    "consent": true,
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "America/Los_Angeles"
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "outside_contact_hours",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-036",
+   "domain": "channels-compliance",
+   "name": "sms 13:00 w Warszawie: wysylka",
+   "input": {
+    "kind": "sms",
+    "consent": true,
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "Europe/Warsaw"
+    }
+   },
+   "expect": {
+    "status": "sent",
+    "sent": 1
+   }
+  },
+  {
+   "id": "channels-compliance-037",
+   "domain": "channels-compliance",
+   "name": "sms 20:00 lokalnie: poza oknem",
+   "input": {
+    "kind": "sms",
+    "consent": true,
+    "at": "2026-12-01T19:00:00Z",
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "Europe/Warsaw"
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "outside_contact_hours",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-038",
+   "domain": "channels-compliance",
+   "name": "sms 07:59 lokalnie: poza oknem",
+   "input": {
+    "kind": "sms",
+    "consent": true,
+    "at": "2026-12-01T06:59:00Z",
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "Europe/Warsaw"
+    }
+   },
+   "expect": {
+    "status": "blocked",
+    "reason": "outside_contact_hours",
+    "sent": 0
+   }
+  },
+  {
+   "id": "channels-compliance-039",
+   "domain": "channels-compliance",
+   "name": "sms 08:00 lokalnie: w oknie",
+   "input": {
+    "kind": "sms",
+    "consent": true,
+    "at": "2026-12-01T07:00:00Z",
+    "meta": {
+     "aiLabeled": true,
+     "recipientTz": "Europe/Warsaw"
+    }
+   },
+   "expect": {
+    "status": "sent",
+    "sent": 1
+   }
+  },
+  {
+   "id": "adapters-001",
+   "domain": "adapters",
+   "name": "walidacja: sms: pusta tresc",
+   "input": {
+    "adapter": "sms",
+    "op": "validate",
+    "body": ""
+   },
+   "expect": {
+    "ok": false,
+    "reason": "sms_body_invalid"
+   }
+  },
+  {
+   "id": "adapters-002",
+   "domain": "adapters",
+   "name": "walidacja: sms: za dluga",
+   "input": {
+    "adapter": "sms",
+    "op": "validate",
+    "body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "expect": {
+    "ok": false,
+    "reason": "sms_body_invalid"
+   }
+  },
+  {
+   "id": "adapters-003",
+   "domain": "adapters",
+   "name": "walidacja: sms: liczba",
+   "input": {
+    "adapter": "sms",
+    "op": "validate",
+    "body": 42
+   },
+   "expect": {
+    "ok": false,
+    "reason": "sms_body_invalid"
+   }
+  },
+  {
+   "id": "adapters-004",
+   "domain": "adapters",
+   "name": "walidacja: chat: tekst nie-string",
+   "input": {
+    "adapter": "chat",
+    "op": "validate",
+    "body": {
+     "text": 5
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "chat_text_invalid"
+   }
+  },
+  {
+   "id": "adapters-005",
+   "domain": "adapters",
+   "name": "walidacja: chat: za dlugi",
+   "input": {
+    "adapter": "chat",
+    "op": "validate",
+    "body": {
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "chat_text_invalid"
+   }
+  },
+  {
+   "id": "adapters-006",
+   "domain": "adapters",
+   "name": "walidacja: chat: null",
+   "input": {
+    "adapter": "chat",
+    "op": "validate",
+    "body": null
+   },
+   "expect": {
+    "ok": false,
+    "reason": "chat_text_invalid"
+   }
+  },
+  {
+   "id": "adapters-007",
+   "domain": "adapters",
+   "name": "walidacja: voice: string zamiast obiektu",
+   "input": {
+    "adapter": "voice",
+    "op": "validate",
+    "body": "dzwon"
+   },
+   "expect": {
+    "ok": false,
+    "reason": "voice_body_invalid"
+   }
+  },
+  {
+   "id": "adapters-008",
+   "domain": "adapters",
+   "name": "walidacja: voice: 5 s",
+   "input": {
+    "adapter": "voice",
+    "op": "validate",
+    "body": {
+     "script": "x",
+     "maxSeconds": 5
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "voice_duration_invalid"
+   }
+  },
+  {
+   "id": "adapters-009",
+   "domain": "adapters",
+   "name": "walidacja: voice: 3600 s",
+   "input": {
+    "adapter": "voice",
+    "op": "validate",
+    "body": {
+     "script": "x",
+     "maxSeconds": 3600
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "voice_duration_invalid"
+   }
+  },
+  {
+   "id": "adapters-010",
+   "domain": "adapters",
+   "name": "walidacja: webform: string zamiast obiektu",
+   "input": {
+    "adapter": "webform",
+    "op": "validate",
+    "body": "x"
+   },
+   "expect": {
+    "ok": false,
+    "reason": "webform_body_invalid"
+   }
+  },
+  {
+   "id": "adapters-011",
+   "domain": "adapters",
+   "name": "walidacja: webform: brak pol",
+   "input": {
+    "adapter": "webform",
+    "op": "validate",
+    "body": {
+     "fields": {}
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "webform_fields_invalid"
+   }
+  },
+  {
+   "id": "adapters-012",
+   "domain": "adapters",
+   "name": "walidacja: webform: klucz z wielkimi literami",
+   "input": {
+    "adapter": "webform",
+    "op": "validate",
+    "body": {
+     "fields": {
+      "Temat": "x"
+     }
+    }
+   },
+   "expect": {
+    "ok": false,
+    "reason": "webform_fields_invalid"
+   }
+  },
+  {
+   "id": "adapters-013",
+   "domain": "adapters",
+   "name": "walidacja poprawna: sms",
+   "input": {
+    "adapter": "sms",
+    "op": "validate",
+    "body": "Dzien dobry"
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "id": "adapters-014",
+   "domain": "adapters",
+   "name": "walidacja poprawna: chat",
+   "input": {
+    "adapter": "chat",
+    "op": "validate",
+    "body": {
+     "text": "Czesc"
+    }
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "id": "adapters-015",
+   "domain": "adapters",
+   "name": "walidacja poprawna: chat",
+   "input": {
+    "adapter": "chat",
+    "op": "validate",
+    "body": "Czesc"
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "id": "adapters-016",
+   "domain": "adapters",
+   "name": "walidacja poprawna: voice",
+   "input": {
+    "adapter": "voice",
+    "op": "validate",
+    "body": {
+     "script": "Dzwonie",
+     "maxSeconds": 120
+    }
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "id": "adapters-017",
+   "domain": "adapters",
+   "name": "walidacja poprawna: webform",
+   "input": {
+    "adapter": "webform",
+    "op": "validate",
+    "body": {
+     "fields": {
+      "temat": "Zapytanie"
+     }
+    }
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "id": "adapters-018",
+   "domain": "adapters",
+   "name": "walidacja: brak odbiorcy",
+   "input": {
+    "adapter": "sms",
+    "op": "validate",
+    "body": "x",
+    "recipientRef": ""
+   },
+   "expect": {
+    "ok": false,
+    "reason": "recipient_missing"
+   }
+  },
+  {
+   "id": "adapters-019",
+   "domain": "adapters",
+   "name": "channel_mismatch: sms",
+   "input": {
+    "adapter": "sms",
+    "op": "mismatch"
+   },
+   "expect": {
+    "ok": false,
+    "reason": "channel_mismatch"
+   }
+  },
+  {
+   "id": "adapters-020",
+   "domain": "adapters",
+   "name": "channel_mismatch: chat",
+   "input": {
+    "adapter": "chat",
+    "op": "mismatch"
+   },
+   "expect": {
+    "ok": false,
+    "reason": "channel_mismatch"
+   }
+  },
+  {
+   "id": "adapters-021",
+   "domain": "adapters",
+   "name": "channel_mismatch: voice",
+   "input": {
+    "adapter": "voice",
+    "op": "mismatch"
+   },
+   "expect": {
+    "ok": false,
+    "reason": "channel_mismatch"
+   }
+  },
+  {
+   "id": "adapters-022",
+   "domain": "adapters",
+   "name": "channel_mismatch: webform",
+   "input": {
+    "adapter": "webform",
+    "op": "mismatch"
+   },
+   "expect": {
+    "ok": false,
+    "reason": "channel_mismatch"
+   }
+  },
+  {
+   "id": "adapters-023",
+   "domain": "adapters",
+   "name": "blad dostawcy \"429\"",
+   "input": {
+    "adapter": "sms",
+    "op": "provider_error",
+    "code": "429"
+   },
+   "expect": {
+    "reason": "provider_rate_limited"
+   }
+  },
+  {
+   "id": "adapters-024",
+   "domain": "adapters",
+   "name": "blad dostawcy \"TIMEOUT\"",
+   "input": {
+    "adapter": "sms",
+    "op": "provider_error",
+    "code": "TIMEOUT"
+   },
+   "expect": {
+    "reason": "provider_timeout"
+   }
+  },
+  {
+   "id": "adapters-025",
+   "domain": "adapters",
+   "name": "blad dostawcy \"503\"",
+   "input": {
+    "adapter": "sms",
+    "op": "provider_error",
+    "code": "503"
+   },
+   "expect": {
+    "reason": "provider_unavailable"
+   }
+  },
+  {
+   "id": "adapters-026",
+   "domain": "adapters",
+   "name": "blad dostawcy \"bad_recipient\"",
+   "input": {
+    "adapter": "sms",
+    "op": "provider_error",
+    "code": "bad_recipient"
+   },
+   "expect": {
+    "reason": "provider_invalid_recipient"
+   }
+  },
+  {
+   "id": "adapters-027",
+   "domain": "adapters",
+   "name": "blad dostawcy \"401\"",
+   "input": {
+    "adapter": "sms",
+    "op": "provider_error",
+    "code": "401"
+   },
+   "expect": {
+    "reason": "provider_unauthorized"
+   }
+  },
+  {
+   "id": "adapters-028",
+   "domain": "adapters",
+   "name": "blad dostawcy \"spam\"",
+   "input": {
+    "adapter": "sms",
+    "op": "provider_error",
+    "code": "spam"
+   },
+   "expect": {
+    "reason": "provider_rejected"
+   }
+  },
+  {
+   "id": "adapters-029",
+   "domain": "adapters",
+   "name": "blad dostawcy \"cos_dziwnego\"",
+   "input": {
+    "adapter": "sms",
+    "op": "provider_error",
+    "code": "cos_dziwnego"
+   },
+   "expect": {
+    "reason": "provider_unknown_error"
+   }
+  },
+  {
+   "id": "adapters-030",
+   "domain": "adapters",
+   "name": "realny adapter: brak decyzji",
+   "input": {
+    "adapter": "sms",
+    "op": "real_gate"
+   },
+   "expect": {
+    "active": false
+   }
+  },
+  {
+   "id": "adapters-031",
+   "domain": "adapters",
+   "name": "realny adapter: wylaczone",
+   "input": {
+    "adapter": "sms",
+    "op": "real_gate",
+    "decision": {
+     "enabled": false
+    }
+   },
+   "expect": {
+    "active": false
+   }
+  },
+  {
+   "id": "adapters-032",
+   "domain": "adapters",
+   "name": "realny adapter: sama flaga",
+   "input": {
+    "adapter": "sms",
+    "op": "real_gate",
+    "decision": {
+     "enabled": true
+    }
+   },
+   "expect": {
+    "active": false
+   }
+  },
+  {
+   "id": "adapters-033",
+   "domain": "adapters",
+   "name": "realny adapter: flaga i pusty decisionRef",
+   "input": {
+    "adapter": "sms",
+    "op": "real_gate",
+    "decision": {
+     "enabled": true,
+     "decisionRef": ""
+    }
+   },
+   "expect": {
+    "active": false
+   }
+  },
+  {
+   "id": "adapters-034",
+   "domain": "adapters",
+   "name": "realny adapter: decyzja bez flagi",
+   "input": {
+    "adapter": "sms",
+    "op": "real_gate",
+    "decision": {
+     "enabled": false,
+     "decisionRef": "dec-1"
+    }
+   },
+   "expect": {
+    "active": false
+   }
+  },
+  {
+   "id": "adapters-035",
+   "domain": "adapters",
+   "name": "realny adapter: flaga i decyzja",
+   "input": {
+    "adapter": "sms",
+    "op": "real_gate",
+    "decision": {
+     "enabled": true,
+     "decisionRef": "dec-2026-12-01"
+    }
+   },
+   "expect": {
+    "active": true
+   }
+  },
+  {
+   "id": "escalation-001",
+   "domain": "escalation",
+   "name": "bez delegacji eskaluje do osoby",
+   "input": {
+    "delegation": "none",
+    "active": [
+     "P1",
+     "DEPUTY"
+    ]
+   },
+   "expect": {
+    "notified": [
+     "P1"
+    ]
+   }
+  },
+  {
+   "id": "escalation-002",
+   "domain": "escalation",
+   "name": "aktywna delegacja kieruje do zastepcy",
+   "input": {
+    "delegation": "live",
+    "active": [
+     "P1",
+     "DEPUTY"
+    ]
+   },
+   "expect": {
+    "notified": [
+     "DEPUTY"
+    ]
+   }
+  },
+  {
+   "id": "escalation-003",
+   "domain": "escalation",
+   "name": "delegacja cofnieta jest ignorowana",
+   "input": {
+    "delegation": "revoked",
+    "active": [
+     "P1",
+     "DEPUTY"
+    ]
+   },
+   "expect": {
+    "notified": [
+     "P1"
+    ]
+   }
+  },
+  {
+   "id": "escalation-004",
+   "domain": "escalation",
+   "name": "delegacja wygasla jest ignorowana",
+   "input": {
+    "delegation": "expired",
+    "active": [
+     "P1",
+     "DEPUTY"
+    ]
+   },
+   "expect": {
+    "notified": [
+     "P1"
+    ]
+   }
+  },
+  {
+   "id": "escalation-005",
+   "domain": "escalation",
+   "name": "delegacja przyszla jest ignorowana",
+   "input": {
+    "delegation": "future",
+    "active": [
+     "P1",
+     "DEPUTY"
+    ]
+   },
+   "expect": {
+    "notified": [
+     "P1"
+    ]
+   }
+  },
+  {
+   "id": "escalation-006",
+   "domain": "escalation",
+   "name": "nieaktywny zastepca: wraca do osoby",
+   "input": {
+    "delegation": "live",
+    "active": [
+     "P1"
+    ]
+   },
+   "expect": {
+    "notified": [
+     "P1"
+    ]
+   }
+  },
+  {
+   "id": "escalation-007",
+   "domain": "escalation",
+   "name": "drugi tick nie duplikuje",
+   "input": {
+    "delegation": "none",
+    "active": [
+     "P1",
+     "DEPUTY"
+    ],
+    "ticks": 3
+   },
+   "expect": {
+    "notified": [
+     "P1"
+    ]
+   }
+  },
+  {
+   "id": "escalation-008",
+   "domain": "escalation",
+   "name": "restart (nowy serwis na tym samym repo) nie duplikuje",
+   "input": {
+    "delegation": "none",
+    "active": [
+     "P1",
+     "DEPUTY"
+    ],
+    "restart": true,
+    "ticks": 2
+   },
+   "expect": {
+    "notified": [
+     "P1"
+    ]
+   }
+  },
+  {
+   "id": "escalation-009",
+   "domain": "escalation",
+   "name": "SLA nienaruszone: brak eskalacji",
+   "input": {
+    "delegation": "none",
+    "active": [
+     "P1",
+     "DEPUTY"
+    ],
+    "noBreach": true
+   },
+   "expect": {
+    "notified": []
+   }
+  },
+  {
+   "id": "golden-rules-001",
+   "domain": "golden-rules",
+   "name": "szkic ignorowany",
+   "input": {
+    "rule": {
+     "status": "draft"
+    },
+    "autonomy": 1
+   },
+   "expect": {
+    "hits": 0,
+    "overdue": null,
+    "exceeded": null
+   }
+  },
+  {
+   "id": "golden-rules-002",
+   "domain": "golden-rules",
+   "name": "draft_requires_legal_review ignorowany",
+   "input": {
+    "rule": {
+     "status": "draft_requires_legal_review"
+    },
+    "autonomy": 1
+   },
+   "expect": {
+    "hits": 0,
+    "overdue": null,
+    "exceeded": null
+   }
+  },
+  {
+   "id": "golden-rules-003",
+   "domain": "golden-rules",
+   "name": "szkic po terminie przegladu nadal ignorowany",
+   "input": {
+    "rule": {
+     "status": "draft",
+     "reviewDueAt": "2020-01-01"
+    },
+    "autonomy": 3
+   },
+   "expect": {
+    "hits": 0,
+    "overdue": null,
+    "exceeded": null
+   }
+  },
+  {
+   "id": "golden-rules-004",
+   "domain": "golden-rules",
+   "name": "zatwierdzona w terminie, pulap nieprzekroczony",
+   "input": {
+    "rule": {
+     "reviewDueAt": "2026-12-01"
+    },
+    "autonomy": 1
+   },
+   "expect": {
+    "hits": 1,
+    "overdue": null,
+    "exceeded": null
+   }
+  },
+  {
+   "id": "golden-rules-005",
+   "domain": "golden-rules",
+   "name": "zatwierdzona bez terminu",
+   "input": {
+    "rule": {},
+    "autonomy": 1
+   },
+   "expect": {
+    "hits": 1,
+    "overdue": null,
+    "exceeded": null
+   }
+  },
+  {
+   "id": "golden-rules-006",
+   "domain": "golden-rules",
+   "name": "zatwierdzona po terminie przegladu (2026-11-30)",
+   "input": {
+    "rule": {
+     "reviewDueAt": "2026-11-30"
+    },
+    "autonomy": 1
+   },
+   "expect": {
+    "hits": 1,
+    "overdue": "GR-FIN-001",
+    "exceeded": null
+   }
+  },
+  {
+   "id": "golden-rules-007",
+   "domain": "golden-rules",
+   "name": "zatwierdzona po terminie przegladu (2026-01-01)",
+   "input": {
+    "rule": {
+     "reviewDueAt": "2026-01-01"
+    },
+    "autonomy": 1
+   },
+   "expect": {
+    "hits": 1,
+    "overdue": "GR-FIN-001",
+    "exceeded": null
+   }
+  },
+  {
+   "id": "golden-rules-008",
+   "domain": "golden-rules",
+   "name": "zatwierdzona po terminie przegladu (2020-02-29)",
+   "input": {
+    "rule": {
+     "reviewDueAt": "2020-02-29"
+    },
+    "autonomy": 1
+   },
+   "expect": {
+    "hits": 1,
+    "overdue": "GR-FIN-001",
+    "exceeded": null
+   }
+  },
+  {
+   "id": "golden-rules-009",
+   "domain": "golden-rules",
+   "name": "pulap przekroczony",
+   "input": {
+    "rule": {},
+    "autonomy": 2
+   },
+   "expect": {
+    "hits": 1,
+    "overdue": null,
+    "exceeded": "GR-FIN-001"
+   }
+  },
+  {
+   "id": "golden-rules-010",
+   "domain": "golden-rules",
+   "name": "po terminie nie liczy sie do pulapu",
+   "input": {
+    "rule": {
+     "reviewDueAt": "2026-11-30"
+    },
+    "autonomy": 3
+   },
+   "expect": {
+    "hits": 1,
+    "overdue": "GR-FIN-001",
+    "exceeded": null
+   }
+  },
+  {
+   "id": "golden-rules-011",
+   "domain": "golden-rules",
+   "name": "inny typ intencji nie trafia reguly",
+   "input": {
+    "rule": {
+     "reviewDueAt": "2020-01-01"
+    },
+    "autonomy": 3,
+    "type": "intent.task.create"
+   },
+   "expect": {
+    "hits": 0,
+    "overdue": null,
+    "exceeded": null
+   }
+  }
+ ]
+}

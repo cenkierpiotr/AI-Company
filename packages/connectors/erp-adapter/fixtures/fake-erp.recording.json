@@ -1,0 +1,40 @@
+{
+  "system": "recording-v1",
+  "purchaseOrders": [
+    {
+      "changedAt": "2026-11-01T08:00:00Z",
+      "record": {
+        "poNumber": "PO-2026-0001",
+        "supplierNipHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "orderDate": "2026-11-01",
+        "currency": "PLN",
+        "lines": [
+          { "lineNo": 1, "sku": "SKU-100", "qty": "10", "unit": "szt", "unitPriceMinor": 1250 },
+          { "lineNo": 2, "sku": "SKU-200", "qty": "2.5", "unit": "kg", "unitPriceMinor": 9990 }
+        ]
+      }
+    },
+    {
+      "changedAt": "2026-11-15T09:30:00Z",
+      "record": {
+        "poNumber": "PO-2026-0002",
+        "supplierNipHash": null,
+        "orderDate": "2026-11-15",
+        "currency": "PLN",
+        "lines": [{ "lineNo": 1, "sku": "SKU-300", "qty": "1", "unit": "szt", "unitPriceMinor": 100000 }]
+      }
+    }
+  ],
+  "goodsReceipts": [
+    {
+      "changedAt": "2026-11-05T10:00:00Z",
+      "record": {
+        "grNumber": "PZ-2026-0001",
+        "poNumber": "PO-2026-0001",
+        "receiptDate": "2026-11-05",
+        "erpDocType": "PZ",
+        "lines": [{ "lineNo": 1, "sku": "SKU-100", "qty": "10", "unit": "szt" }]
+      }
+    }
+  ]
+}

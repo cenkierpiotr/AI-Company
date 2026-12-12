@@ -1,0 +1,14 @@
+# W53 Task 4: umowa najmu. Agent przygotowuje szkic; zatwierdzenie zawsze przez czlowieka (intent.facilities.lease).
+id: 00000000-0000-4000-8000-000000005311
+name: facility-lease
+trigger:
+  event_type: evt.facilities.lease_requested
+steps:
+  - id: draft
+    kind: assign_task
+    agent: facilities-lease-drafter
+    task_type: facilities.draft_lease
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.facilities.lease

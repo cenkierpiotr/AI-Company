@@ -1,0 +1,18 @@
+# W51 Task 7: publikacja nowej wersji polityki lub procedury. Szkic agenta to propozycja; opublikowanie zawsze przez czlowieka (intent.policies.publish).
+id: 00000000-0000-4000-8000-000000514002
+name: policies-publish
+trigger:
+  event_type: evt.policies.version_drafted
+steps:
+  - id: review
+    kind: assign_task
+    agent: policy-steward
+    task_type: policies.check_version_consistency
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.policies.publish
+  - id: remind
+    kind: assign_task
+    agent: policy-steward
+    task_type: policies.remind_pending_acknowledgements

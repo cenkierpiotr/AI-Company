@@ -1,0 +1,46 @@
+import type { Scenario } from '../engine/types';
+
+// Scenariusz: windykacja należności (wizja produktu, dział jeszcze nie zaimplementowany w core).
+const windykacja: Scenario = {
+  id: 'windykacja',
+  title: 'Windykacja: przypomnienie, ugoda, eskalacja',
+  durationMs: 36000,
+  agents: [
+    { id: 'wind', name: 'Agent Windykacji', role: 'finanse', emoji: '📑' },
+    { id: 'ola', name: 'Agent Księgowości Ola', role: 'ksiegowosc', emoji: '🧾' },
+    { id: 'prawny', name: 'Agent Prawny Leon', role: 'prawny', emoji: '⚖️' },
+    { id: 'jan', name: 'Jan Kasprzak', role: 'finanse', emoji: '👨‍💼' },
+    { id: 'klient', name: 'Klient Brenta Sp.', role: 'zewnetrzny', emoji: '🏢' },
+    { id: 'bank', name: 'Bank', role: 'zewnetrzny', emoji: '🏦' },
+  ],
+  events: [
+    { t: 0, type: 'caption', text: 'Lumera: faktura sprzedażowa po terminie płatności' },
+    { t: 300, type: 'metric', key: 'po_terminie', value: 1 },
+    { t: 300, type: 'metric', key: 'odzyskane', value: 0 },
+    { t: 900, type: 'status', agent: 'wind', status: 'working', note: 'Przegląd należności po terminie' },
+    { t: 1700, type: 'tool', agent: 'wind', tool: 'ksiegi.naleznosci_po_terminie', args: 'dni>7', result: 'Brenta: faktura po terminie od 9 dni', durationMs: 1500 },
+    { t: 3600, type: 'message', from: 'wind', to: 'ola', channel: 'nats', text: 'Ola, sprawdź, czy wpłata od Brenta nie wisi nierozliczona na koncie.' },
+    { t: 4400, type: 'tool', agent: 'ola', tool: 'bank.sprawdz_wplywy', args: 'kontrahent="Brenta"', result: 'Brak wpłaty', durationMs: 1500 },
+    { t: 6300, type: 'message', from: 'ola', to: 'wind', channel: 'nats', text: 'Wpłaty nie ma, faktura nadal otwarta.' },
+    { t: 7400, type: 'status', agent: 'wind', status: 'working', note: 'Przygotowuję uprzejme przypomnienie' },
+    { t: 8200, type: 'draft', agent: 'wind', title: 'Przypomnienie do klienta', typingMsPerChar: 24, body: 'Dzień dobry,\nuprzejmie przypominamy o fakturze po terminie.\nJeśli płatność już poszła, prosimy zignorować wiadomość.\nChętnie ustalimy dogodny termin.' },
+    { t: 14500, type: 'message', from: 'wind', to: 'klient', channel: 'email', text: 'Dzień dobry, uprzejmie przypominamy o fakturze po terminie. Chętnie ustalimy dogodny termin.' },
+    { t: 15500, type: 'caption', text: 'Pierwszy krok zawsze uprzejmy' },
+    { t: 17500, type: 'message', from: 'klient', to: 'wind', channel: 'email', text: 'Mamy chwilowy problem z płynnością. Czy możemy rozłożyć płatność na dwie części?' },
+    { t: 18800, type: 'status', agent: 'wind', status: 'thinking', note: 'Oceniam propozycję ugody' },
+    { t: 19600, type: 'message', from: 'wind', to: 'prawny', channel: 'nats', text: 'Leon, klient prosi o rozłożenie na dwie części. Przygotuj projekt ugody.' },
+    { t: 20400, type: 'tool', agent: 'prawny', tool: 'dokument.projekt_ugody', args: 'klient="Brenta", raty=2', result: 'Projekt ugody gotowy', durationMs: 2000 },
+    { t: 22800, type: 'status', agent: 'wind', status: 'waiting_human', note: 'Ugoda wymaga decyzji człowieka' },
+    { t: 23000, type: 'message', from: 'wind', to: 'jan', channel: 'sms', text: 'Jan, klient Brenta prosi o dwie raty. Projekt ugody czeka na Twoją decyzję.' },
+    { t: 23200, type: 'caption', text: 'Zgodę na ugodę wydaje człowiek, nie agent' },
+    { t: 26500, type: 'message', from: 'jan', to: 'wind', channel: 'human', text: 'Zgoda, ale pierwsza rata w ciągu tygodnia.' },
+    { t: 28000, type: 'approval', agent: 'wind', human: 'Jan Kasprzak', decision: 'approved', note: 'Pierwsza rata w tygodniu' },
+    { t: 28500, type: 'message', from: 'wind', to: 'klient', channel: 'email', text: 'Akceptujemy dwie raty, pierwsza do końca tygodnia. Projekt ugody w załączeniu.' },
+    { t: 30500, type: 'message', from: 'bank', to: 'ola', channel: 'nats', text: 'Wpłynęła pierwsza rata od Brenta.' },
+    { t: 31300, type: 'tool', agent: 'ola', tool: 'ksiegi.rozlicz_wplate', args: 'kontrahent="Brenta"', result: 'Rozliczono pierwszą ratę', durationMs: 1400 },
+    { t: 33000, type: 'metric', key: 'odzyskane', value: 1 },
+    { t: 33300, type: 'status', agent: 'wind', status: 'done', note: 'Ugoda w toku' },
+    { t: 34500, type: 'caption', text: 'AI Company OS: windykacja uprzejma, szybka i pod kontrolą człowieka' },
+  ],
+};
+export default windykacja;

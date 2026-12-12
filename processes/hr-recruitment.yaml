@@ -1,0 +1,22 @@
+# W47 Task 6: proces rekrutacji. Rekomendacja agenta to tylko propozycja; oferta zawsze przez decyzje czlowieka (intent.hr.offer).
+id: 00000000-0000-4000-8000-0000000000e6
+name: hr-recruitment
+trigger:
+  event_type: evt.candidate.registered
+steps:
+  - id: screen
+    kind: assign_task
+    agent: hr-recruiter
+    task_type: hr.screen_candidate
+  - id: schedule_interview
+    kind: assign_task
+    agent: hr-recruiter
+    task_type: hr.schedule_interview
+  - id: prepare_onboarding
+    kind: assign_task
+    agent: hr-onboarding-agent
+    task_type: hr.prepare_onboarding
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.hr.offer

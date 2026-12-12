@@ -1,0 +1,11 @@
+[Unit]
+Description=ACOS cwiczenie odtwarzania raz w tygodniu (niedziela, w dzien)
+
+[Timer]
+OnCalendar=Sun *-*-* 11:30:00
+RandomizedDelaySec=600
+Persistent=true
+Unit=acos-restore-drill.service
+
+[Install]
+WantedBy=timers.target

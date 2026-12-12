@@ -1,0 +1,14 @@
+# W49 agile: zamkniecie sprintu. Agent proponuje, zamkniecie zatwierdza czlowiek (intent.agile.sprint_close).
+id: 00000000-0000-4000-8000-000000004951
+name: agile-sprint-close
+trigger:
+  event_type: evt.agile.sprint_due
+steps:
+  - id: prepare_close
+    kind: assign_task
+    agent: agile-sprint-planner
+    task_type: agile.prepare_sprint_close
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.agile.sprint_close

@@ -1,0 +1,14 @@
+# W47 Task 8: zgloszenia do urzedow (JPK_V7, ZUS DRA, e-Deklaracje). Agent przygotowuje szkic; zlozenie zawsze przez decyzje czlowieka (intent.authority.submit).
+id: 00000000-0000-4000-8000-0000000000f8
+name: authority-filing
+trigger:
+  event_type: evt.authority.period.closed
+steps:
+  - id: prepare_draft
+    kind: assign_task
+    agent: authority-filing-drafter
+    task_type: authority.prepare_filing
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.authority.submit

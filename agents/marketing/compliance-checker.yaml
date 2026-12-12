@@ -1,0 +1,14 @@
+api_version: v1alpha1
+name: compliance-checker
+role: Kontrola zgodnosci kampanii (wypis, brak obietnic bez pokrycia, brak cen); tylko opinia, bez akcji zewnetrznych
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-0000000000e3
+tools:
+  - query_domain
+  - record_kpi_metric
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  untrusted: attention
+  routine: routine

@@ -1,0 +1,24 @@
+{
+  "name": "@acos/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@acos/agent-worker": "workspace:*",
+    "@acos/contracts": "workspace:*",
+    "@acos/core": "workspace:*",
+    "@acos/crypto": "workspace:*",
+    "@acos/guardrails": "workspace:*",
+    "@acos/testing": "workspace:*",
+    "@axe-core/playwright": "^4.14.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@playwright/test": "^1.65.1",
+    "fastify": "^5.12.8",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  }
+}

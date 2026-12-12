@@ -1,0 +1,14 @@
+# W53 Task 8: publikacja artykulu wiedzy. Agent przygotowuje szkic; publikacja przez decyzje czlowieka (intent.km.publish).
+id: 00000000-0000-4000-8000-000000005308
+name: knowledge-publish
+trigger:
+  event_type: evt.km.article_requested
+steps:
+  - id: draft
+    kind: assign_task
+    agent: km-drafter
+    task_type: km.draft_article
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.km.publish

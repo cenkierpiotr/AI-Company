@@ -1,0 +1,22 @@
+# W51 Task 6: audyt wewnetrzny. Agent planuje audyt, zapisuje ustalenia i szkicuje raport; zamkniecie ustalen i raport koncowy tylko czlowiek.
+id: 00000000-0000-4000-8000-000000000372
+name: internal-audit
+trigger:
+  event_type: evt.internal_audit.planned
+steps:
+  - id: prepare
+    kind: assign_task
+    agent: audit-planner
+    task_type: internal_audit.prepare
+  - id: track_findings
+    kind: assign_task
+    agent: finding-tracker
+    task_type: internal_audit.track_findings
+  - id: close_findings
+    kind: approval
+    zone: critical
+    intent_type: intent.internal_audit.close_finding
+  - id: final_report
+    kind: approval
+    zone: critical
+    intent_type: intent.internal_audit.final_report

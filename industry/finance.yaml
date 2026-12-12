@@ -1,0 +1,15 @@
+id: finance
+label: "Finanse"
+description: "Instytucja lub firma regulowana finansowo: AML, nadzór, ciągłość operacyjna i odporność cyfrowa."
+min_profile: medium
+departments: [finance, p2p, compliance, audit, it, sales, support, marketing, hr, collections, legal, authorities]
+processes: [p2p, sales-lead, support-ticket, marketing-campaign, hr-recruitment, collections, legal-contract, authority-filing]
+agent_roles: [ai-finance, ai-p2p, ai-compliance, ai-audit, ai-it, ai-sales, ai-support, ai-marketing, ai-hr, ai-collections, ai-legal, ai-authorities]
+compliance: [rodo, ai_act, jpk_vat, aml, knf, psd2, dora, iso_27001]
+flags:
+  RISK_ENABLED: true
+  ISMS_ENABLED: true
+  LEDGER_ENABLED: true
+  BUDGETING_ENABLED: true
+  HR_ENABLED: true
+  AUTHORITIES_ENABLED: true

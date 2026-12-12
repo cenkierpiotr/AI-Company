@@ -1,0 +1,10 @@
+title = "ai-company-os gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Pliki bez sekretow"
+paths = [
+  '''pnpm-lock\.yaml''',
+]

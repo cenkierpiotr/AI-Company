@@ -1,0 +1,18 @@
+# W51 Task 6: przeglad ryzyka zawodowego i szkolen BHP. Ocena agenta to propozycja; zatwierdzenie oceny zawsze przez czlowieka (intent.bhp.risk_approve).
+id: 00000000-0000-4000-8000-000000513002
+name: bhp-risk-review
+trigger:
+  event_type: evt.bhp.review_due
+steps:
+  - id: trainings
+    kind: assign_task
+    agent: bhp-inspector
+    task_type: bhp.check_expiring_trainings
+  - id: assess
+    kind: assign_task
+    agent: bhp-inspector
+    task_type: bhp.assess_workplace_risk
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.bhp.risk_approve

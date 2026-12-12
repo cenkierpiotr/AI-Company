@@ -1,0 +1,14 @@
+id: healthcare
+label: "Zdrowie"
+description: "Placówka lub dostawca usług zdrowotnych: dane szczególnych kategorii, rejestracja pacjentów i wyroby medyczne."
+min_profile: small
+departments: [finance, p2p, compliance, audit, it, support, hr, legal, authorities]
+processes: [p2p, support-ticket, hr-recruitment, legal-contract, authority-filing]
+agent_roles: [ai-finance, ai-p2p, ai-compliance, ai-audit, ai-it, ai-support, ai-hr, ai-legal, ai-authorities]
+compliance: [rodo, ai_act, ksef, jpk_vat, dane_zdrowotne, wyroby_medyczne, bhp, kodeks_pracy]
+flags:
+  ISMS_ENABLED: true
+  RISK_ENABLED: true
+  SUPPORT_ENABLED: true
+  HR_ENABLED: true
+  AUTHORITIES_ENABLED: true

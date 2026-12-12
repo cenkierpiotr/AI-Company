@@ -1,0 +1,16 @@
+{
+  "name": "po-pl-cp1250",
+  "version": 1,
+  "kind": "purchase_orders",
+  "format": { "delimiter": ";", "encoding": "windows-1250", "decimalSeparator": ",", "dateFormat": "DD.MM.YYYY" },
+  "columns": {
+    "poNumber": "Numer zamówienia",
+    "lineNo": "Lp",
+    "sku": "Indeks",
+    "qty": "Ilość",
+    "unit": "J.m.",
+    "unitPrice": "Cena jedn.",
+    "orderDate": "Data zamówienia",
+    "supplierNip": "NIP dostawcy"
+  }
+}

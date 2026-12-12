@@ -1,0 +1,50 @@
+# Konfiguracja Prometheusa dla profilu compose "monitoring" (nazwy hostow = serwisy Compose).
+# Reguly: infra/prometheus/rules/*.yml. Token /metrics czytany z pliku sekretu (nie z konfiguracji).
+# Alerty: dodaj Alertmanager (sekcja alerting) lub podepnij zewnetrzny; bez niego reguly widac w UI Prometheusa.
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+scrape_configs:
+  - job_name: acos-core
+    metrics_path: /metrics
+    scheme: http
+    authorization:
+      type: Bearer
+      credentials_file: /run/secrets/acos_metrics_token
+    static_configs:
+      - targets: ["core:3000"]
+
+  # Sonda zdrowia (reguly uzywaja probe_success{job="acos-healthz"}).
+  - job_name: acos-healthz
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets: ["http://core:3000/healthz"]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  - job_name: node
+    static_configs:
+      - targets: ["node-exporter:9100"]
+
+  - job_name: nats
+    static_configs:
+      - targets: ["nats-exporter:7777"]
+
+  # Job "acos-proxy" (reguly o 5xx na proxy) dodaj dopiero, gdy przed core stoi reverse proxy z metrykami;
+  # reguly oparte na acos_http_requests_total z jobu acos-core dzialaja bez niego.

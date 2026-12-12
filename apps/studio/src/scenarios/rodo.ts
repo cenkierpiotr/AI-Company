@@ -1,0 +1,52 @@
+import type { Scenario } from '../engine/types';
+
+// Scenariusz: wniosek RODO o dostęp do danych (dane syntetyczne, firma Lumera).
+const rodo: Scenario = {
+  id: 'rodo',
+  title: 'Wniosek RODO: agenci zbierają dane osoby i przygotowują odpowiedź',
+  durationMs: 38000,
+  agents: [
+    { id: 'bruno', name: 'Agent Obsługi Bruno', role: 'obsluga', emoji: '🎧' },
+    { id: 'kamil', name: 'Agent Compliance Kamil', role: 'compliance', emoji: '🛡️' },
+    { id: 'zofia', name: 'Agent Sprzedaży Zofia', role: 'sprzedaz', emoji: '💼' },
+    { id: 'iwo', name: 'Agent ERP Iwo', role: 'it', emoji: '🗄️' },
+    { id: 'inspektor', name: 'Inspektor Anna Rak', role: 'zarzad', emoji: '👩‍⚖️' },
+    { id: 'osoba', name: 'Osoba zgłaszająca', role: 'obsluga', emoji: '🙋' },
+  ],
+  events: [
+    { t: 0, type: 'caption', text: 'Lumera: wniosek o dostęp do danych osobowych' },
+    { t: 300, type: 'metric', key: 'systemy', value: 0 },
+    { t: 300, type: 'metric', key: 'dni_do_terminu', value: 30 },
+    { t: 800, type: 'message', from: 'osoba', to: 'bruno', channel: 'email', text: 'Dzień dobry, proszę o informację, jakie moje dane przetwarzacie.' },
+    { t: 1800, type: 'status', agent: 'bruno', status: 'thinking', note: 'Rozpoznaję wniosek RODO' },
+    { t: 2800, type: 'tool', agent: 'bruno', tool: 'mail.klasyfikuj', args: 'wiadomosc="wniosek-0311"', result: 'Wniosek o dostęp, art. 15, termin 30 dni', durationMs: 1500 },
+    { t: 4800, type: 'message', from: 'bruno', to: 'kamil', channel: 'nats', text: 'Kamil, wniosek o dostęp do danych. Potwierdź tożsamość i zbierz dane z systemów.' },
+    { t: 5800, type: 'status', agent: 'kamil', status: 'working', note: 'Weryfikuję tożsamość' },
+    { t: 6600, type: 'tool', agent: 'kamil', tool: 'rodo.zweryfikuj_tozsamosc', args: 'wniosek="0311"', result: 'Tożsamość potwierdzona kodem z e-maila', durationMs: 1800 },
+    { t: 8800, type: 'message', from: 'kamil', to: 'zofia', channel: 'nats', text: 'Zofia, wyślij wszystko, co masz w CRM o tej osobie.' },
+    { t: 9000, type: 'message', from: 'kamil', to: 'iwo', channel: 'nats', text: 'Iwo, to samo z ERP: zamówienia i faktury.' },
+    { t: 9800, type: 'status', agent: 'zofia', status: 'working', note: 'Przeszukuję CRM' },
+    { t: 9900, type: 'status', agent: 'iwo', status: 'working', note: 'Przeszukuję ERP' },
+    { t: 10600, type: 'tool', agent: 'zofia', tool: 'crm.eksport_osoby', args: 'osoba="wniosek-0311"', result: '3 kontakty, 2 notatki', durationMs: 1800 },
+    { t: 10800, type: 'tool', agent: 'iwo', tool: 'erp.eksport_osoby', args: 'osoba="wniosek-0311"', result: '4 zamówienia, 4 faktury', durationMs: 2000 },
+    { t: 13000, type: 'metric', key: 'systemy', value: 2 },
+    { t: 13200, type: 'message', from: 'zofia', to: 'kamil', channel: 'nats', text: 'CRM: trzy kontakty i dwie notatki, przekazane.' },
+    { t: 13600, type: 'message', from: 'iwo', to: 'kamil', channel: 'nats', text: 'ERP: cztery zamówienia i cztery faktury, przekazane.' },
+    { t: 14800, type: 'caption', text: 'Agenci zbierają dane z kilku systemów równolegle' },
+    { t: 15200, type: 'status', agent: 'kamil', status: 'working', note: 'Składam odpowiedź' },
+    { t: 16000, type: 'tool', agent: 'kamil', tool: 'rodo.zlozyc_odpowiedz', args: 'zrodla=["crm","erp"]', result: 'Szkic odpowiedzi z celami i okresami przechowywania', durationMs: 2200 },
+    { t: 18500, type: 'draft', agent: 'kamil', title: 'Odpowiedź na wniosek 0311', typingMsPerChar: 24, body: 'Dzień dobry,\nprzetwarzamy Pani/Pana dane w celu realizacji zamówień i rozliczeń.\nZakres: dane kontaktowe, historia zamówień i faktur.\nOkres przechowywania zgodny z przepisami o rachunkowości.\nPrzysługuje Pani/Panu prawo do sprostowania i usunięcia danych.' },
+    { t: 28000, type: 'status', agent: 'kamil', status: 'waiting_human', note: 'Odpowiedź czeka na inspektora' },
+    { t: 28200, type: 'message', from: 'kamil', to: 'inspektor', channel: 'sms', text: 'Anno, odpowiedź na wniosek RODO gotowa do akceptacji.' },
+    { t: 28400, type: 'caption', text: 'Decyzję w sprawie danych osobowych zawsze podejmuje człowiek' },
+    { t: 31000, type: 'message', from: 'inspektor', to: 'kamil', channel: 'human', text: 'Treść poprawna, wysyłamy.' },
+    { t: 32500, type: 'approval', agent: 'kamil', human: 'Anna Rak', decision: 'approved', note: 'Zgodne z art. 15' },
+    { t: 33000, type: 'status', agent: 'kamil', status: 'working', note: 'Wysyłam odpowiedź' },
+    { t: 33900, type: 'tool', agent: 'kamil', tool: 'mail.wyslij', args: 'do="osoba@przyklad.example"', result: 'Odpowiedź wysłana, zapis w audycie', durationMs: 1200 },
+    { t: 35500, type: 'message', from: 'kamil', to: 'osoba', channel: 'email', text: 'Dzień dobry, w załączeniu odpowiedź na Pani/Pana wniosek o dostęp do danych.' },
+    { t: 36500, type: 'status', agent: 'kamil', status: 'done', note: 'Wniosek zamknięty' },
+    { t: 37000, type: 'caption', text: 'AI Company OS: wniosek RODO w minuty, nie w tygodnie' },
+  ],
+};
+
+export default rodo;

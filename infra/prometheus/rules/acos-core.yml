@@ -1,0 +1,106 @@
+# W1: alerty rdzenia ACOS (dostepnosc core, kopie, kolejka DLQ, bledy 5xx).
+# Zrodla metryk (rdzen sam wystawia tylko metryki integracji i telefonii, GET /metrics z Bearer ACOS_METRICS_TOKEN):
+#   job="acos-core"        scrape GET /metrics core (metryka up)
+#   job="acos-healthz"     blackbox_exporter, sonda GET /healthz (probe_success)
+#   job="node"             node_exporter z textfile collectorem; backup.sh zapisuje acos_backup_last_success_timestamp_seconds
+#                          gdy ustawiono BACKUP_METRICS_FILE
+#   job="nats"             prometheus-nats-exporter z JetStream (jetstream_stream_*)
+#   job="acos-proxy"       reverse proxy przed core (http_requests_total z etykieta code); core nie ma globalnego licznika 5xx
+# Cisza nocna serwera testowego 19:00-06:55: alert o kopii liczy wiek znacznika (26 h), nie godzine.
+groups:
+  - name: acos-core
+    rules:
+      - alert: CoreDown
+        expr: up{job="acos-core"} == 0
+        for: 5m
+        labels: { severity: critical, component: core }
+        annotations:
+          summary: "Core ACOS nie odpowiada na scrape /metrics"
+          description: "Sprawdz healthcheck kontenera core i logi. Runbook: docs/runbooks/disaster-recovery.md"
+      - alert: CoreHealthzFailing
+        expr: probe_success{job="acos-healthz"} == 0
+        for: 3m
+        labels: { severity: critical, component: core }
+        annotations:
+          summary: "GET /healthz core zwraca blad"
+          description: "Sonda blackbox nie dostaje 200 z /healthz. Runbook: docs/runbooks/disaster-recovery.md"
+      - alert: CoreHigh5xxRatio
+        expr: >-
+          sum(rate(http_requests_total{job="acos-proxy",code=~"5.."}[5m]))
+          / clamp_min(sum(rate(http_requests_total{job="acos-proxy"}[5m])), 1e-9) > 0.05
+        for: 10m
+        labels: { severity: warning, component: core }
+        annotations:
+          summary: "Ponad 5% odpowiedzi 5xx z core przez 10 minut"
+          description: "Udzial bledow 5xx na reverse proxy. Sprawdz logi core i polaczenie z Postgres i NATS."
+  - name: acos-backup
+    rules:
+      - alert: BackupStale
+        expr: (time() - acos_backup_last_success_timestamp_seconds) > 26 * 3600
+        for: 15m
+        labels: { severity: critical, component: backup }
+        annotations:
+          summary: "Ostatnia udana kopia starsza niz 26 h"
+          description: "RPO 24 h zagrozone. Uruchom infra/ops/backup.sh (poza cisza nocna 19:00-06:55). Runbook: docs/runbooks/backup-restore.md"
+      - alert: BackupMetricMissing
+        expr: absent(acos_backup_last_success_timestamp_seconds)
+        for: 1h
+        labels: { severity: warning, component: backup }
+        annotations:
+          summary: "Brak metryki kopii (BACKUP_METRICS_FILE nieustawiony lub textfile collector wylaczony)"
+          description: "Bez metryki alert BackupStale nie zadziala. Runbook: docs/runbooks/disaster-recovery.md"
+  - name: acos-queues
+    rules:
+      - alert: DlqMessagesPending
+        expr: jetstream_stream_total_messages{stream_name="DLQ"} > 0
+        for: 30m
+        labels: { severity: warning, component: nats }
+        annotations:
+          summary: "W strumieniu DLQ sa nieobsluzone wiadomosci"
+          description: "Wiadomosci martwej kolejki wymagaja przegladu i ponowienia. Runbook: docs/runbooks/disaster-recovery.md"
+      - alert: DlqGrowing
+        expr: delta(jetstream_stream_total_messages{stream_name="DLQ"}[1h]) > 10
+        for: 5m
+        labels: { severity: critical, component: nats }
+        annotations:
+          summary: "DLQ rosnie o ponad 10 wiadomosci na godzine"
+          description: "Systemowy problem z dostarczaniem zdarzen (outbox i relay). Sprawdz logi core."
+  - name: acos-core-metrics
+    rules:
+      - alert: IntentDeadLettered
+        expr: increase(acos_intent_dlq_total[15m]) > 0
+        labels: { severity: warning, component: core }
+        annotations:
+          summary: "Intencja trafila do DLQ po wyczerpaniu prob"
+          description: "Sprawdz strumien DLQ (dlq.intent.*) i logi policy-engine. Runbook: docs/runbooks/observability.md"
+      - alert: IntentDlqForwardFailed
+        expr: increase(acos_intent_dlq_errors_total[15m]) > 0
+        labels: { severity: critical, component: core }
+        annotations:
+          summary: "Nie udalo sie przekazac intencji do DLQ (mozliwa utrata)"
+          description: "Runbook: docs/runbooks/observability.md"
+      - alert: CoreHigh5xxRatioInternal
+        expr: >-
+          sum(rate(acos_http_requests_total{status="5xx"}[5m]))
+          / clamp_min(sum(rate(acos_http_requests_total[5m])), 1e-9) > 0.05
+        for: 10m
+        labels: { severity: warning, component: core }
+        annotations:
+          summary: "Ponad 5% odpowiedzi 5xx (licznik rdzenia)"
+          description: "Runbook: docs/runbooks/observability.md"
+      - alert: CoreHighLatencyP95
+        expr: histogram_quantile(0.95, sum by (le) (rate(acos_http_request_duration_seconds_bucket[5m]))) > 2.5
+        for: 15m
+        labels: { severity: warning, component: core }
+        annotations:
+          summary: "p95 czasu odpowiedzi core powyzej 2,5 s"
+          description: "Runbook: docs/runbooks/observability.md"
+  - name: acos-killswitch
+    rules:
+      - alert: KillSwitchEngagedLong
+        expr: acos_killswitch_engaged_age_seconds > 4 * 3600
+        for: 10m
+        labels: { severity: warning, component: safety }
+        annotations:
+          summary: "Kill switch aktywny dluzej niz 4 h, zadania zatrzymane czekaja w kolejce"
+          description: "Zadania zatrzymane kill switchem zostaja queued (bez DLQ). Zwolnij przelacznik albo zdecyduj o anulowaniu. Runbook: docs/runbooks/kill-switch.md"

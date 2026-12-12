@@ -1,0 +1,18 @@
+# W50 Task 8: cykl testowania kontroli wewnetrznych (COSO). Agent testuje i opisuje wynik; aktywacja kontroli przez czlowieka (intent.controls.activate).
+id: 00000000-0000-4000-8000-000000000362
+name: controls-testing
+trigger:
+  event_type: evt.controls.registered
+steps:
+  - id: test
+    kind: assign_task
+    agent: control-tester
+    task_type: controls.test
+  - id: map_risks
+    kind: assign_task
+    agent: control-tester
+    task_type: controls.map_risks
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.controls.activate

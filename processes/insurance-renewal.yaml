@@ -1,0 +1,14 @@
+# W51 Task 8: odnowienie polisy. Rekomendacja agenta to propozycja; decyzja o odnowieniu zawsze przez czlowieka (intent.insurance.renewal_decide).
+id: 00000000-0000-4000-8000-000000515004
+name: insurance-renewal
+trigger:
+  event_type: evt.insurance.renewal_due
+steps:
+  - id: plan
+    kind: assign_task
+    agent: insurance-coordinator
+    task_type: insurance.prepare_renewal_summary
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.insurance.renewal_decide

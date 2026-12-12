@@ -1,0 +1,14 @@
+# W52 Task 5: portale zewnetrzne to odczyt i drafty. Agent przygotowuje draft; czlowiek go przeglada. Nic nie jest publikowane automatycznie.
+id: 00000000-0000-4000-8000-000000095510
+name: portals-draft-review
+trigger:
+  event_type: evt.portal_draft.created
+steps:
+  - id: prepare_draft
+    kind: assign_task
+    agent: portals-assistant
+    task_type: portals.prepare_draft
+  - id: review
+    kind: approval
+    zone: attention
+    intent_type: intent.portals.draft_review

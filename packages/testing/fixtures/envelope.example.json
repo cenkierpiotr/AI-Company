@@ -1,0 +1,22 @@
+{
+  "id": "urn:uuid:8b3e8e2c-4911-40c2-9e32-2d148bfa2e9a",
+  "instance": "acme",
+  "spec_version": "1.0",
+  "schema_version": "1.0.0",
+  "type": "finance.expense.anomaly_detected",
+  "source": "agent:cfo:expense-watcher",
+  "actor": { "kind": "agent", "id": "expense-watcher" },
+  "intent_id": "urn:uuid:3f1a7c52-90be-4b0a-8d51-6f3b2e4c9a10",
+  "causation_depth": 1,
+  "correlation_id": "urn:uuid:6ec0bd7f-11c0-43da-975e-2a8ad9ebae0b",
+  "causation_id": "urn:uuid:1dc0bd3a-02d1-41fa-812e-1c8ad9ebfe01",
+  "idempotency_key": "inv-2026-11-28-pos-004",
+  "ts": "2026-11-30T08:27:49.000Z",
+  "taint": { "level": "untrusted", "sources": ["evt.invoice.received"] },
+  "meta": { "confidence_score": 0.94 },
+  "payload": {
+    "invoice_id": "inv-9921",
+    "amount_pln": 14200.5,
+    "deviation_pct": 145.2
+  }
+}

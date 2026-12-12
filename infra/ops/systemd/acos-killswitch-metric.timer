@@ -1,0 +1,10 @@
+[Unit]
+Description=ACOS metryka kill switcha co 10 min (jedno lekkie zapytanie SQL)
+
+[Timer]
+OnCalendar=*:0/10
+Persistent=false
+Unit=acos-killswitch-metric.service
+
+[Install]
+WantedBy=timers.target

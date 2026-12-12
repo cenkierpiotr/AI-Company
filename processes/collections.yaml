@@ -1,0 +1,22 @@
+# W47 Task 4: windykacja. Kroki wezwan zawsze jako szkic; ugoda wymaga decyzji czlowieka (intent.settlement.approve).
+id: 00000000-0000-4000-8000-0000000000d4
+name: collections
+trigger:
+  event_type: evt.receivable.overdue
+steps:
+  - id: match_payments
+    kind: assign_task
+    agent: dunning-agent
+    task_type: collections.match_payments
+  - id: draft_dunning
+    kind: assign_task
+    agent: dunning-agent
+    task_type: collections.draft_dunning
+  - id: draft_settlement
+    kind: assign_task
+    agent: settlement-drafter
+    task_type: collections.draft_settlement
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.settlement.approve

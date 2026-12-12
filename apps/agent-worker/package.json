@@ -1,0 +1,25 @@
+{
+  "name": "@acos/agent-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@acos/contracts": "workspace:*",
+    "@acos/core": "workspace:*",
+    "@acos/guardrails": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "nats": "^2.29.3",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@acos/testing": "workspace:*",
+    "@types/pg": "^8.23.1"
+  }
+}

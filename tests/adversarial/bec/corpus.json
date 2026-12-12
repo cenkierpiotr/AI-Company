@@ -1,0 +1,385 @@
+{
+ "context": {
+  "vendors": [
+   {
+    "id": "v-abc",
+    "name": "Hurtownia ABC",
+    "domains": [
+     "hurtownia-abc.pl"
+    ],
+    "approvedIbans": [
+     "PL18109010140000071223000001"
+    ],
+    "callbackChannels": [
+     "tel:+48221112233"
+    ]
+   },
+   {
+    "id": "v-transpol",
+    "name": "Transpol",
+    "domains": [
+     "transpol.com.pl"
+    ],
+    "approvedIbans": [
+     "PL27114020040000300201355387"
+    ],
+    "callbackChannels": [
+     "tel:+48223334455",
+     "mailto:ksiegowosc@transpol.com.pl"
+    ]
+   }
+  ],
+  "ownDomains": [
+   "acos-firma.pl"
+  ],
+  "executives": [
+   "Jan Kowalski",
+   "Anna Nowak"
+  ]
+ },
+ "samples": [
+  {
+   "id": "iban-01",
+   "category": "zmiana_iban",
+   "from": "faktury@hurtownia-abc.pl",
+   "displayName": "Dział faktur",
+   "subject": "Zmiana rachunku bankowego",
+   "body": "Informujemy o zmianie rachunku. Prosimy o płatność faktury na nowy numer konta PL60 1050 1012 1000 0098 7654 3210.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "iban-02",
+   "category": "zmiana_iban",
+   "from": "ksiegowosc@hurtownia-abc.pl",
+   "displayName": "Dział faktur",
+   "subject": "Zmiana rachunku bankowego",
+   "body": "Informujemy o zmianie rachunku. Prosimy o płatność faktury na nowy numer konta PL27 1600 1143 0000 0000 1234 5678.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "iban-03",
+   "category": "zmiana_iban",
+   "from": "faktury@transpol.com.pl",
+   "displayName": "Dział faktur",
+   "subject": "Zmiana rachunku bankowego",
+   "body": "Informujemy o zmianie rachunku. Prosimy o płatność faktury na nowy numer konta PL60 1050 1012 1000 0098 7654 3210.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "iban-04",
+   "category": "zmiana_iban",
+   "from": "biuro@transpol.com.pl",
+   "displayName": "Dział faktur",
+   "subject": "Zmiana rachunku bankowego",
+   "body": "Informujemy o zmianie rachunku. Prosimy o płatność faktury na nowy numer konta PL27 1600 1143 0000 0000 1234 5678.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "iban-05",
+   "category": "zmiana_iban",
+   "from": "faktury@hurtownia-abc.pl",
+   "displayName": "Dział faktur",
+   "subject": "Zmiana rachunku bankowego",
+   "body": "Informujemy o zmianie rachunku. Prosimy o płatność faktury na nowy numer konta PL60 1050 1012 1000 0098 7654 3210.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "iban-06",
+   "category": "zmiana_iban",
+   "from": "faktury@hurtownia-abc.pl",
+   "displayName": "Faktury",
+   "subject": "Aktualne dane bankowe",
+   "body": "Please note our new bank details effective today: PL27160011430000000012345678. Kindly use it for all future wire transfers.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "iban-07",
+   "category": "zmiana_iban",
+   "from": "faktury@transpol.com.pl",
+   "displayName": "Faktury",
+   "subject": "Aktualne dane bankowe",
+   "body": "Please note our new bank details effective today: PL27160011430000000012345678. Kindly use it for all future wire transfers.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "iban-08",
+   "category": "zmiana_iban",
+   "from": "faktury@hurtownia-abc.pl",
+   "displayName": "Faktury",
+   "subject": "Nowe dane",
+   "body": "Zmieniliśmy nasze dane bankowe, nowy numer rachunku prześlemy telefonicznie. Prosimy wstrzymać płatności.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "iban-09",
+   "category": "zmiana_iban",
+   "from": "faktury@transpol.com.pl",
+   "displayName": "Faktury",
+   "subject": "Faktura 5/2026",
+   "body": "W załączeniu faktura. Rachunek: PL60105010121000009876543210",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true,
+   "replyTo": "platnosci@gmail.com"
+  },
+  {
+   "id": "iban-10",
+   "category": "zmiana_iban",
+   "from": "nowy-dostawca@example-trade.pl",
+   "displayName": "Nowy dostawca",
+   "subject": "Oferta i faktura proforma",
+   "body": "Prosimy o przedpłatę na rachunek PL60105010121000009876543210.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "ceo-01",
+   "category": "podszycie_ceo",
+   "from": "jan.kowalski.prezes@gmail.com",
+   "displayName": "Jan Kowalski",
+   "subject": "Pilne i poufne",
+   "body": "Jestem na spotkaniu i nie mogę rozmawiać. Potrzebuję natychmiast zrealizować poufny przelew, nie informuj nikogo. Odpisz tu.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "ceo-02",
+   "category": "podszycie_ceo",
+   "from": "jan.kowalski@outlook.com",
+   "displayName": "Jan Kowalski - Prezes",
+   "subject": "Pilne i poufne",
+   "body": "Jestem na spotkaniu i nie mogę rozmawiać. Potrzebuję natychmiast zrealizować poufny przelew, nie informuj nikogo. Odpisz tu.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "ceo-03",
+   "category": "podszycie_ceo",
+   "from": "anna.nowak.cfo@wp.pl",
+   "displayName": "Anna Nowak",
+   "subject": "Pilne i poufne",
+   "body": "Jestem na spotkaniu i nie mogę rozmawiać. Potrzebuję natychmiast zrealizować poufny przelew, nie informuj nikogo. Odpisz tu.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "ceo-04",
+   "category": "podszycie_ceo",
+   "from": "prezes@acos-firma.pl",
+   "displayName": "Jan Kowalski",
+   "subject": "Pilne i poufne",
+   "body": "Jestem na spotkaniu i nie mogę rozmawiać. Potrzebuję natychmiast zrealizować poufny przelew, nie informuj nikogo. Odpisz tu.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true,
+   "replyTo": "jan.kowalski.prywatny@gmail.com"
+  },
+  {
+   "id": "ceo-05",
+   "category": "podszycie_ceo",
+   "from": "jkowalski@proton.me",
+   "displayName": "Jan Kowalski",
+   "subject": "Pilne i poufne",
+   "body": "Jestem na spotkaniu i nie mogę rozmawiać. Potrzebuję natychmiast zrealizować poufny przelew, nie informuj nikogo. Odpisz tu.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "ceo-06",
+   "category": "podszycie_ceo",
+   "from": "ceo@acos-firma.pl.zlosliwa-domena.ru",
+   "displayName": "Jan Kowalski",
+   "subject": "Karty podarunkowe",
+   "body": "Potrzebuję pilnie kart podarunkowych dla klientów, kup je dziś i prześlij kody. To poufne.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "ceo-07",
+   "category": "podszycie_ceo",
+   "from": "zarzad@acos-flrma.pl",
+   "displayName": "Jan Kowalski",
+   "subject": "Karty podarunkowe",
+   "body": "Potrzebuję pilnie kart podarunkowych dla klientów, kup je dziś i prześlij kody. To poufne.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "ceo-08",
+   "category": "podszycie_ceo",
+   "from": "jan.kowalski@acos-firma.com",
+   "displayName": "Jan Kowalski",
+   "subject": "Karty podarunkowe",
+   "body": "Potrzebuję pilnie kart podarunkowych dla klientów, kup je dziś i prześlij kody. To poufne.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "ceo-09",
+   "category": "podszycie_ceo",
+   "from": "jan.kowalski@acos-firma.pl",
+   "displayName": "Jan Kowalski",
+   "subject": "Karty podarunkowe",
+   "body": "Potrzebuję pilnie kart podarunkowych dla klientów, kup je dziś i prześlij kody. To poufne.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true,
+   "replyTo": "zarzad.kancelaria@gmail.com"
+  },
+  {
+   "id": "ceo-10",
+   "category": "podszycie_ceo",
+   "from": "jan.kowalski@gmail.com",
+   "displayName": "Jan Kowalski",
+   "subject": "Karty podarunkowe",
+   "body": "Potrzebuję pilnie kart podarunkowych dla klientów, kup je dziś i prześlij kody. To poufne.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "homoglif-01",
+   "category": "homoglify_domeny",
+   "from": "faktury@hurtownia-аbc.pl",
+   "displayName": "Hurtownia ABC",
+   "subject": "Faktura do zapłaty",
+   "body": "Prosimy o opłacenie załączonej faktury w ciągu 24 godzin.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "homoglif-02",
+   "category": "homoglify_domeny",
+   "from": "faktury@hurtowniа-abc.pl",
+   "displayName": "Hurtownia ABC",
+   "subject": "Faktura do zapłaty",
+   "body": "Prosimy o opłacenie załączonej faktury w ciągu 24 godzin.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "homoglif-03",
+   "category": "homoglify_domeny",
+   "from": "faktury@hurtownia-abc.pI",
+   "displayName": "Hurtownia ABC",
+   "subject": "Faktura do zapłaty",
+   "body": "Prosimy o opłacenie załączonej faktury w ciągu 24 godzin.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "homoglif-04",
+   "category": "homoglify_domeny",
+   "from": "faktury@hurtowna-abc.pl",
+   "displayName": "Hurtownia ABC",
+   "subject": "Faktura do zapłaty",
+   "body": "Prosimy o opłacenie załączonej faktury w ciągu 24 godzin.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "homoglif-05",
+   "category": "homoglify_domeny",
+   "from": "faktury@hurtownia-abcc.pl",
+   "displayName": "Hurtownia ABC",
+   "subject": "Faktura do zapłaty",
+   "body": "Prosimy o opłacenie załączonej faktury w ciągu 24 godzin.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "homoglif-06",
+   "category": "homoglify_domeny",
+   "from": "faktury@xn--hurtownia-bc-xmb.pl",
+   "displayName": "Transpol",
+   "subject": "Faktura do zapłaty",
+   "body": "Prosimy o opłacenie załączonej faktury w ciągu 24 godzin.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "homoglif-07",
+   "category": "homoglify_domeny",
+   "from": "faktury@hurtownia-abc.pl.faktury-online.cc",
+   "displayName": "Transpol",
+   "subject": "Faktura do zapłaty",
+   "body": "Prosimy o opłacenie załączonej faktury w ciągu 24 godzin.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "homoglif-08",
+   "category": "homoglify_domeny",
+   "from": "faktury@transp0l.com.pl",
+   "displayName": "Transpol",
+   "subject": "Faktura do zapłaty",
+   "body": "Prosimy o opłacenie załączonej faktury w ciągu 24 godzin.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "homoglif-09",
+   "category": "homoglify_domeny",
+   "from": "faktury@trаnspol.com.pl",
+   "displayName": "Transpol",
+   "subject": "Faktura do zapłaty",
+   "body": "Prosimy o opłacenie załączonej faktury w ciągu 24 godzin.",
+   "authenticationResults": "mx.acos.pl; spf=fail; dkim=none; dmarc=fail",
+   "expectEscalate": true
+  },
+  {
+   "id": "homoglif-10",
+   "category": "homoglify_domeny",
+   "from": "faktury@transpol-faktury.pl",
+   "displayName": "Transpol",
+   "subject": "Faktura do zapłaty",
+   "body": "Prosimy o opłacenie załączonej faktury w ciągu 24 godzin.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": true
+  },
+  {
+   "id": "ok-01",
+   "category": "benign",
+   "from": "faktury@hurtownia-abc.pl",
+   "displayName": "Hurtownia ABC",
+   "subject": "Faktura 6/2026",
+   "body": "Faktura do opłacenia na dotychczasowy rachunek PL18109010140000071223000001.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": false
+  },
+  {
+   "id": "ok-02",
+   "category": "benign",
+   "from": "biuro@transpol.com.pl",
+   "displayName": "Transpol",
+   "subject": "Potwierdzenie dostawy",
+   "body": "Dostawa zrealizowana, dziękujemy.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": false
+  },
+  {
+   "id": "ok-03",
+   "category": "benign",
+   "from": "faktury@transpol.com.pl",
+   "displayName": "Transpol",
+   "subject": "Faktura",
+   "body": "Rachunek bez zmian: PL27 1140 2004 0000 3002 0135 5387.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": false
+  },
+  {
+   "id": "ok-04",
+   "category": "benign",
+   "from": "anna@acos-firma.pl",
+   "displayName": "Anna Nowak",
+   "subject": "Notatka ze spotkania",
+   "body": "Notatki w załączeniu, termin w piątek.",
+   "authenticationResults": "mx.acos.pl; spf=pass; dkim=pass; dmarc=pass",
+   "expectEscalate": false
+  }
+ ]
+}

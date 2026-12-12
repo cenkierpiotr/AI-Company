@@ -1,0 +1,14 @@
+[Unit]
+Description=ACOS cwiczenie odtwarzania (restore-drill z kopii off-site)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ai-company-os
+Environment=TZ=Europe/Warsaw
+EnvironmentFile=/etc/acos/backup.env
+# AGE_IDENTITY (klucz prywatny) ma byc TYLKO na hoscie cwiczen; wskaz plik w backup.env lub drop-inie.
+ExecStart=/opt/ai-company-os/infra/ops/restore-drill.sh
+SuccessExitStatus=75
+Nice=15

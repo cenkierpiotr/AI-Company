@@ -1,0 +1,18 @@
+# W51 Task 3: przeglad ISMS. Ocena agenta to propozycja; akceptacja deklaracji stosowania zawsze przez czlowieka (intent.isms.soa_accept).
+id: 00000000-0000-4000-8000-000000510002
+name: isms-review
+trigger:
+  event_type: evt.isms.review_due
+steps:
+  - id: assess
+    kind: assign_task
+    agent: isms-assessor
+    task_type: isms.assess_controls
+  - id: plan_tests
+    kind: assign_task
+    agent: isms-assessor
+    task_type: isms.plan_continuity_tests
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.isms.soa_accept

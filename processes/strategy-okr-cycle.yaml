@@ -1,0 +1,18 @@
+# W50 Task 4: kwartalny cykl OKR. Agent przygotowuje szkic celow i rezultatow oraz monitoruje KPI; aktywacja celow zawsze przez czlowieka (intent.strategy.activate).
+id: 00000000-0000-4000-8000-000000000763
+name: strategy-okr-cycle
+trigger:
+  event_type: evt.strategy.quarter.opened
+steps:
+  - id: draft_okr
+    kind: assign_task
+    agent: strategy-analyst
+    task_type: strategy.draft_okr
+  - id: check_kpi
+    kind: assign_task
+    agent: strategy-analyst
+    task_type: strategy.check_kpi
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.strategy.activate

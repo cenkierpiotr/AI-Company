@@ -1,0 +1,14 @@
+# W49 Task 8: retrospektywa projektu. Lekcja trafia do kb dopiero po zatwierdzeniu przez czlowieka (intent.pmo.lesson_publish).
+id: 00000000-0000-4000-8000-000000004922
+name: pmo-retrospective
+trigger:
+  event_type: evt.pmo.retro_closed
+steps:
+  - id: draft_lessons
+    kind: assign_task
+    agent: pmo-retro-facilitator
+    task_type: pmo.draft_lessons
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.pmo.lesson_publish

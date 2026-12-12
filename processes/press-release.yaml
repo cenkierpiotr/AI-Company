@@ -1,0 +1,18 @@
+# W53 Task 2: komunikat prasowy i oswiadczenie kryzysowe. Agent przygotowuje szkic; publikacja zawsze przez decyzje czlowieka (intent.pr.publish).
+id: 00000000-0000-4000-8000-000000005302
+name: press-release
+trigger:
+  event_type: evt.pr.statement_requested
+steps:
+  - id: monitor
+    kind: assign_task
+    agent: pr-media-monitor
+    task_type: pr.collect_mentions
+  - id: draft
+    kind: assign_task
+    agent: pr-drafter
+    task_type: pr.draft_statement
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.pr.publish

@@ -1,0 +1,15 @@
+api_version: v1alpha1
+name: group-structure-reader
+role: Odczyt struktury grupy kapitalowej; tylko odczyt
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-0000000000e7
+tools:
+  - query_domain
+  - vector_search
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  payment: critical
+  untrusted: attention
+  routine: routine

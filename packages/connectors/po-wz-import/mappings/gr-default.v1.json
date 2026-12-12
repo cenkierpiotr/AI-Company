@@ -1,0 +1,15 @@
+{
+  "name": "gr-default",
+  "version": 1,
+  "kind": "goods_receipts",
+  "format": { "delimiter": "auto", "encoding": "auto", "decimalSeparator": ".", "dateFormat": "YYYY-MM-DD" },
+  "columns": {
+    "grNumber": "gr_number",
+    "poNumber": "po_number",
+    "lineNo": "line_no",
+    "sku": "sku",
+    "qty": "qty",
+    "unit": "unit",
+    "receiptDate": "receipt_date"
+  }
+}

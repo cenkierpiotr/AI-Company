@@ -1,0 +1,46 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "path": "/taxation_customs/vies/rest-api/ms/DE/vat/811128135"
+    },
+    "response": {
+      "status": 200,
+      "headers": {},
+      "body": "{\"isValid\":true,\"name\":\"TESTFIRMA GMBH\",\"userError\":\"VALID\"}"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/taxation_customs/vies/rest-api/ms/DE/vat/000000000"
+    },
+    "response": {
+      "status": 200,
+      "headers": {},
+      "body": "{\"isValid\":false,\"name\":\"---\",\"userError\":\"INVALID\"}"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/taxation_customs/vies/rest-api/ms/FR/vat/12345678901"
+    },
+    "response": {
+      "status": 200,
+      "headers": {},
+      "body": "{\"isValid\":false,\"userError\":\"MS_UNAVAILABLE\"}"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/taxation_customs/vies/rest-api/ms/NL/vat/123456789B01"
+    },
+    "response": {
+      "status": 500,
+      "headers": {},
+      "body": "err"
+    }
+  }
+]

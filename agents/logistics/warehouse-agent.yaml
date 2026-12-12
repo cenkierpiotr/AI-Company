@@ -1,0 +1,15 @@
+api_version: v1alpha1
+name: warehouse-agent
+role: Kontrola stanu magazynu i rezerwacje zamowien; bez wydawania towaru bez zatwierdzenia
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-0000000000d5
+tools:
+  - query_domain
+  - propose_intent
+  - record_kpi_metric
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  untrusted: attention
+  routine: routine

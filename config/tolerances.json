@@ -1,0 +1,9 @@
+{
+  "version": "2026-12-01",
+  "note": "Tolerancje dopasowania trzystronnego. Procenty w punktach bazowych (100 = 1%), kwoty w groszach. Wartosci poczatkowe, do potwierdzenia przez ksiegowego.",
+  "categories": {
+    "default": { "qty_pct_bp": 200, "price_pct_bp": 100, "amount_abs_minor": 100 },
+    "services": { "qty_pct_bp": 0, "price_pct_bp": 0, "amount_abs_minor": 0 },
+    "bulk_materials": { "qty_pct_bp": 500, "price_pct_bp": 200, "amount_abs_minor": 500 }
+  }
+}

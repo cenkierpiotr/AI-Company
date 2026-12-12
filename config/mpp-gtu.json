@@ -1,0 +1,7 @@
+{
+  "version": "2026-12-01",
+  "review_by": "2027-03-01",
+  "note": "Zalacznik 15 do ustawy o VAT (kody GTU objete MPP). Lista orientacyjna, wymaga potwierdzenia przez ksiegowego przed uzyciem produkcyjnym.",
+  "threshold_minor": 1500000,
+  "gtu_codes": ["GTU_01", "GTU_02", "GTU_03", "GTU_04", "GTU_05", "GTU_06", "GTU_07", "GTU_08", "GTU_09", "GTU_10", "GTU_11", "GTU_12", "GTU_13"]
+}

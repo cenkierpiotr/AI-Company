@@ -1,0 +1,12 @@
+[Unit]
+Description=ACOS kopia zapasowa raz dziennie (w dzien, poza cisza nocna 19:00-06:55)
+
+[Timer]
+# Czas lokalny hosta (TZ hosta = Europe/Warsaw); backup-run.sh i tak ma wlasny guard.
+OnCalendar=*-*-* 10:15:00
+RandomizedDelaySec=300
+Persistent=true
+Unit=acos-backup.service
+
+[Install]
+WantedBy=timers.target

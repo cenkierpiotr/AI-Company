@@ -1,0 +1,48 @@
+import type { Scenario } from '../engine/types';
+
+// Scenariusz: wsparcie klienta i logistyka reklamacji (wizja produktu, dział nie jest zaimplementowany w core).
+const wsparcie: Scenario = {
+  id: 'wsparcie',
+  title: 'Wsparcie klienta: reklamacja, magazyn i przewoźnik',
+  durationMs: 36000,
+  agents: [
+    { id: 'bruno', name: 'Agent Obsługi Bruno', role: 'obsluga', emoji: '🎧' },
+    { id: 'magazyn', name: 'Agent Magazynu Mela', role: 'logistyka', emoji: '📦' },
+    { id: 'ola', name: 'Agent Księgowości Ola', role: 'ksiegowosc', emoji: '🧾' },
+    { id: 'tomasz', name: 'Tomasz Lis', role: 'zarzad', emoji: '👨‍💼' },
+    { id: 'klient', name: 'Klient Halvar Sp.', role: 'zewnetrzny', emoji: '🏢' },
+    { id: 'przewoznik', name: 'Przewoźnik Trasa', role: 'zewnetrzny', emoji: '🚚' },
+  ],
+  events: [
+    { t: 0, type: 'caption', text: 'Lumera: klient zgłasza uszkodzony element w dostawie' },
+    { t: 300, type: 'metric', key: 'zgloszenia', value: 0 },
+    { t: 300, type: 'metric', key: 'zamkniete', value: 0 },
+    { t: 900, type: 'message', from: 'klient', to: 'bruno', channel: 'email', text: 'Jeden z zestawów dotarł z pękniętą obudową. Zdjęcia w załączeniu.' },
+    { t: 1200, type: 'metric', key: 'zgloszenia', value: 1 },
+    { t: 2000, type: 'status', agent: 'bruno', status: 'thinking', note: 'Czytam zgłoszenie i zdjęcia' },
+    { t: 3000, type: 'tool', agent: 'bruno', tool: 'zgloszenie.analizuj', args: 'zalaczniki=2', result: 'Reklamacja uszkodzenia, zamówienie ZK/0412', durationMs: 1700 },
+    { t: 5000, type: 'message', from: 'bruno', to: 'klient', channel: 'email', text: 'Dziękujemy za zgłoszenie. Sprawdzamy dostawę i wrócimy z rozwiązaniem jeszcze dziś.' },
+    { t: 6200, type: 'message', from: 'bruno', to: 'magazyn', channel: 'nats', text: 'Mela, czy mamy zestaw DZ-200 od ręki do wymiany?' },
+    { t: 7000, type: 'status', agent: 'magazyn', status: 'working', note: 'Sprawdzam stan magazynu' },
+    { t: 7800, type: 'tool', agent: 'magazyn', tool: 'magazyn.stan', args: 'sku="DZ-200"', result: '4 sztuki na stanie', durationMs: 1300 },
+    { t: 9500, type: 'message', from: 'magazyn', to: 'przewoznik', channel: 'email', text: 'Prosimy o protokół szkody dla przesyłki do Halvar oraz odbiór uszkodzonego zestawu.' },
+    { t: 11000, type: 'message', from: 'przewoznik', to: 'magazyn', channel: 'email', text: 'Protokół przyjęty, odbiór jutro rano.' },
+    { t: 12300, type: 'caption', text: 'Współpraca z przewoźnikiem prowadzona przez agentów' },
+    { t: 12500, type: 'message', from: 'magazyn', to: 'bruno', channel: 'nats', text: 'Wymiana dostępna od ręki, wysyłka dziś. Odbiór uszkodzonego jutro.' },
+    { t: 13500, type: 'message', from: 'bruno', to: 'ola', channel: 'nats', text: 'Ola, przygotuj fakturę korygującą na uszkodzony zestaw, a wymianę wyślij bez dopłaty.' },
+    { t: 14300, type: 'tool', agent: 'ola', tool: 'ksiegi.korekta_szkic', args: 'zamowienie="ZK/0412"', result: 'Szkic korekty gotowy', durationMs: 1800 },
+    { t: 16500, type: 'status', agent: 'bruno', status: 'waiting_human', note: 'Wymiana poza standardem, potrzebna zgoda' },
+    { t: 16700, type: 'message', from: 'bruno', to: 'tomasz', channel: 'sms', text: 'Tomasz, proponuję wymianę bez dopłaty u stałego klienta. Akceptujesz?' },
+    { t: 16900, type: 'caption', text: 'Wyjątki od standardu zawsze trafiają do człowieka' },
+    { t: 19500, type: 'message', from: 'tomasz', to: 'bruno', channel: 'human', text: 'Tak, wymiana bez dopłaty.' },
+    { t: 21000, type: 'approval', agent: 'bruno', human: 'Tomasz Lis', decision: 'approved', note: 'Wymiana bez dopłaty' },
+    { t: 21500, type: 'status', agent: 'bruno', status: 'working', note: 'Przygotowuję odpowiedź' },
+    { t: 22200, type: 'draft', agent: 'bruno', title: 'Odpowiedź do klienta', typingMsPerChar: 22, body: 'Dzień dobry,\nprzepraszamy za uszkodzenie.\nNowy zestaw wysyłamy dziś, uszkodzony odbierze przewoźnik jutro rano.\nNie ma dodatkowych kosztów po Państwa stronie.' },
+    { t: 28500, type: 'message', from: 'bruno', to: 'klient', channel: 'email', text: 'Nowy zestaw wysyłamy dziś, uszkodzony odbierze przewoźnik jutro rano. Bez dopłaty.' },
+    { t: 30000, type: 'message', from: 'klient', to: 'bruno', channel: 'email', text: 'Dziękuję za szybką reakcję.' },
+    { t: 30500, type: 'metric', key: 'zamkniete', value: 1 },
+    { t: 31300, type: 'status', agent: 'bruno', status: 'done', note: 'Reklamacja zamknięta' },
+    { t: 32500, type: 'caption', text: 'AI Company OS: reklamacja załatwiona, zanim klient zadzwoni drugi raz' },
+  ],
+};
+export default wsparcie;

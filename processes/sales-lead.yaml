@@ -1,0 +1,19 @@
+# W47-T1: proces sprzedazy (zapytanie, kwalifikacja, szkic oferty). Dokladnie jedna decyzja czlowieka (approval).
+# Wysylka oferty tylko przez bramke email-out w trybie draft, nigdy przez agenta.
+id: 00000000-0000-4000-8000-0000000000d1
+name: sales-lead
+trigger:
+  event_type: evt.lead.received
+steps:
+  - id: qualify
+    kind: assign_task
+    agent: sales-qualifier
+    task_type: sales.qualify
+  - id: draft_offer
+    kind: assign_task
+    agent: sales-offer-drafter
+    task_type: sales.draft_offer
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.offer.send

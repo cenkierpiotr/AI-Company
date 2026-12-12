@@ -1,0 +1,47 @@
+import type { Scenario } from '../engine/types';
+
+// Scenariusz: rekrutacja i wdrożenie (wizja produktu, dział HR ludzi nie jest zaimplementowany w core).
+const hr: Scenario = {
+  id: 'hr',
+  title: 'HR: od ogłoszenia do dnia pierwszego',
+  durationMs: 36000,
+  agents: [
+    { id: 'rekrut', name: 'Agent Rekrutacji Hania', role: 'hr', emoji: '🧑‍💼' },
+    { id: 'it', name: 'Agent IT Iwo', role: 'it', emoji: '🗄️' },
+    { id: 'prawny', name: 'Agent Prawny Leon', role: 'prawny', emoji: '⚖️' },
+    { id: 'manager', name: 'Marta Wrona', role: 'zarzad', emoji: '👩‍💼' },
+    { id: 'kandydat', name: 'Kandydat Paweł N.', role: 'zewnetrzny', emoji: '🙋' },
+  ],
+  events: [
+    { t: 0, type: 'caption', text: 'Lumera: nowe stanowisko w dziale sprzedaży' },
+    { t: 300, type: 'metric', key: 'kandydaci', value: 0 },
+    { t: 300, type: 'metric', key: 'etap', value: 1 },
+    { t: 900, type: 'message', from: 'manager', to: 'rekrut', channel: 'human', text: 'Potrzebujemy handlowca do klientów przemysłowych. Zacznij rekrutację.' },
+    { t: 2000, type: 'status', agent: 'rekrut', status: 'working', note: 'Przygotowuję ogłoszenie' },
+    { t: 2800, type: 'draft', agent: 'rekrut', title: 'Ogłoszenie: handlowiec B2B', typingMsPerChar: 22, body: 'Szukamy handlowca do klientów przemysłowych.\nWymagania: doświadczenie w sprzedaży B2B, komunikatywność.\nOferujemy: pracę w zespole, rozwój, nowoczesne narzędzia.' },
+    { t: 8500, type: 'status', agent: 'rekrut', status: 'waiting_human', note: 'Ogłoszenie czeka na akceptację' },
+    { t: 10000, type: 'approval', agent: 'rekrut', human: 'Marta Wrona', decision: 'approved', note: 'Można publikować' },
+    { t: 10500, type: 'message', from: 'kandydat', to: 'rekrut', channel: 'email', text: 'Dzień dobry, aplikuję na stanowisko handlowca. CV w załączeniu.' },
+    { t: 11500, type: 'metric', key: 'kandydaci', value: 1 },
+    { t: 12000, type: 'status', agent: 'rekrut', status: 'working', note: 'Wstępna ocena CV' },
+    { t: 12800, type: 'tool', agent: 'rekrut', tool: 'cv.zestaw_z_wymaganiami', args: 'kandydat="P.N."', result: 'Zgodność z wymaganiami: wysoka, do rozmowy', durationMs: 1800 },
+    { t: 14800, type: 'caption', text: 'Agent przygotowuje rekomendację, decyzję podejmuje człowiek' },
+    { t: 15000, type: 'message', from: 'rekrut', to: 'manager', channel: 'sms', text: 'Marta, polecam rozmowę z Pawłem N. Podsumowanie CV w skrzynce.' },
+    { t: 17500, type: 'message', from: 'manager', to: 'rekrut', channel: 'human', text: 'Umów rozmowę na czwartek.' },
+    { t: 18500, type: 'tool', agent: 'rekrut', tool: 'kalendarz.zaproponuj_termin', args: 'czwartek', result: 'Termin zarezerwowany, zaproszenie wysłane', durationMs: 1500 },
+    { t: 20500, type: 'message', from: 'rekrut', to: 'kandydat', channel: 'email', text: 'Zapraszamy na rozmowę w czwartek. Szczegóły w zaproszeniu.' },
+    { t: 22500, type: 'metric', key: 'etap', value: 2 },
+    { t: 23000, type: 'message', from: 'manager', to: 'rekrut', channel: 'human', text: 'Rozmowa udana. Przygotuj ofertę i wdrożenie.' },
+    { t: 24500, type: 'message', from: 'rekrut', to: 'prawny', channel: 'nats', text: 'Leon, przygotuj projekt umowy dla Pawła, stanowisko handlowiec.' },
+    { t: 25400, type: 'tool', agent: 'prawny', tool: 'dokument.projekt_umowy', args: 'stanowisko="handlowiec"', result: 'Projekt umowy gotowy do przeglądu', durationMs: 2000 },
+    { t: 27800, type: 'message', from: 'rekrut', to: 'it', channel: 'nats', text: 'Iwo, przygotuj konto i sprzęt na pierwszy dzień.' },
+    { t: 28600, type: 'tool', agent: 'it', tool: 'it.przygotuj_stanowisko', args: 'osoba="P.N."', result: 'Konta i dostępy gotowe od pierwszego dnia', durationMs: 1800 },
+    { t: 30800, type: 'status', agent: 'rekrut', status: 'waiting_human', note: 'Umowa czeka na podpis człowieka' },
+    { t: 31000, type: 'caption', text: 'Podpis umowy zawsze należy do człowieka' },
+    { t: 33200, type: 'approval', agent: 'rekrut', human: 'Marta Wrona', decision: 'approved', note: 'Umowa do podpisu' },
+    { t: 33800, type: 'message', from: 'rekrut', to: 'kandydat', channel: 'email', text: 'Witamy w zespole. Umowa i plan pierwszego tygodnia w załączeniu.' },
+    { t: 34600, type: 'status', agent: 'rekrut', status: 'done', note: 'Wdrożenie gotowe' },
+    { t: 35200, type: 'caption', text: 'AI Company OS: rekrutacja i wdrożenie bez papierologii' },
+  ],
+};
+export default hr;

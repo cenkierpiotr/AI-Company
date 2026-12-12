@@ -1,0 +1,14 @@
+# W51 Task 5: zmiana IT. Ocena ryzyka agenta to propozycja; zatwierdzenie zmiany zawsze przez czlowieka (intent.itsm.change_approve).
+id: 00000000-0000-4000-8000-000000512002
+name: itsm-change
+trigger:
+  event_type: evt.itsm.change_requested
+steps:
+  - id: assess
+    kind: assign_task
+    agent: itsm-dispatcher
+    task_type: itsm.assess_change_risk
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.itsm.change_approve

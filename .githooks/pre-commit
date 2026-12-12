@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Pre-commit: gitleaks na stagingu (jesli dostepny) + blokada em-dash w *.md.
+set -u
+fail=0
+
+if command -v gitleaks >/dev/null 2>&1; then
+  if ! gitleaks protect --staged --redact --no-banner -c .gitleaks.toml; then
+    echo "pre-commit: gitleaks wykryl sekret w stagingu." >&2
+    fail=1
+  fi
+else
+  echo "pre-commit: OSTRZEZENIE, brak gitleaks na hoscie, pomijam skan sekretow." >&2
+fi
+
+dash=$(printf '\342\200\224')
+for f in $(git diff --cached --name-only --diff-filter=ACM -- '*.md'); do
+  if git show ":$f" | grep -q "$dash"; then
+    echo "pre-commit: em-dash w $f (zabronione)." >&2
+    fail=1
+  fi
+done
+
+exit $fail

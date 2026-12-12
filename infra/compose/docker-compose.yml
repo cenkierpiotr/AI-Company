@@ -1,0 +1,392 @@
+# ACOS M0-T10: 4 kontenery profilu "core" (core, agent-worker, nats, postgres).
+# Profil "test" dokłada postgres-test i nats-test (poza liczbą 4).
+# Sekrety wyłącznie jako Docker secrets z plików poza repo (ścieżki w .env).
+name: ${INSTANCE_NAME:-acos}
+
+x-common: &common
+  restart: unless-stopped
+  networks: [internal]
+
+# Konfiguracja aplikacji (LLM, SMTP, MinIO, ujawnienie AI, allowlista SSRF, flagi) z pliku app.env instancji
+# (install.sh tworzy go z infra/compose/app.env.example, chmod 600, poza repo). Sekrety tylko tam albo w plikach *_FILE.
+# Kolejnosc: app-defaults.env (jawne, bezpieczne domyslne w repo), potem app.env (nadpisuje). Zmienne z bloku
+# environment ponizej maja pierwszenstwo nad obu plikami, wiec zawiera TYLKO zmienne infrastrukturalne ustawiane przez
+# install.sh (sciezki sekretow, hosty, uzytkownicy NATS). Flagi modulow i parametry sa w app-defaults.env (nadpisuje app.env).
+x-app-env: &app-env
+  env_file:
+    - path: ./app-defaults.env
+      required: true
+    - path: ${ACOS_APP_ENV_FILE:-/dev/null}
+      required: false
+
+# P1-A: agent-worker dostaje WASKI env_file (worker.env generowany przez install.sh: tylko ACOS_LLM_* i ustawienia nie-sekretne),
+# bez MINIO_*, LLM_ANTHROPIC_*, webhookow, SMTP. app-defaults.env to jawne domyslne bez sekretow.
+x-worker-env: &worker-env
+  env_file:
+    - path: ./app-defaults.env
+      required: true
+    - path: ${ACOS_WORKER_ENV_FILE:-/dev/null}
+      required: false
+
+services:
+  postgres:
+    <<: *common
+    image: pgvector/pgvector:pg17
+    profiles: [core]
+    cpus: 1.0
+    mem_limit: 1g
+    environment:
+      TZ: ${TZ:-Europe/Warsaw}
+      POSTGRES_USER: ${POSTGRES_USER:-acos}
+      POSTGRES_DB: ${POSTGRES_DB:-acos}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../postgres/init:/docker-entrypoint-initdb.d:ro
+    # Tylko loopback: dla backup.sh uruchamianego z hosta (timer systemd). install.sh ustawia POSTGRES_HOST_PORT.
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-55433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  nats:
+    <<: *common
+    image: nats:2.10-alpine
+    profiles: [core]
+    cpus: 0.5
+    mem_limit: 512m
+    environment:
+      TZ: ${TZ:-Europe/Warsaw}
+    # Konta per usluga (ACL, docs/runbooks/nats-acl.md): hasla z plikow sekretow trafiaja do konfiguracji przez zmienne procesu
+    entrypoint: ["/bin/sh", "-c", "NATS_CORE_PASSWORD=$$(cat /run/secrets/nats_core_password) NATS_WORKER_PASSWORD=$$(cat /run/secrets/nats_worker_password) exec nats-server -c /etc/nats/nats.conf"]
+    secrets: [nats_core_password, nats_worker_password]
+    volumes:
+      - ../nats/nats.users.conf:/etc/nats/nats.conf:ro
+      - natsdata:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8222/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  core:
+    <<: [*common, *app-env]
+    profiles: [core]
+    build:
+      context: ../..
+      dockerfile: apps/core/Dockerfile
+    cpus: 1.0
+    mem_limit: 768m
+    environment:
+      TZ: ${TZ:-Europe/Warsaw}
+      PORT: "3000"
+      ACOS_PHOTO_ASSET_DIR: /var/lib/acos-photos
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-acos}
+      POSTGRES_DB: ${POSTGRES_DB:-acos}
+      # Runtime laczy sie wylacznie loginem aplikacyjnym (app_rw); sekret superusera trafia tylko do serwisu migrate.
+      ACOS_DB_APP_USER: ${ACOS_DB_APP_USER:?ustaw ACOS_DB_APP_USER (login runtime, np. acos_app) w .env}
+      ACOS_DB_APP_PASSWORD_FILE: /run/secrets/acos_app_password
+      ACOS_DB_REQUIRE_NONSUPERUSER: ${ACOS_DB_REQUIRE_NONSUPERUSER:-1}
+      # Inbox, zatwierdzenia i control-plane w Postgresie (nie w pamieci procesu)
+      ACOS_PERSISTENT_STORES: "1"
+      NATS_URL: nats://nats:4222
+      NATS_USER: core
+      NATS_PASSWORD_FILE: /run/secrets/nats_core_password
+      SECRETS_FILE: /var/lib/acos/secrets.json
+      SECRETS_AGE_RECIPIENT: ${SECRETS_AGE_RECIPIENT:?ustaw SECRETS_AGE_RECIPIENT (klucz publiczny age) w .env}
+      SECRETS_AGE_KEY_FILE: /run/secrets/age_key
+      ACOS_PHONE_LOOKUP_KEY: ${ACOS_PHONE_LOOKUP_KEY:?ustaw ACOS_PHONE_LOOKUP_KEY (losowy sekret, openssl rand -hex 32) w .env}
+      ACOS_METRICS_TOKEN: ${ACOS_METRICS_TOKEN:-}
+      AUDIT_WORM_DIR: /var/lib/acos-worm
+      # P2-3: klucz HMAC refHash (meta audytu); tylko core, worker go nie dostaje. Pusty plik = core nie wstanie na produkcji.
+      ACOS_AUDIT_HMAC_KEY_FILE: /run/secrets/acos_audit_hmac_key
+    secrets: [acos_app_password, nats_core_password, age_key, acos_audit_hmac_key]
+    networks: [internal, storage]
+    volumes:
+      - core-secrets:/var/lib/acos
+      - ${AUDIT_WORM_HOST_DIR:-core-worm}:/var/lib/acos-worm
+      - photo-assets:/var/lib/acos-photos:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+      nats: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  # P0-1: migracje i provisioning rol kontem admina, poza runtime core (docs/runbooks/db-roles.md).
+  # Uzycie: docker compose --profile admin run --rm migrate [provision-app-role]
+  migrate:
+    profiles: [admin]
+    build:
+      context: ../..
+      dockerfile: apps/core/Dockerfile
+    restart: "no"
+    networks: [internal]
+    entrypoint: ["node", "node_modules/@acos/db/dist/cli.js"]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-acos}
+      POSTGRES_DB: ${POSTGRES_DB:-acos}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      ACOS_DB_APP_USER: ${ACOS_DB_APP_USER:-}
+      ACOS_DB_WORKER_USER: ${ACOS_DB_WORKER_USER:-}
+      ACOS_DB_APP_PASSWORD_FILE: /run/secrets/acos_app_password
+      ACOS_DB_WORKER_PASSWORD_FILE: /run/secrets/acos_worker_password
+    secrets: [postgres_password, acos_app_password, acos_worker_password]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  agent-worker:
+    <<: [*common, *worker-env]
+    profiles: [core]
+    build:
+      context: ../..
+      dockerfile: apps/agent-worker/Dockerfile
+    cpus: 1.0
+    mem_limit: 768m
+    environment:
+      TZ: ${TZ:-Europe/Warsaw}
+      NATS_URL: nats://nats:4222
+      NATS_USER: agent-worker
+      NATS_PASSWORD_FILE: /run/secrets/nats_worker_password
+      HEARTBEAT_FILE: /tmp/heartbeat
+      AGENT_ID: ${AGENT_ID:?ustaw AGENT_ID (uuid agenta) w .env}
+      CORE_URL: http://core:3000
+      ACOS_ALLOW_HTTP_INTERNAL: '1'
+      AGENT_SERVICE_TOKEN_FILE: /run/secrets/agent_service_token
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-acos}
+      POSTGRES_DB: ${POSTGRES_DB:-acos}
+      # P1-A: login app_worker z osobnym sekretem; worker nie zna ACOS_DB_APP_USER ani acos_app_password.
+      # (puste tylko w stagingu bez rol aplikacyjnych: worker wraca wtedy do POSTGRES_PASSWORD_FILE; install.sh zawsze ustawia.)
+      ACOS_DB_WORKER_USER: ${ACOS_DB_WORKER_USER:-}
+      ACOS_DB_WORKER_PASSWORD_FILE: /run/secrets/acos_worker_password
+      # Brama LLM workera: domyslnie jawny tryb fake (app-defaults.env); realny dostawca przez app.env.
+    secrets: [nats_worker_password, acos_worker_password, agent_service_token]
+    depends_on:
+      nats: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      core: { condition: service_healthy }
+    healthcheck:
+      # żywy, gdy heartbeat odświeżony w ostatnich 30 s
+      test: ["CMD", "node", "-e", "const s=require('fs').statSync('/tmp/heartbeat');process.exit(performance.timeOrigin+performance.now()-s.mtimeMs<30000?0:1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 15s
+
+  postgres-test:
+    <<: *common
+    image: pgvector/pgvector:pg17
+    profiles: [test]
+    cpus: 0.5
+    mem_limit: 512m
+    environment:
+      TZ: ${TZ:-Europe/Warsaw}
+      POSTGRES_USER: acos_test
+      POSTGRES_DB: acos_test
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    tmpfs: [/var/lib/postgresql/data]
+    ports:
+      - "127.0.0.1:${POSTGRES_TEST_PORT:-55432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U acos_test -d acos_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  nats-test:
+    <<: *common
+    image: nats:2.10-alpine
+    profiles: [test]
+    cpus: 0.25
+    mem_limit: 256m
+    environment:
+      TZ: ${TZ:-Europe/Warsaw}
+    entrypoint: ["/bin/sh", "-c", "NATS_TOKEN=$$(cat /run/secrets/nats_token) exec nats-server -c /etc/nats/nats.conf"]
+    secrets: [nats_token]
+    volumes:
+      - ../nats/nats.conf:/etc/nats/nats.conf:ro
+    ports:
+      - "127.0.0.1:${NATS_TEST_PORT:-54222}:4222"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8222/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # M5-T01: magazyn blobow (BlobStore). Profil "docs", brak portow publicznych (dostep tylko z sieci internal).
+  minio:
+    <<: *common
+    # Obraz minio/minio nie daje sie pobrac (pull access denied). Zgodny z S3 zamiennik: SeaweedFS
+    # (adapter @acos/storage bez zmian: path-style, region us-east-1). Nazwa uslugi i host `minio` zostaja.
+    image: chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d
+    profiles: [docs]
+    cpus: 0.5
+    mem_limit: 512m
+    # P1-B: tozsamosc S3 z sekretow przez -s3.config (bez niej SeaweedFS dopuszcza dostep anonimowy). Config powstaje w /tmp przy starcie
+    # (klucze hex, bezpieczne w JSON); master/volume/filer sa dostepne tylko w sieci storage.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        umask 077
+        printf '{"identities":[{"name":"acos","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}' "$$(cat /run/secrets/minio_root_user)" "$$(cat /run/secrets/minio_root_password)" > /tmp/s3.json
+        exec weed server -dir=/data -s3 -s3.port=9000 -s3.config=/tmp/s3.json -master.volumeSizeLimitMB=64 -volume.max=8
+    command: []
+    networks: [storage]
+    environment:
+      TZ: ${TZ:-Europe/Warsaw}
+    secrets: [minio_root_user, minio_root_password]
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9333/cluster/status"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+
+  # Monitoring (profil "monitoring"): Prometheus + blackbox + node_exporter + exporter NATS. Prometheus tylko na 127.0.0.1.
+  # Reguly: infra/prometheus/rules; opis: docs/runbooks/observability.md.
+  prometheus:
+    <<: *common
+    image: prom/prometheus:v2.55.1
+    profiles: [monitoring]
+    cpus: 0.5
+    mem_limit: 512m
+    # root: plik sekretu tokenu ma prawa 600 wlasciciela hosta, wiec uzytkownik nobody by go nie odczytal.
+    user: "0"
+    cap_drop: [ALL]
+    # wolumen danych nalezy do nobody (obraz); root bez DAC_OVERRIDE nie moze w nim pisac.
+    cap_add: [DAC_OVERRIDE]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-30d}
+    environment:
+      TZ: ${TZ:-Europe/Warsaw}
+    secrets: [acos_metrics_token]
+    volumes:
+      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../prometheus/rules:/etc/prometheus/rules:ro
+      - promdata:/prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/healthy"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  blackbox:
+    <<: *common
+    image: prom/blackbox-exporter:v0.25.0
+    profiles: [monitoring]
+    cpus: 0.25
+    mem_limit: 128m
+    command: ["--config.file=/etc/blackbox/blackbox.yml"]
+    volumes:
+      - ../prometheus/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+
+  node-exporter:
+    <<: *common
+    image: prom/node-exporter:v1.8.2
+    profiles: [monitoring]
+    cpus: 0.25
+    mem_limit: 128m
+    command:
+      - --collector.textfile.directory=/textfile
+    volumes:
+      # metryki z backup.sh i restore-drill.sh (BACKUP_METRICS_FILE, DRILL_METRICS_FILE)
+      - ${NODE_TEXTFILE_DIR:-/var/lib/node_exporter/textfile}:/textfile:ro
+
+  alertmanager:
+    <<: *common
+    image: prom/alertmanager:v0.27.0
+    profiles: [monitoring]
+    # root: plik konfiguracji ma prawa 600 (render-alertmanager.sh), nobody by go nie odczytal.
+    user: "0"
+    cap_drop: [ALL]
+    # wolumen danych nalezy do nobody (obraz); root bez DAC_OVERRIDE nie moze w nim pisac.
+    cap_add: [DAC_OVERRIDE]
+    cpus: 0.25
+    mem_limit: 128m
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+    secrets: [acos_alert_smtp_pass]
+    volumes:
+      - ${ALERTMANAGER_CONFIG:-/dev/null}:/etc/alertmanager/alertmanager.yml:ro
+      - amdata:/alertmanager
+    ports:
+      - "127.0.0.1:${ALERTMANAGER_PORT:-9093}:9093"
+
+  nats-exporter:
+    <<: *common
+    image: natsio/prometheus-nats-exporter:0.15.0
+    profiles: [monitoring]
+    cpus: 0.25
+    mem_limit: 128m
+    command: ["-varz", "-jsz=all", "http://nats:8222"]
+    depends_on:
+      nats: { condition: service_healthy }
+
+networks:
+  internal: {}
+  # P1-B: magazyn blobow (SeaweedFS: master/volume/filer bez auth) tylko w osobnej sieci storage, bez wyjscia na zewnatrz;
+  # dostep maja wylacznie core (i jednorazowy kontener backupu), nie worker.
+  storage:
+    internal: true
+
+secrets:
+  acos_alert_smtp_pass:
+    file: ${ACOS_ALERT_SMTP_PASS_FILE:-/dev/null}
+  postgres_password:
+    file: ${POSTGRES_PASSWORD_FILE:?ustaw POSTGRES_PASSWORD_FILE w .env}
+  acos_app_password:
+    file: ${ACOS_DB_APP_PASSWORD_FILE:-/dev/null}
+  acos_worker_password:
+    file: ${ACOS_DB_WORKER_PASSWORD_FILE:-/dev/null}
+  # Wspolny token: tylko profil test (nats-test z nats.conf). Instancje produkcyjne uzywaja kont per usluga.
+  nats_token:
+    file: ${NATS_TOKEN_FILE:-/dev/null}
+  nats_core_password:
+    file: ${NATS_CORE_PASSWORD_FILE:?ustaw NATS_CORE_PASSWORD_FILE (haslo uzytkownika NATS core) w .env}
+  nats_worker_password:
+    file: ${NATS_WORKER_PASSWORD_FILE:?ustaw NATS_WORKER_PASSWORD_FILE (haslo uzytkownika NATS agent-worker) w .env}
+  age_key:
+    file: ${AGE_KEY_FILE:?ustaw AGE_KEY_FILE (sciezka do klucza prywatnego age poza repo) w .env}
+  acos_audit_hmac_key:
+    file: ${ACOS_AUDIT_HMAC_KEY_FILE:-/dev/null}
+  acos_metrics_token:
+    file: ${ACOS_METRICS_TOKEN_FILE:-/dev/null}
+  agent_service_token:
+    file: ${AGENT_SERVICE_TOKEN_FILE:?ustaw AGENT_SERVICE_TOKEN_FILE w .env}
+  minio_root_user:
+    file: ${MINIO_ROOT_USER_FILE:-/dev/null}
+  minio_root_password:
+    file: ${MINIO_ROOT_PASSWORD_FILE:-/dev/null}
+
+volumes:
+  pgdata: {}
+  natsdata: {}
+  core-secrets: {}
+  core-worm: {}
+  photo-assets: {}
+  minio-data: {}
+  promdata: {}
+  amdata: {}

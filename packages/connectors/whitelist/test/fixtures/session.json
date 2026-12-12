@@ -1,0 +1,89 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/check/nip/5260001246/bank-account/61109010140000071219812874?date=2026-12-10"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"result\":{\"accountAssigned\":\"TAK\",\"requestId\":\"r1\"}}"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/check/nip/5260001246/bank-account/11114020040000300201355387?date=2026-12-10"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"result\":{\"accountAssigned\":\"NIE\",\"requestId\":\"r2\"}}"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/search/nip/5260001246?date=2026-12-10"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"result\":{\"subject\":{\"name\":\"TESTOWA SPOLKA SP. Z O.O.\",\"nip\":\"5260001246\",\"statusVat\":\"Czynny\",\"accountNumbers\":[\"61109010140000071219812874\"]},\"requestId\":\"r3\"}}"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/search/nip/1111111111?date=2026-12-10"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"result\":{\"subject\":null,\"requestId\":\"r4\"}}"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/check/nip/5260001246/bank-account/61109010140000071219812874?date=2026-12-11"
+    },
+    "response": {
+      "status": 429,
+      "headers": {
+        "retry-after": "7"
+      },
+      "body": "{\"code\":\"WL-429\"}"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/check/nip/5260001246/bank-account/61109010140000071219812874?date=2026-12-12"
+    },
+    "response": {
+      "status": 503,
+      "headers": {},
+      "body": "oops"
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "path": "/api/check/nip/5260001246/bank-account/61109010140000071219812874?date=2026-12-13"
+    },
+    "response": {
+      "status": 200,
+      "headers": {},
+      "body": "{\"niespodzianka\":1}"
+    }
+  }
+]

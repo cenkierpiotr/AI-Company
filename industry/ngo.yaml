@@ -1,0 +1,14 @@
+id: ngo
+label: "Organizacje pozarządowe (NGO)"
+description: "Fundacja lub stowarzyszenie: darczyńcy, wolontariusze, granty i sprawozdawczość statutowa."
+min_profile: micro
+departments: [finance, p2p, compliance, audit, support, marketing, hr, authorities]
+processes: [p2p, support-ticket, marketing-campaign, hr-recruitment, authority-filing]
+agent_roles: [ai-finance, ai-p2p, ai-compliance, ai-audit, ai-support, ai-marketing, ai-hr, ai-authorities]
+compliance: [rodo, ai_act, sprawozdawczosc_ngo, ustawa_pozytek, jpk_vat]
+flags:
+  BUDGETING_ENABLED: true
+  PR_ENABLED: true
+  SUPPORT_ENABLED: true
+  LEDGER_ENABLED: true
+  AUTHORITIES_ENABLED: true

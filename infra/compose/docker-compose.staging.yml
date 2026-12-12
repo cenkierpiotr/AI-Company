@@ -1,0 +1,240 @@
+# R-18: izolowany staging (override). Uzycie:
+#   docker compose -p acos-staging --env-file .env.staging \
+#     -f infra/compose/docker-compose.yml -f infra/compose/docker-compose.staging.yml --profile core --profile docs up -d
+# Sekrety wylacznie jako pliki poza repo (sciezki w .env.staging). Bind tylko 127.0.0.1 lub adres VPN.
+name: acos-staging
+
+x-staging: &staging
+  restart: "no"
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  postgres:
+    <<: *staging
+    container_name: acos-staging-postgres
+    cpus: 0.5
+    mem_limit: 768m
+    volumes:
+      - staging-pgdata:/var/lib/postgresql/data
+      - ../postgres/init:/docker-entrypoint-initdb.d:ro
+  nats:
+    <<: *staging
+    container_name: acos-staging-nats
+    cpus: 0.25
+    mem_limit: 384m
+    volumes:
+      - ../nats/nats.users.conf:/etc/nats/nats.conf:ro
+      - staging-natsdata:/data
+  core:
+    <<: *staging
+    container_name: acos-staging-core
+    cpus: 0.5
+    mem_limit: 640m
+    environment:
+      TZ: Europe/Warsaw
+      PORT: "3000"
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-acos}
+      POSTGRES_DB: ${POSTGRES_DB:-acos}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      NATS_URL: nats://nats:4222
+      NATS_USER: core
+      NATS_PASSWORD_FILE: /run/secrets/nats_core_password
+      REGRESSION_LLM_URL: ${REGRESSION_LLM_URL:-}
+      REGRESSION_LLM_MODEL: ${REGRESSION_LLM_MODEL:-regression}
+      REGRESSION_LLM_API_KEY: ${REGRESSION_LLM_API_KEY:-}
+      REGRESSION_LLM_ALLOW_HTTP: ${REGRESSION_LLM_ALLOW_HTTP:-}
+      REGRESSION_LLM_ALLOWED_HOSTS: ${REGRESSION_LLM_ALLOWED_HOSTS:-}
+      REGRESSION_LLM_TIMEOUT_MS: ${REGRESSION_LLM_TIMEOUT_MS:-30000}
+      LLM_BUDGET_DAILY_TOKENS: ${LLM_BUDGET_DAILY_TOKENS:-200000}
+      LLM_BUDGET_MONTHLY_TOKENS: ${LLM_BUDGET_MONTHLY_TOKENS:-2000000}
+      LLM_BUDGET_DAILY_PLN: ${LLM_BUDGET_DAILY_PLN:-5}
+      LLM_BUDGET_MONTHLY_PLN: ${LLM_BUDGET_MONTHLY_PLN:-50}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-}
+      MINIO_BUCKET: ${MINIO_BUCKET:-acos-staging}
+      ACOS_ALLOW_HTTP_INTERNAL: '1'
+      SECRETS_FILE: /var/lib/acos/secrets.json
+      SECRETS_AGE_RECIPIENT: ${SECRETS_AGE_RECIPIENT:?ustaw SECRETS_AGE_RECIPIENT (klucz publiczny age) w .env.staging}
+      ACOS_PHONE_LOOKUP_KEY: ${ACOS_PHONE_LOOKUP_KEY:?ustaw ACOS_PHONE_LOOKUP_KEY (losowy sekret, openssl rand -hex 32) w .env.staging}
+      SECRETS_AGE_KEY_FILE: /run/secrets/age_key
+      ACOS_AUDIT_HMAC_KEY_FILE: /run/secrets/acos_audit_hmac_key
+      # Chaos (fala 45): zezwala na syntetyczny bieg KSeF (node dist/chaos/ksef-run.js), tylko staging.
+      ACOS_CHAOS_SYNTHETIC: '1'
+      # Flagi modułowe (domyślnie WYŁĄCZONE; tylko dokładnie 1 włącza). Opis: docs/operator/zmienne-srodowiskowe.md
+      KSEF_EXPORT_ENABLED: ${KSEF_EXPORT_ENABLED:-0}
+      ERP_IMPORT_ENABLED: ${ERP_IMPORT_ENABLED:-0}
+      AGILE_ENABLED: ${AGILE_ENABLED:-0}
+      AUDIT_ENABLED: ${AUDIT_ENABLED:-0}
+      AUTHORITIES_ENABLED: ${AUTHORITIES_ENABLED:-0}
+      BANK_EXEC_ENABLED: ${BANK_EXEC_ENABLED:-0}
+      BHP_ENABLED: ${BHP_ENABLED:-0}
+      BI_ENABLED: ${BI_ENABLED:-0}
+      BOARD_ENABLED: ${BOARD_ENABLED:-0}
+      BUDGETING_ENABLED: ${BUDGETING_ENABLED:-0}
+      CHANGE_MGMT_ENABLED: ${CHANGE_MGMT_ENABLED:-0}
+      CONTROLS_ENABLED: ${CONTROLS_ENABLED:-0}
+      FACILITIES_ENABLED: ${FACILITIES_ENABLED:-0}
+      GROUP_ENABLED: ${GROUP_ENABLED:-0}
+      HR_ENABLED: ${HR_ENABLED:-0}
+      INDUSTRY_ENABLED: ${INDUSTRY_ENABLED:-0}
+      SMALL_TEAM_ENABLED: ${SMALL_TEAM_ENABLED:-0}
+      INSURANCE_ENABLED: ${INSURANCE_ENABLED:-0}
+      INVESTOR_RELATIONS_ENABLED: ${INVESTOR_RELATIONS_ENABLED:-0}
+      ISMS_ENABLED: ${ISMS_ENABLED:-0}
+      ITSM_ENABLED: ${ITSM_ENABLED:-0}
+      KNOWLEDGE_MGMT_ENABLED: ${KNOWLEDGE_MGMT_ENABLED:-0}
+      KSEF_WRITE_ENABLED: ${KSEF_WRITE_ENABLED:-0}
+      LEAN_SIXSIGMA_ENABLED: ${LEAN_SIXSIGMA_ENABLED:-0}
+      LEDGER_ENABLED: ${LEDGER_ENABLED:-0}
+      LOGISTICS_ENABLED: ${LOGISTICS_ENABLED:-0}
+      MAINTENANCE_ENABLED: ${MAINTENANCE_ENABLED:-0}
+      PAYROLL_ENABLED: ${PAYROLL_ENABLED:-0}
+      PMO_ENABLED: ${PMO_ENABLED:-0}
+      POLICIES_ENABLED: ${POLICIES_ENABLED:-0}
+      PORTALS_ENABLED: ${PORTALS_ENABLED:-0}
+      PROCUREMENT_ENABLED: ${PROCUREMENT_ENABLED:-0}
+      PRODUCTION_ENABLED: ${PRODUCTION_ENABLED:-0}
+      PROFILES_ENABLED: ${PROFILES_ENABLED:-0}
+      PROJECTS_ENABLED: ${PROJECTS_ENABLED:-0}
+      PR_ENABLED: ${PR_ENABLED:-0}
+      QMS_ENABLED: ${QMS_ENABLED:-0}
+      RISK_ENABLED: ${RISK_ENABLED:-0}
+      RND_ENABLED: ${RND_ENABLED:-0}
+      SALES_INVOICING_ENABLED: ${SALES_INVOICING_ENABLED:-0}
+      SERVICE_BILLING_ENABLED: ${SERVICE_BILLING_ENABLED:-0}
+      STRATEGY_ENABLED: ${STRATEGY_ENABLED:-0}
+      SUPPORT_ENABLED: ${SUPPORT_ENABLED:-0}
+      VENDOR_REGISTRIES_ENABLED: ${VENDOR_REGISTRIES_ENABLED:-0}
+      # Parametry modułów i trybów (wartości domyślne zgodne z kodem)
+      INDUSTRY_MODE: ${INDUSTRY_MODE:-draft}
+      SALES_INVOICING_KSEF_MODE: ${SALES_INVOICING_KSEF_MODE:-draft}
+      PROJECTS_DIRECTORY: ${PROJECTS_DIRECTORY:-fake}
+      MAIL_MODE: ${MAIL_MODE:-draft}
+      MAIL_OWN_DOMAINS: ${MAIL_OWN_DOMAINS:-}
+      MAIL_EXECUTIVES: ${MAIL_EXECUTIVES:-}
+      LLM_DAILY_LIMIT_PER_AGENT: ${LLM_DAILY_LIMIT_PER_AGENT:-1000}
+      CHATOPS_AMOUNT_THRESHOLD_MINOR: ${CHATOPS_AMOUNT_THRESHOLD_MINOR:-100000}
+      ACOS_INSTANCE_ID: ${ACOS_INSTANCE_ID:-acos}
+      ACOS_TRUST_PROXY: ${ACOS_TRUST_PROXY:-}
+      ACOS_METRICS_TOKEN: ${ACOS_METRICS_TOKEN:-}
+      AUDIT_WORM_DIR: /var/lib/acos-worm
+      ACOS_ALLOW_NO_WORM: ${ACOS_ALLOW_NO_WORM:-0}
+      HR_RETENTION_DAYS: ${HR_RETENTION_DAYS:-}
+      PAYROLL_RETENTION_DAYS: ${PAYROLL_RETENTION_DAYS:-}
+      BUDGETING_VARIANCE_BPS: ${BUDGETING_VARIANCE_BPS:-}
+      STRATEGY_KPI_ALERT_BPS: ${STRATEGY_KPI_ALERT_BPS:-}
+      # W1-W9: limity, logi, tracing, webhooki, AI HR (domyślnie bezpiecznie/wyłączone). Opis: docs/operator/zmienne-srodowiskowe.md
+      ACOS_CORS_ORIGINS: ${ACOS_CORS_ORIGINS:-}
+      ACOS_RATE_LIMIT: ${ACOS_RATE_LIMIT:-}
+      ACOS_RATE_LIMIT_MAX: ${ACOS_RATE_LIMIT_MAX:-600}
+      ACOS_RATE_LIMIT_STRICT_MAX: ${ACOS_RATE_LIMIT_STRICT_MAX:-30}
+      ACOS_RATE_LIMIT_WINDOW_MS: ${ACOS_RATE_LIMIT_WINDOW_MS:-60000}
+      ACOS_LOG_LEVEL: ${ACOS_LOG_LEVEL:-info}
+      ACOS_MAIL_MAX_PER_MIN: ${ACOS_MAIL_MAX_PER_MIN:-50}
+      ACOS_ADS_MAX_HOURLY_GROWTH_PCT: ${ACOS_ADS_MAX_HOURLY_GROWTH_PCT:-20}
+      ACOS_ADS_BREAKER_COOLDOWN_MS: ${ACOS_ADS_BREAKER_COOLDOWN_MS:-21600000}
+      ACOS_ADS_MIN_BASELINE_MINOR: ${ACOS_ADS_MIN_BASELINE_MINOR:-1000}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-acos-core}
+      ACOS_WORKFLOW_ENABLED: ${ACOS_WORKFLOW_ENABLED:-0}
+      ACOS_WEBHOOKS_ENABLED: ${ACOS_WEBHOOKS_ENABLED:-0}
+      ACOS_WEBHOOK_MODE: ${ACOS_WEBHOOK_MODE:-draft}
+      ACOS_WEBHOOK_ALLOWED_HOSTS: ${ACOS_WEBHOOK_ALLOWED_HOSTS:-}
+      ACOS_WEBHOOK_SIGNING_KEY: ${ACOS_WEBHOOK_SIGNING_KEY:-}   # sekret (min. 32 znaki): tylko z .env/secret, nigdy w repo
+      AI_HR_ENABLED: ${AI_HR_ENABLED:-0}
+      AI_HR_CUSTOM_ROLE_ENABLED: ${AI_HR_CUSTOM_ROLE_ENABLED:-0}   # ADR-0026: własna rola przez agenta HR (wymaga AI_HR_ENABLED=1)
+      AI_HR_CUSTOM_ROLE_LLM: ${AI_HR_CUSTOM_ROLE_LLM:-1}   # 0 = zawsze szablon deterministyczny, bez LLM
+      # Flagi modułowe fal domenowych i aliasy (włącza tylko dokładnie 1)
+      CRM_ENABLED: ${CRM_ENABLED:-0}
+      MARKETING_ENABLED: ${MARKETING_ENABLED:-0}
+      LEGAL_ENABLED: ${LEGAL_ENABLED:-0}
+      COLLECTIONS_ENABLED: ${COLLECTIONS_ENABLED:-0}
+      INTERNAL_AUDIT_ENABLED: ${INTERNAL_AUDIT_ENABLED:-0}
+      KM_ENABLED: ${KM_ENABLED:-0}
+      BHP_ESG_ENABLED: ${BHP_ESG_ENABLED:-0}
+      IR_ENABLED: ${IR_ENABLED:-0}
+      PR_COMMS_ENABLED: ${PR_COMMS_ENABLED:-0}
+      R_AND_D_ENABLED: ${R_AND_D_ENABLED:-0}
+    secrets: [postgres_password, nats_core_password, age_key, acos_audit_hmac_key]
+    volumes:
+      - staging-core-secrets:/var/lib/acos
+      - staging-core-worm:/var/lib/acos-worm
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports: !override
+      - "${STAGING_BIND_ADDR:-127.0.0.1}:${STAGING_APP_PORT:-13000}:3000"
+  agent-worker:
+    <<: *staging
+    container_name: acos-staging-agent-worker
+    cpus: 0.5
+    mem_limit: 512m
+    environment:
+      TZ: Europe/Warsaw
+      NATS_URL: nats://nats:4222
+      NATS_USER: agent-worker
+      NATS_PASSWORD_FILE: /run/secrets/nats_worker_password
+      # Fake LLM tylko za jawna zgoda (staging bez realnego dostawcy: ACOS_LLM_ALLOW_FAKE=1 w .env.staging)
+      ACOS_LLM_ALLOW_FAKE: ${ACOS_LLM_ALLOW_FAKE:-0}
+      HEARTBEAT_FILE: /tmp/heartbeat
+      AGENT_ID: ${AGENT_ID:?ustaw AGENT_ID (uuid agenta) w .env.staging}
+      CORE_URL: http://core:3000
+      ACOS_ALLOW_HTTP_INTERNAL: '1'
+      AGENT_SERVICE_TOKEN_FILE: /run/secrets/agent_service_token
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-acos}
+      POSTGRES_DB: ${POSTGRES_DB:-acos}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+  minio:
+    <<: *staging
+    container_name: acos-staging-minio
+    # Obraz minio/minio nie daje sie pobrac (Docker Hub/quay). Zgodny z S3 zamiennik: SeaweedFS
+    # (adapter @acos/storage bez zmian: path-style, region us-east-1). Nazwa uslugi i host `minio` zostaja.
+    image: ${STAGING_S3_IMAGE:-chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d}
+    entrypoint: !reset null
+    command: ["server", "-dir=/data", "-s3", "-s3.port=9000", "-master.volumeSizeLimitMB=64", "-volume.max=8"]
+    cpus: 0.5
+    mem_limit: 512m
+    environment: !override
+      TZ: Europe/Warsaw
+      AWS_ACCESS_KEY_ID: ${MINIO_ACCESS_KEY:?ustaw MINIO_ACCESS_KEY w .env.staging}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_SECRET_KEY:?ustaw MINIO_SECRET_KEY w .env.staging}
+    secrets: !reset []
+    volumes:
+      - staging-minio-data:/data
+    healthcheck: !override
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9333/cluster/status"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+  # profil test nie jest uzywany na stagingu, porty przesuniete na wszelki wypadek
+  postgres-test:
+    ports: !override
+      - "127.0.0.1:${STAGING_PG_TEST_PORT:-15432}:5432"
+  nats-test:
+    ports: !override
+      - "127.0.0.1:${STAGING_NATS_TEST_PORT:-14222}:4222"
+
+networks:
+  internal:
+    name: acos-staging-net
+
+secrets:
+  acos_audit_hmac_key:
+    file: ${ACOS_AUDIT_HMAC_KEY_FILE:-/dev/null}
+  age_key:
+    file: ${AGE_KEY_FILE:?ustaw AGE_KEY_FILE (sciezka do klucza prywatnego age poza repo)}
+
+volumes:
+  staging-core-secrets: { name: acos-staging-core-secrets }
+  staging-core-worm: { name: acos-staging-core-worm }
+  pgdata: !reset null
+  natsdata: !reset null
+  minio-data: !reset null
+  staging-pgdata: { name: acos-staging-pgdata }
+  staging-natsdata: { name: acos-staging-natsdata }
+  staging-minio-data: { name: acos-staging-minio-data }

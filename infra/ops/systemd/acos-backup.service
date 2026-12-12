@@ -1,0 +1,15 @@
+[Unit]
+Description=ACOS kopia zapasowa (pg_dump z ACL + KEK + off-site)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Konfiguracja i sekrety off-site: /etc/acos/backup.env (chmod 600, poza repo). Zmien WorkingDirectory na katalog repo.
+WorkingDirectory=/opt/ai-company-os
+Environment=TZ=Europe/Warsaw
+Environment=ACOS_BACKUP_ENV=/etc/acos/backup.env
+ExecStart=/opt/ai-company-os/infra/ops/backup-run.sh
+# 75 = cisza nocna (night-guard): nie jest awaria, timer ponowi probe.
+SuccessExitStatus=75
+Nice=10

@@ -1,0 +1,14 @@
+# W49 change-mgmt: wdrozenie zmiany organizacyjnej. Ocena wplywu to propozycja agenta; zatwierdzenie zawsze czlowiek (intent.change_mgmt.change_approval).
+id: 00000000-0000-4000-8000-000000004954
+name: change-mgmt-rollout
+trigger:
+  event_type: evt.change_mgmt.initiative_proposed
+steps:
+  - id: impact_assessment
+    kind: assign_task
+    agent: change-mgmt-impact-assessor
+    task_type: change_mgmt.assess_impact
+  - id: approval
+    kind: approval
+    zone: attention
+    intent_type: intent.change_mgmt.change_approval

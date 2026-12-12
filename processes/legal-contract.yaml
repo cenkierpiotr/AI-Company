@@ -1,0 +1,18 @@
+# W47 Task 5: umowa z wzorca. Podpis zawsze czlowiek (intent.contract.sign, ADR-0014); agent nie podpisuje.
+id: 00000000-0000-4000-8000-0000000000e5
+name: legal-contract
+trigger:
+  event_type: evt.contract.requested
+steps:
+  - id: draft
+    kind: assign_task
+    agent: contract-drafter
+    task_type: legal.draft_contract
+  - id: check_clauses
+    kind: assign_task
+    agent: clause-checker
+    task_type: legal.check_clauses
+  - id: approval
+    kind: approval
+    zone: critical
+    intent_type: intent.contract.sign

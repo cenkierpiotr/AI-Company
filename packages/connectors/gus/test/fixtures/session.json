@@ -1,0 +1,62 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "path": "/wsBIR/UslugaBIRzewnPubl.svc",
+      "body": "<Zaloguj><pKluczUzytkownika>klucz-testowy</pKluczUzytkownika></Zaloguj>"
+    },
+    "response": {
+      "status": 200,
+      "headers": {},
+      "body": "<ZalogujResult>sid-0001</ZalogujResult>"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/wsBIR/UslugaBIRzewnPubl.svc",
+      "body": "<DaneSzukajPodmioty><pParametryWyszukiwania><Nip>5260001246</Nip></pParametryWyszukiwania></DaneSzukajPodmioty>"
+    },
+    "response": {
+      "status": 200,
+      "headers": {},
+      "body": "<DaneSzukajPodmiotyResult>&lt;root&gt;&lt;dane&gt;&lt;Nazwa&gt;TESTOWA SPOLKA SP. Z O.O.&lt;/Nazwa&gt;&lt;Regon&gt;140000001&lt;/Regon&gt;&lt;/dane&gt;&lt;/root&gt;</DaneSzukajPodmiotyResult>"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/wsBIR/UslugaBIRzewnPubl.svc",
+      "body": "<DaneSzukajPodmioty><pParametryWyszukiwania><Nip>5260001247</Nip></pParametryWyszukiwania></DaneSzukajPodmioty>"
+    },
+    "response": {
+      "status": 200,
+      "headers": {},
+      "body": "<DaneSzukajPodmiotyResult>&lt;root&gt;&lt;dane&gt;&lt;Nazwa&gt;ZAMKNIETA FIRMA&lt;/Nazwa&gt;&lt;Regon&gt;140000002&lt;/Regon&gt;&lt;DataZakonczeniaDzialalnosci&gt;2025-01-31&lt;/DataZakonczeniaDzialalnosci&gt;&lt;/dane&gt;&lt;/root&gt;</DaneSzukajPodmiotyResult>"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/wsBIR/UslugaBIRzewnPubl.svc",
+      "body": "<DaneSzukajPodmioty><pParametryWyszukiwania><Nip>1111111111</Nip></pParametryWyszukiwania></DaneSzukajPodmioty>"
+    },
+    "response": {
+      "status": 200,
+      "headers": {},
+      "body": "<DaneSzukajPodmiotyResult></DaneSzukajPodmiotyResult>"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/wsBIR/UslugaBIRzewnPubl.svc",
+      "body": "<DaneSzukajPodmioty><pParametryWyszukiwania><Nip>5260001248</Nip></pParametryWyszukiwania></DaneSzukajPodmioty>"
+    },
+    "response": {
+      "status": 503,
+      "headers": {},
+      "body": "down"
+    }
+  }
+]

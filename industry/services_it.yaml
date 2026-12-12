@@ -1,0 +1,14 @@
+id: services_it
+label: "Usługi i IT"
+description: "Firma usługowa lub software house: projekty, sprzedaż B2B, wsparcie klienta i bezpieczeństwo informacji."
+min_profile: small
+departments: [finance, p2p, compliance, audit, it, sales, support, marketing, authorities]
+processes: [p2p, sales-lead, support-ticket, marketing-campaign, authority-filing]
+agent_roles: [ai-finance, ai-p2p, ai-compliance, ai-audit, ai-it, ai-sales, ai-support, ai-marketing, ai-authorities]
+compliance: [rodo, ai_act, ksef, jpk_vat, iso_27001]
+flags:
+  PMO_ENABLED: true
+  ISMS_ENABLED: true
+  SUPPORT_ENABLED: true
+  LEDGER_ENABLED: true
+  AUTHORITIES_ENABLED: true

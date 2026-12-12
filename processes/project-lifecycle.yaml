@@ -1,0 +1,27 @@
+# W49 Task 1-4, 7: cykl projektu (waterfall/PRINCE2/PMBOK). Karta, bramka fazy, budzet i odbior to decyzje czlowieka;
+# agenci tylko przygotowuja plan i raporty (draft). Faktura z odbioru powstaje wylacznie jako szkic.
+id: 00000000-0000-4000-8000-000000004902
+name: project-lifecycle
+trigger:
+  event_type: evt.project.requested
+steps:
+  - id: plan
+    kind: assign_task
+    agent: project-planner
+    task_type: projects.draft_plan
+  - id: charter_approval
+    kind: approval
+    zone: critical
+    intent_type: intent.projects.charter
+  - id: status_report
+    kind: assign_task
+    agent: project-status-reporter
+    task_type: projects.status_report
+  - id: gate_approval
+    kind: approval
+    zone: critical
+    intent_type: intent.projects.gate
+  - id: acceptance_approval
+    kind: approval
+    zone: critical
+    intent_type: intent.projects.acceptance

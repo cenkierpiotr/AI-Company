@@ -1,0 +1,15 @@
+api_version: v1alpha1
+name: agile-sprint-planner
+role: Proponowanie skladu sprintu i zamkniecia sprintu; start i zamkniecie zatwierdza czlowiek, agent nic nie wykonuje na zewnatrz
+max_autonomy: 1
+skill_version_ids:
+  - 00000000-0000-4000-8000-000000004941
+tools:
+  - query_domain
+  - propose_intent
+  - request_approval
+approval:
+  payment_threshold_minor: 0
+inbox_zones:
+  untrusted: attention
+  routine: routine

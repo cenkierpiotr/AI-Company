@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+  <Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza></Naglowek>
+  <Podmiot1><DaneIdentyfikacyjne><NIP>7740001454</NIP><Nazwa>Beta &amp; Synowie sp.j.</Nazwa></DaneIdentyfikacyjne></Podmiot1>
+  <Podmiot2><DaneIdentyfikacyjne><NIP>5260001246</NIP><Nazwa>Przykladowa Sp. z o.o.</Nazwa></DaneIdentyfikacyjne></Podmiot2>
+  <Fa>
+    <KodWaluty>PLN</KodWaluty>
+    <P_1>2026-11-08</P_1>
+    <P_2>FV/2026/11/107</P_2>
+    <P_6>2026-11-08</P_6>
+    <P_13_2>370.00</P_13_2>
+    <P_14_2>29.60</P_14_2>
+    <P_15>399.60</P_15>
+    <RodzajFaktury>VAT</RodzajFaktury>
+    <FaWiersz>
+      <NrWierszaFa>1</NrWierszaFa>
+      <P_7>Zywnosc catering</P_7>
+      <P_8B>20</P_8B>
+      <P_9A>18.50</P_9A>
+      <P_11>370.00</P_11>
+      <P_12>8</P_12>
+    </FaWiersz>
+    <Platnosc>
+      <TerminPlatnosci><Termin>2026-12-07</Termin></TerminPlatnosci>
+      <RachunekBankowy><NrRB>61109010140000071219812874</NrRB></RachunekBankowy>
+    </Platnosc>
+  </Fa>
+</Faktura>

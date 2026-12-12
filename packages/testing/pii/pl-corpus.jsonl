@@ -1,0 +1,300 @@
+{"id":"pl-001","text":"Proszę zweryfikować osobę o PESEL 63021845870.","spans":[{"kind":"pesel","start":34,"end":45}]}
+{"id":"pl-002","text":"Firma o numerze NIP 3490769458 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-003","text":"Podaj REGON 818963231 w deklaracji.","spans":[{"kind":"regon","start":12,"end":21}]}
+{"id":"pl-004","text":"Numer konta: PL48652707894783650943296303, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-005","text":"Dokument tożsamości: HKJ825096, ważny do 2031.","spans":[{"kind":"id_card","start":21,"end":30}]}
+{"id":"pl-006","text":"Adres korespondencyjny klienta to ul. Kościuszki 90, 29-894 Łódź.","spans":[{"kind":"address","start":34,"end":64}]}
+{"id":"pl-007","text":"W aktach widnieje PESEL: 45032663654, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-008","text":"Faktura wystawiona na NIP 5658309833.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-009","text":"W rejestrze znaleziono REGON: 850509850.","spans":[{"kind":"regon","start":30,"end":39}]}
+{"id":"pl-010","text":"Numer konta: PL19058383814989676129636129, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-011","text":"Dokument tożsamości: XIH869814, ważny do 2031.","spans":[{"kind":"id_card","start":21,"end":30}]}
+{"id":"pl-012","text":"Siedziba firmy mieści się przy ul. Słoneczna 24, 67-948 Poznań.","spans":[{"kind":"address","start":31,"end":62}]}
+{"id":"pl-013","text":"W aktach widnieje PESEL: 63021485836, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-014","text":"Firma o numerze NIP 6030185674 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-015","text":"Spółka ma numer REGON 81698165021078.","spans":[{"kind":"regon","start":22,"end":36}]}
+{"id":"pl-016","text":"Numer konta: PL52230523656147478767278987, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-017","text":"Dowód osobisty seria i numer ZKJ085278 został okazany.","spans":[{"kind":"id_card","start":29,"end":38}]}
+{"id":"pl-018","text":"Adres korespondencyjny klienta to ulica Lipowa 74, 77-990 Łódź.","spans":[{"kind":"address","start":34,"end":62}]}
+{"id":"pl-019","text":"Wnioskodawca (PESEL 67080641051) złożył reklamację.","spans":[{"kind":"pesel","start":20,"end":31}]}
+{"id":"pl-020","text":"Faktura wystawiona na NIP 6525890344.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-021","text":"W rejestrze znaleziono REGON: 38309018252502.","spans":[{"kind":"regon","start":30,"end":44}]}
+{"id":"pl-022","text":"Przelew na rachunek PL38 1830 1496 1270 1658 9436 3454 w ciągu 7 dni.","spans":[{"kind":"iban","start":20,"end":54}]}
+{"id":"pl-023","text":"Klient legitymował się dowodem WVY456789.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-024","text":"Dostawa na adres: ul. Polnej 23/9, 57-650 Kraków.","spans":[{"kind":"address","start":18,"end":48}]}
+{"id":"pl-025","text":"W aktach widnieje PESEL: 89082227237, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-026","text":"Faktura wystawiona na NIP 8018961035.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-027","text":"Spółka ma numer REGON 07474143489090.","spans":[{"kind":"regon","start":22,"end":36}]}
+{"id":"pl-028","text":"Przelew na rachunek PL76836907836747030189474125 w ciągu 7 dni.","spans":[{"kind":"iban","start":20,"end":48}]}
+{"id":"pl-029","text":"Dowód osobisty seria i numer FIR445658 został okazany.","spans":[{"kind":"id_card","start":29,"end":38}]}
+{"id":"pl-030","text":"Siedziba firmy mieści się przy ulica Lipowa 80, 83-852 Poznań.","spans":[{"kind":"address","start":31,"end":61}]}
+{"id":"pl-031","text":"Wnioskodawca (PESEL 27041405294) złożył reklamację.","spans":[{"kind":"pesel","start":20,"end":31}]}
+{"id":"pl-032","text":"Firma o numerze NIP 7218523859 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-033","text":"Podaj REGON 890925214 w deklaracji.","spans":[{"kind":"regon","start":12,"end":21}]}
+{"id":"pl-034","text":"Numer konta: PL85212705456189658169612749, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-035","text":"Klient legitymował się dowodem DGN603474.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-036","text":"Adres korespondencyjny klienta to ulica Słoneczna 62, 89-226 Kraków.","spans":[{"kind":"address","start":34,"end":67}]}
+{"id":"pl-037","text":"Dane pracownika: PESEL 27021261278, umowa o pracę.","spans":[{"kind":"pesel","start":23,"end":34}]}
+{"id":"pl-038","text":"Faktura wystawiona na NIP 1892929696.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-039","text":"W rejestrze znaleziono REGON: 036527653.","spans":[{"kind":"regon","start":30,"end":39}]}
+{"id":"pl-040","text":"Numer konta: PL63470365218547052387676187, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-041","text":"Dokument tożsamości: BED869652, ważny do 2031.","spans":[{"kind":"id_card","start":21,"end":30}]}
+{"id":"pl-042","text":"Siedziba firmy mieści się przy ul. Słoneczna 52, 15-128 Katowice.","spans":[{"kind":"address","start":31,"end":64}]}
+{"id":"pl-043","text":"Wnioskodawca (PESEL 21010829694) złożył reklamację.","spans":[{"kind":"pesel","start":20,"end":31}]}
+{"id":"pl-044","text":"Firma o numerze NIP 1472181653 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-045","text":"Spółka ma numer REGON 678307070.","spans":[{"kind":"regon","start":22,"end":31}]}
+{"id":"pl-046","text":"Numer konta: PL29630167654905674929070147, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-047","text":"Klient legitymował się dowodem HKT289616.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-048","text":"Adres korespondencyjny klienta to ul. Długiej 42, 21-870 Łódź.","spans":[{"kind":"address","start":34,"end":61}]}
+{"id":"pl-049","text":"Klient podał numer PESEL 69091685693 w formularzu.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-050","text":"Faktura wystawiona na NIP 6296185896.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-051","text":"W rejestrze znaleziono REGON: 078121094.","spans":[{"kind":"regon","start":30,"end":39}]}
+{"id":"pl-052","text":"Numer konta: PL32696989016543272147294769, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-053","text":"Klient legitymował się dowodem XSZ883610.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-054","text":"Siedziba firmy mieści się przy ul. Długiej 96, 75-388 Poznań.","spans":[{"kind":"address","start":31,"end":60}]}
+{"id":"pl-055","text":"Dane pracownika: PESEL 67070445296, umowa o pracę.","spans":[{"kind":"pesel","start":23,"end":34}]}
+{"id":"pl-056","text":"Firma o numerze NIP 9056143090 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-057","text":"W rejestrze znaleziono REGON: 65836929909251.","spans":[{"kind":"regon","start":30,"end":44}]}
+{"id":"pl-058","text":"Numer konta: PL71698563894707694707654729, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-059","text":"Klient legitymował się dowodem ZKJ089610.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-060","text":"Adres korespondencyjny klienta to ul. Kościuszki 26, 85-726 Łódź.","spans":[{"kind":"address","start":34,"end":64}]}
+{"id":"pl-061","text":"Wnioskodawca (PESEL 67062623831) złożył reklamację.","spans":[{"kind":"pesel","start":20,"end":31}]}
+{"id":"pl-062","text":"Faktura wystawiona na NIP 5458381895.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-063","text":"W rejestrze znaleziono REGON: 69278365865456.","spans":[{"kind":"regon","start":30,"end":44}]}
+{"id":"pl-064","text":"Przelew na rachunek PL94052769890527890969418183 w ciągu 7 dni.","spans":[{"kind":"iban","start":20,"end":48}]}
+{"id":"pl-065","text":"Dowód osobisty seria i numer TML465032 został okazany.","spans":[{"kind":"id_card","start":29,"end":38}]}
+{"id":"pl-066","text":"Siedziba firmy mieści się przy ul. Słoneczna 108, 47-128 Katowice.","spans":[{"kind":"address","start":31,"end":65}]}
+{"id":"pl-067","text":"W aktach widnieje PESEL: 29081845292, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-068","text":"Firma o numerze NIP 1034789811 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-069","text":"Spółka ma numer REGON 812109850.","spans":[{"kind":"regon","start":22,"end":31}]}
+{"id":"pl-070","text":"Zwrot środków na PL28450985218185250529416985 został zlecony.","spans":[{"kind":"iban","start":17,"end":45}]}
+{"id":"pl-071","text":"Dokument tożsamości: HKB025890, ważny do 2031.","spans":[{"kind":"id_card","start":21,"end":30}]}
+{"id":"pl-072","text":"Adres korespondencyjny klienta to ulica Lipowa 66, 37-494 Łódź.","spans":[{"kind":"address","start":34,"end":62}]}
+{"id":"pl-073","text":"W aktach widnieje PESEL: 61070627072, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-074","text":"Faktura wystawiona na NIP 7434141212.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-075","text":"Podaj REGON 290347612 w deklaracji.","spans":[{"kind":"regon","start":12,"end":21}]}
+{"id":"pl-076","text":"Numer konta: PL57672745656161036745030747, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-077","text":"Klient legitymował się dowodem FIH447036.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-078","text":"Siedziba firmy mieści się przy ulica Słoneczna 120, 27-404 Poznań.","spans":[{"kind":"address","start":31,"end":65}]}
+{"id":"pl-079","text":"Proszę zweryfikować osobę o PESEL 03092465672.","spans":[{"kind":"pesel","start":34,"end":45}]}
+{"id":"pl-080","text":"Firma o numerze NIP 4050123698 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-081","text":"Spółka ma numer REGON 83874907727019.","spans":[{"kind":"regon","start":22,"end":36}]}
+{"id":"pl-082","text":"Zwrot środków na PL75496141490129074507852707 został zlecony.","spans":[{"kind":"iban","start":17,"end":45}]}
+{"id":"pl-083","text":"Dokument tożsamości: HUT241872, ważny do 2031.","spans":[{"kind":"id_card","start":21,"end":30}]}
+{"id":"pl-084","text":"Adres korespondencyjny klienta to ul. Kościuszki 58, 85-318 Łódź.","spans":[{"kind":"address","start":34,"end":64}]}
+{"id":"pl-085","text":"Proszę zweryfikować osobę o PESEL 67092623698.","spans":[{"kind":"pesel","start":34,"end":45}]}
+{"id":"pl-086","text":"Faktura wystawiona na NIP 4349414307.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-087","text":"Spółka ma numer REGON 14985892554149.","spans":[{"kind":"regon","start":22,"end":36}]}
+{"id":"pl-088","text":"Przelew na rachunek PL64 1874 5816 1496 9490 5450 3652 w ciągu 7 dni.","spans":[{"kind":"iban","start":20,"end":54}]}
+{"id":"pl-089","text":"Klient legitymował się dowodem MDG638543.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-090","text":"Dostawa na adres: ul. Piłsudskiego 15, 66-047 Wrocław.","spans":[{"kind":"address","start":18,"end":53}]}
+{"id":"pl-091","text":"Dane pracownika: PESEL 74122394365, umowa o pracę.","spans":[{"kind":"pesel","start":23,"end":34}]}
+{"id":"pl-092","text":"Kontrahent posiada NIP: 4545212149, proszę sprawdzić w VAT.","spans":[{"kind":"nip","start":24,"end":34}]}
+{"id":"pl-093","text":"Spółka ma numer REGON 38981474130160.","spans":[{"kind":"regon","start":22,"end":36}]}
+{"id":"pl-094","text":"Zwrot środków na PL57 3838 5478 3012 3472 9270 7216 został zlecony.","spans":[{"kind":"iban","start":17,"end":51}]}
+{"id":"pl-095","text":"Klient legitymował się dowodem GFA854189.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-096","text":"Proszę wysłać list na ul. Mickiewicza 9, 20-361 Gdańsk listem poleconym.","spans":[{"kind":"address","start":22,"end":54}]}
+{"id":"pl-097","text":"Wnioskodawca (PESEL 36162592123) złożył reklamację.","spans":[{"kind":"pesel","start":20,"end":31}]}
+{"id":"pl-098","text":"Proszę o fakturę na NIP 9367216744 do końca miesiąca.","spans":[{"kind":"nip","start":24,"end":34}]}
+{"id":"pl-099","text":"Podaj REGON 381278384 w deklaracji.","spans":[{"kind":"regon","start":12,"end":21}]}
+{"id":"pl-100","text":"Numer konta: PL78 7896 5810 5234 3632 1290 5216, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":47}]}
+{"id":"pl-101","text":"Dokument tożsamości: WDG452385, ważny do 2031.","spans":[{"kind":"id_card","start":21,"end":30}]}
+{"id":"pl-102","text":"Dostawa na adres: ul. Mickiewicza 71, 50-471 Wrocław.","spans":[{"kind":"address","start":18,"end":52}]}
+{"id":"pl-103","text":"Wnioskodawca (PESEL 14181398300) złożył reklamację.","spans":[{"kind":"pesel","start":20,"end":31}]}
+{"id":"pl-104","text":"Kontrahent posiada NIP: 9567492383, proszę sprawdzić w VAT.","spans":[{"kind":"nip","start":24,"end":34}]}
+{"id":"pl-105","text":"W rejestrze znaleziono REGON: 50787656070967.","spans":[{"kind":"regon","start":30,"end":44}]}
+{"id":"pl-106","text":"Przelew na rachunek PL75 3094 3212 9458 3632 5212 3838 w ciągu 7 dni.","spans":[{"kind":"iban","start":20,"end":54}]}
+{"id":"pl-107","text":"Dokument tożsamości: PFS754347, ważny do 2031.","spans":[{"kind":"id_card","start":21,"end":30}]}
+{"id":"pl-108","text":"Proszę wysłać list na ul. Piłsudskiego 81, 84-113 Gdańsk listem poleconym.","spans":[{"kind":"address","start":22,"end":56}]}
+{"id":"pl-109","text":"Dane pracownika: PESEL 36161536908, umowa o pracę.","spans":[{"kind":"pesel","start":23,"end":34}]}
+{"id":"pl-110","text":"Proszę o fakturę na NIP 3503830149 do końca miesiąca.","spans":[{"kind":"nip","start":24,"end":34}]}
+{"id":"pl-111","text":"Spółka ma numer REGON 161870182.","spans":[{"kind":"regon","start":22,"end":31}]}
+{"id":"pl-112","text":"Przelew na rachunek PL45 9074 3056 5010 5034 3672 1878 w ciągu 7 dni.","spans":[{"kind":"iban","start":20,"end":54}]}
+{"id":"pl-113","text":"Klient legitymował się dowodem EVY470309.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-114","text":"Dostawa na adres: ul. Ogrodowej 31, 34-631 Wrocław.","spans":[{"kind":"address","start":18,"end":50}]}
+{"id":"pl-115","text":"Klient podał numer PESEL 90112396304 w formularzu.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-116","text":"Kontrahent posiada NIP: 7569830185, proszę sprawdzić w VAT.","spans":[{"kind":"nip","start":24,"end":34}]}
+{"id":"pl-117","text":"W rejestrze znaleziono REGON: 363672965.","spans":[{"kind":"regon","start":30,"end":39}]}
+{"id":"pl-118","text":"Numer konta: PL27 7016 9032 1250 1632 7830 1454, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":47}]}
+{"id":"pl-119","text":"Dowód osobisty seria i numer CTE836743 został okazany.","spans":[{"kind":"id_card","start":29,"end":38}]}
+{"id":"pl-120","text":"Proszę wysłać list na ul. Mickiewicza 93, 80-837 Warszawa listem poleconym.","spans":[{"kind":"address","start":22,"end":57}]}
+{"id":"pl-121","text":"W aktach widnieje PESEL: 16120176963, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-122","text":"Proszę o fakturę na NIP 2149294547 do końca miesiąca.","spans":[{"kind":"nip","start":24,"end":34}]}
+{"id":"pl-123","text":"W rejestrze znaleziono REGON: 32949810030366.","spans":[{"kind":"regon","start":30,"end":44}]}
+{"id":"pl-124","text":"Numer konta: PL28 7872 3492 3432 3490 9030 3494, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":47}]}
+{"id":"pl-125","text":"Dokument tożsamości: MDY274385, ważny do 2031.","spans":[{"kind":"id_card","start":21,"end":30}]}
+{"id":"pl-126","text":"Dostawa na adres: ul. Polnej 15, 50-927 Wrocław.","spans":[{"kind":"address","start":18,"end":47}]}
+{"id":"pl-127","text":"Proszę zweryfikować osobę o PESEL 34152332126.","spans":[{"kind":"pesel","start":34,"end":45}]}
+{"id":"pl-128","text":"Kontrahent posiada NIP: 6036141413, proszę sprawdzić w VAT.","spans":[{"kind":"nip","start":24,"end":34}]}
+{"id":"pl-129","text":"W rejestrze znaleziono REGON: 41252169705053.","spans":[{"kind":"regon","start":30,"end":44}]}
+{"id":"pl-130","text":"Przelew na rachunek PL05032563498549030301698701 w ciągu 7 dni.","spans":[{"kind":"iban","start":20,"end":48}]}
+{"id":"pl-131","text":"Dowód osobisty seria i numer NAR283092 został okazany.","spans":[{"kind":"id_card","start":29,"end":38}]}
+{"id":"pl-132","text":"Siedziba firmy mieści się przy ulica Długa 112, 83-612 Poznań.","spans":[{"kind":"address","start":31,"end":61}]}
+{"id":"pl-133","text":"Dane pracownika: PESEL 41082469837, umowa o pracę.","spans":[{"kind":"pesel","start":23,"end":34}]}
+{"id":"pl-134","text":"Firma o numerze NIP 2298387231 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-135","text":"Spółka ma numer REGON 25478347161692.","spans":[{"kind":"regon","start":22,"end":36}]}
+{"id":"pl-136","text":"Numer konta: PL10054569690765430381656905, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-137","text":"Dokument tożsamości: RUJ801250, ważny do 2031.","spans":[{"kind":"id_card","start":21,"end":30}]}
+{"id":"pl-138","text":"Adres korespondencyjny klienta to ul. Lipowa 114, 61-630 Łódź.","spans":[{"kind":"address","start":34,"end":61}]}
+{"id":"pl-139","text":"Klient podał numer PESEL 87011689433 w formularzu.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-140","text":"Faktura wystawiona na NIP 4030569014.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-141","text":"Podaj REGON 634927097 w deklaracji.","spans":[{"kind":"regon","start":12,"end":21}]}
+{"id":"pl-142","text":"Zwrot środków na PL53894989250325836107074507 został zlecony.","spans":[{"kind":"iban","start":17,"end":45}]}
+{"id":"pl-143","text":"Klient legitymował się dowodem NAH803638.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-144","text":"Siedziba firmy mieści się przy ulica Lipowa 80, 19-412 Poznań.","spans":[{"kind":"address","start":31,"end":61}]}
+{"id":"pl-145","text":"Dane pracownika: PESEL 63072421494, umowa o pracę.","spans":[{"kind":"pesel","start":23,"end":34}]}
+{"id":"pl-146","text":"Firma o numerze NIP 6232389032 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-147","text":"W rejestrze znaleziono REGON: 012141493.","spans":[{"kind":"regon","start":30,"end":39}]}
+{"id":"pl-148","text":"Zwrot środków na PL41698167898909252565276369 został zlecony.","spans":[{"kind":"iban","start":17,"end":45}]}
+{"id":"pl-149","text":"Klient legitymował się dowodem VGF647490.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-150","text":"Adres korespondencyjny klienta to ulica Długa 30/56, 44-681 Gdańsk.","spans":[{"kind":"address","start":34,"end":66}]}
+{"id":"pl-151","text":"W aktach widnieje PESEL: 72111590965, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-152","text":"Proszę o fakturę na NIP 8189896942 do końca miesiąca.","spans":[{"kind":"nip","start":24,"end":34}]}
+{"id":"pl-153","text":"Spółka ma numer REGON 143658906.","spans":[{"kind":"regon","start":22,"end":31}]}
+{"id":"pl-154","text":"Zwrot środków na PL16 1216 7494 3012 1074 9434 5618 został zlecony.","spans":[{"kind":"iban","start":17,"end":51}]}
+{"id":"pl-155","text":"Dowód osobisty seria i numer MLY012183 został okazany.","spans":[{"kind":"id_card","start":29,"end":38}]}
+{"id":"pl-156","text":"Dostawa na adres: ul. Mickiewicza 23, 10-239 Wrocław.","spans":[{"kind":"address","start":18,"end":52}]}
+{"id":"pl-157","text":"W aktach widnieje PESEL: 92110358386, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-158","text":"Kontrahent posiada NIP: 5987476785, proszę sprawdzić w VAT.","spans":[{"kind":"nip","start":24,"end":34}]}
+{"id":"pl-159","text":"Podaj REGON 943898703 w deklaracji.","spans":[{"kind":"regon","start":12,"end":21}]}
+{"id":"pl-160","text":"Przelew na rachunek PL21 3294 1210 5490 1414 9474 7834 w ciągu 7 dni.","spans":[{"kind":"iban","start":20,"end":54}]}
+{"id":"pl-161","text":"Dokument tożsamości: KJE276341, ważny do 2031.","spans":[{"kind":"id_card","start":21,"end":30}]}
+{"id":"pl-162","text":"Proszę wysłać list na ul. Mickiewicza 53/27, 63-808 Katowice listem poleconym.","spans":[{"kind":"address","start":22,"end":60}]}
+{"id":"pl-163","text":"W aktach widnieje PESEL: 27052889672, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-164","text":"Firma o numerze NIP 8832349295 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-165","text":"Spółka ma numer REGON 450963610.","spans":[{"kind":"regon","start":22,"end":31}]}
+{"id":"pl-166","text":"Numer konta: PL48436789696907850749658129, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-167","text":"Dowód osobisty seria i numer ZCB249876 został okazany.","spans":[{"kind":"id_card","start":29,"end":38}]}
+{"id":"pl-168","text":"Adres korespondencyjny klienta to ulica Długa 82, 53-846 Łódź.","spans":[{"kind":"address","start":34,"end":61}]}
+{"id":"pl-169","text":"W aktach widnieje PESEL: 09092685872, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-170","text":"Faktura wystawiona na NIP 1018987611.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-171","text":"W rejestrze znaleziono REGON: 694549091.","spans":[{"kind":"regon","start":30,"end":39}]}
+{"id":"pl-172","text":"Przelew na rachunek PL82276169632183818909878149 w ciągu 7 dni.","spans":[{"kind":"iban","start":20,"end":48}]}
+{"id":"pl-173","text":"Klient legitymował się dowodem NAR623016.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-174","text":"Siedziba firmy mieści się przy ul. Słonecznej 80/10, 38-787 Lublin.","spans":[{"kind":"address","start":31,"end":66}]}
+{"id":"pl-175","text":"W aktach widnieje PESEL: 78172736346, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-176","text":"Kontrahent posiada NIP: 8090581676, proszę sprawdzić w VAT.","spans":[{"kind":"nip","start":24,"end":34}]}
+{"id":"pl-177","text":"Podaj REGON 452309859 w deklaracji.","spans":[{"kind":"regon","start":12,"end":21}]}
+{"id":"pl-178","text":"Numer konta: PL78470501452329898723432541, tytuł: faktura.","spans":[{"kind":"iban","start":13,"end":41}]}
+{"id":"pl-179","text":"Klient legitymował się dowodem XSZ867256.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-180","text":"Siedziba firmy mieści się przy ul. Słoneczna 48, 67-508 Poznań.","spans":[{"kind":"address","start":31,"end":62}]}
+{"id":"pl-181","text":"W aktach widnieje PESEL: 09010445290, proszę o potwierdzenie.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-182","text":"Firma o numerze NIP 4234983873 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-183","text":"Podaj REGON 036323637 w deklaracji.","spans":[{"kind":"regon","start":12,"end":21}]}
+{"id":"pl-184","text":"Zwrot środków na PL14030501292327654905210347 został zlecony.","spans":[{"kind":"iban","start":17,"end":45}]}
+{"id":"pl-185","text":"Klient legitymował się dowodem DYN607830.","spans":[{"kind":"id_card","start":31,"end":40}]}
+{"id":"pl-186","text":"Adres korespondencyjny klienta to ulica Długa 118, 57-218 Kraków.","spans":[{"kind":"address","start":34,"end":64}]}
+{"id":"pl-187","text":"Dane pracownika: PESEL 27032249676, umowa o pracę.","spans":[{"kind":"pesel","start":23,"end":34}]}
+{"id":"pl-188","text":"Faktura wystawiona na NIP 5418565413.","spans":[{"kind":"nip","start":26,"end":36}]}
+{"id":"pl-189","text":"Podaj REGON 458169477 w deklaracji.","spans":[{"kind":"regon","start":12,"end":21}]}
+{"id":"pl-190","text":"Zwrot środków na PL79696587274329618741832743 został zlecony.","spans":[{"kind":"iban","start":17,"end":45}]}
+{"id":"pl-191","text":"Dowód osobisty seria i numer TWD649450 został okazany.","spans":[{"kind":"id_card","start":29,"end":38}]}
+{"id":"pl-192","text":"Siedziba firmy mieści się przy ulica Długa 76, 15-488 Katowice.","spans":[{"kind":"address","start":31,"end":62}]}
+{"id":"pl-193","text":"Klient podał numer PESEL 43051889673 w formularzu.","spans":[{"kind":"pesel","start":25,"end":36}]}
+{"id":"pl-194","text":"Firma o numerze NIP 3858167437 zalega z płatnością.","spans":[{"kind":"nip","start":20,"end":30}]}
+{"id":"pl-195","text":"Podaj REGON 23016125121232 w deklaracji.","spans":[{"kind":"regon","start":12,"end":26}]}
+{"id":"pl-196","text":"Błędny PESEL 05012887493 został odrzucony przez system.","spans":[]}
+{"id":"pl-197","text":"Numer NIP 1945212903 jest nieprawidłowy.","spans":[]}
+{"id":"pl-198","text":"REGON 010369419 nie przechodzi walidacji.","spans":[]}
+{"id":"pl-199","text":"Rachunek PL20547430507274585210705478 jest nieprawidłowy.","spans":[]}
+{"id":"pl-200","text":"Dowód DYN863456 odrzucono przy weryfikacji.","spans":[]}
+{"id":"pl-201","text":"Zlecenie nr 10172514744 zostało zamknięte.","spans":[]}
+{"id":"pl-202","text":"Kontrahent podał NIP 8878389030 (literówka).","spans":[]}
+{"id":"pl-203","text":"REGON 943278927 nie przechodzi walidacji.","spans":[]}
+{"id":"pl-204","text":"Rachunek PL74298501698101496761014948 jest nieprawidłowy.","spans":[]}
+{"id":"pl-205","text":"Dowód UTE334367 odrzucono przy weryfikacji.","spans":[]}
+{"id":"pl-206","text":"Błędny PESEL 07071801692 został odrzucony przez system.","spans":[]}
+{"id":"pl-207","text":"Numer NIP 1527476901 jest nieprawidłowy.","spans":[]}
+{"id":"pl-208","text":"REGON 272187833 nie przechodzi walidacji.","spans":[]}
+{"id":"pl-209","text":"Rachunek PL67989654323618329470327252 jest nieprawidłowy.","spans":[]}
+{"id":"pl-210","text":"Dowód VYF629076 odrzucono przy weryfikacji.","spans":[]}
+{"id":"pl-211","text":"Zlecenie nr 94120536701 zostało zamknięte.","spans":[]}
+{"id":"pl-212","text":"Numer NIP 9307834985 jest nieprawidłowy.","spans":[]}
+{"id":"pl-213","text":"REGON 43674729947037 nie przechodzi walidacji.","spans":[]}
+{"id":"pl-214","text":"Rachunek PL73523658383070703856585498 jest nieprawidłowy.","spans":[]}
+{"id":"pl-215","text":"Dowód DGF425892 odrzucono przy weryfikacji.","spans":[]}
+{"id":"pl-216","text":"Zlecenie nr 16181576724 zostało zamknięte.","spans":[]}
+{"id":"pl-217","text":"Kontrahent podał NIP 3032743416 (literówka).","spans":[]}
+{"id":"pl-218","text":"REGON 129656145 nie przechodzi walidacji.","spans":[]}
+{"id":"pl-219","text":"Rachunek PL82672563452349676707056966 jest nieprawidłowy.","spans":[]}
+{"id":"pl-220","text":"Dowód IRU936587 odrzucono przy weryfikacji.","spans":[]}
+{"id":"pl-221","text":"Błędny PESEL 43091685472 został odrzucony przez system.","spans":[]}
+{"id":"pl-222","text":"Numer NIP 4187632104 jest nieprawidłowy.","spans":[]}
+{"id":"pl-223","text":"REGON 27298343465256 nie przechodzi walidacji.","spans":[]}
+{"id":"pl-224","text":"Rachunek PL91943054501690927438365458 jest nieprawidłowy.","spans":[]}
+{"id":"pl-225","text":"Dowód NIR883038 odrzucono przy weryfikacji.","spans":[]}
+{"id":"pl-226","text":"Zlecenie nr 90132712524 zostało zamknięte.","spans":[]}
+{"id":"pl-227","text":"Kontrahent podał NIP 6014187813 (literówka).","spans":[]}
+{"id":"pl-228","text":"REGON 90183074434543 nie przechodzi walidacji.","spans":[]}
+{"id":"pl-229","text":"Rachunek PL40816985056101410383614700 jest nieprawidłowy.","spans":[]}
+{"id":"pl-230","text":"Dowód YXA110561 odrzucono przy weryfikacji.","spans":[]}
+{"id":"pl-231","text":"Błędny PESEL 85070489255 został odrzucony przez system.","spans":[]}
+{"id":"pl-232","text":"Numer NIP 4347492146 jest nieprawidłowy.","spans":[]}
+{"id":"pl-233","text":"REGON 056329895 nie przechodzi walidacji.","spans":[]}
+{"id":"pl-234","text":"Rachunek PL25961810385430365610383694 jest nieprawidłowy.","spans":[]}
+{"id":"pl-235","text":"Dowód RCJ443212 odrzucono przy weryfikacji.","spans":[]}
+{"id":"pl-236","text":"Zlecenie nr 52122152523 zostało zamknięte.","spans":[]}
+{"id":"pl-237","text":"Kontrahent podał NIP 8692161058 (literówka).","spans":[]}
+{"id":"pl-238","text":"REGON 365612146 nie przechodzi walidacji.","spans":[]}
+{"id":"pl-239","text":"Rachunek PL42874127858141670125018388 jest nieprawidłowy.","spans":[]}
+{"id":"pl-240","text":"Dowód ELY978161 odrzucono przy weryfikacji.","spans":[]}
+{"id":"pl-241","text":"Błędny PESEL 21031241054 został odrzucony przez system.","spans":[]}
+{"id":"pl-242","text":"Numer NIP 3367098384 jest nieprawidłowy.","spans":[]}
+{"id":"pl-243","text":"REGON 89856325967099 nie przechodzi walidacji.","spans":[]}
+{"id":"pl-244","text":"Rachunek PL05583878921076923638307696 jest nieprawidłowy.","spans":[]}
+{"id":"pl-245","text":"Dowód TWL263634 odrzucono przy weryfikacji.","spans":[]}
+{"id":"pl-246","text":"Wersja 12.4.1 systemu zostanie wdrożona w nocy.","spans":[]}
+{"id":"pl-247","text":"Proszę o aktualizację raportu kwartalnego do piątku.","spans":[]}
+{"id":"pl-248","text":"Wersja 12.4.1 systemu zostanie wdrożona w nocy.","spans":[]}
+{"id":"pl-249","text":"Kod produktu 4005808 jest dostępny od ręki.","spans":[]}
+{"id":"pl-250","text":"Wersja 12.4.1 systemu zostanie wdrożona w nocy.","spans":[]}
+{"id":"pl-251","text":"Spotkanie zespołu odbędzie się we wtorek o 10:00.","spans":[]}
+{"id":"pl-252","text":"Faktura nr 123/2026 na kwotę 15000 zł została zatwierdzona.","spans":[]}
+{"id":"pl-253","text":"Proszę o aktualizację raportu kwartalnego do piątku.","spans":[]}
+{"id":"pl-254","text":"Wersja 12.4.1 systemu zostanie wdrożona w nocy.","spans":[]}
+{"id":"pl-255","text":"Spotkanie zespołu odbędzie się we wtorek o 10:00.","spans":[]}
+{"id":"pl-256","text":"Zamówienie 20260412 trafiło do magazynu.","spans":[]}
+{"id":"pl-257","text":"Proszę o aktualizację raportu kwartalnego do piątku.","spans":[]}
+{"id":"pl-258","text":"Wersja 12.4.1 systemu zostanie wdrożona w nocy.","spans":[]}
+{"id":"pl-259","text":"Spotkanie zespołu odbędzie się we wtorek o 10:00.","spans":[]}
+{"id":"pl-260","text":"Faktura nr 123/2026 na kwotę 15000 zł została zatwierdzona.","spans":[]}
+{"id":"pl-261","text":"Spotkanie zespołu odbędzie się we wtorek o 10:00.","spans":[]}
+{"id":"pl-262","text":"Faktura nr 123/2026 na kwotę 15000 zł została zatwierdzona.","spans":[]}
+{"id":"pl-263","text":"Spotkanie zespołu odbędzie się we wtorek o 10:00.","spans":[]}
+{"id":"pl-264","text":"Zamówienie 20260412 trafiło do magazynu.","spans":[]}
+{"id":"pl-265","text":"Kod produktu 4005808 jest dostępny od ręki.","spans":[]}
+{"id":"pl-266","text":"Faktura nr 123/2026 na kwotę 15000 zł została zatwierdzona.","spans":[]}
+{"id":"pl-267","text":"Spotkanie zespołu odbędzie się we wtorek o 10:00.","spans":[]}
+{"id":"pl-268","text":"Faktura nr 123/2026 na kwotę 15000 zł została zatwierdzona.","spans":[]}
+{"id":"pl-269","text":"Kod produktu 4005808 jest dostępny od ręki.","spans":[]}
+{"id":"pl-270","text":"Zamówienie 20260412 trafiło do magazynu.","spans":[]}
+{"id":"pl-271","text":"Kod produktu 4005808 jest dostępny od ręki.","spans":[]}
+{"id":"pl-272","text":"Wersja 12.4.1 systemu zostanie wdrożona w nocy.","spans":[]}
+{"id":"pl-273","text":"Spotkanie zespołu odbędzie się we wtorek o 10:00.","spans":[]}
+{"id":"pl-274","text":"Zamówienie 20260412 trafiło do magazynu.","spans":[]}
+{"id":"pl-275","text":"Proszę o aktualizację raportu kwartalnego do piątku.","spans":[]}
+{"id":"pl-276","text":"Osoba z PESEL 92130114746 reprezentuje firmę o NIP 6436945836.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-277","text":"Osoba z PESEL 25022601631 reprezentuje firmę o NIP 6961232944.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-278","text":"Osoba z PESEL 50160714727 reprezentuje firmę o NIP 9834569297.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-279","text":"Osoba z PESEL 45040421055 reprezentuje firmę o NIP 7218701812.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-280","text":"Osoba z PESEL 03060421453 reprezentuje firmę o NIP 4947056763.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-281","text":"Osoba z PESEL 10150756588 reprezentuje firmę o NIP 6898103830.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-282","text":"Osoba z PESEL 23081449678 reprezentuje firmę o NIP 5929496185.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-283","text":"Osoba z PESEL 12110518164 reprezentuje firmę o NIP 5418707830.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-284","text":"Osoba z PESEL 43010283696 reprezentuje firmę o NIP 7349096926.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-285","text":"Osoba z PESEL 56192316526 reprezentuje firmę o NIP 3612743254.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-286","text":"Osoba z PESEL 61020823237 reprezentuje firmę o NIP 1278367615.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-287","text":"Osoba z PESEL 23071823833 reprezentuje firmę o NIP 6589252383.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-288","text":"Osoba z PESEL 30171152963 reprezentuje firmę o NIP 3872163217.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-289","text":"Osoba z PESEL 81091641415 reprezentuje firmę o NIP 7781254703.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-290","text":"Osoba z PESEL 92170712764 reprezentuje firmę o NIP 5454387814.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-291","text":"Osoba z PESEL 69030403254 reprezentuje firmę o NIP 5741454961.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-292","text":"Osoba z PESEL 50180534325 reprezentuje firmę o NIP 7630383897.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-293","text":"Osoba z PESEL 49030249830 reprezentuje firmę o NIP 7969056329.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-294","text":"Osoba z PESEL 92132378344 reprezentuje firmę o NIP 5296181219.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-295","text":"Osoba z PESEL 25092863496 reprezentuje firmę o NIP 4383432724.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-296","text":"Osoba z PESEL 34132190508 reprezentuje firmę o NIP 9878181219.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-297","text":"Osoba z PESEL 69082681499 reprezentuje firmę o NIP 2767414148.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-298","text":"Osoba z PESEL 54142730761 reprezentuje firmę o NIP 3692963212.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-299","text":"Osoba z PESEL 03070427436 reprezentuje firmę o NIP 7345296545.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
+{"id":"pl-300","text":"Osoba z PESEL 58192538584 reprezentuje firmę o NIP 4452187499.","spans":[{"kind":"pesel","start":14,"end":25},{"kind":"nip","start":51,"end":61}]}
