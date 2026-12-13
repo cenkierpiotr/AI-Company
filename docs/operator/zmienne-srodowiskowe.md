@@ -398,6 +398,56 @@ Domyślnie bezpiecznie lub wyłączone; w Compose `${X:-...}`. Sekretów (`ACOS_
 | `INDUSTRY_ENABLED` | `industry` | `0` | - |
 | `SMALL_TEAM_ENABLED` | `small-team` | `0` | - |
 
+## Flagi konektorów IN/OUT
+
+Źródło prawdy: `apps/core/src/module-flags.ts` (`CONNECTOR_FLAGS`) i manifesty pakietów `packages/connectors/*`. Wszystkie domyślnie `0`; włącza tylko dokładnie `1`. Konektory są zbudowane wg dokumentacji dostawców i niezweryfikowane na żywo; tryb `execute` wymaga bramki zatwierdzenia i `decisionRef`. `ACOS_WEBHOOKS_IN_ENABLED` włącza trasy webhooków przychodzących (K2), potrzebne m.in. do raportów doręczeń SMS i płatności.
+
+| Flaga | Konektor | Kierunek | Domyślna | Dokumentacja |
+| :--- | :--- | :--- | :--- | :--- |
+| `ACOS_WEBHOOKS_IN_ENABLED` | webhooks-in | IN | `0` | `docs/connectors/webhooks-in.md` |
+| `ACOS_BANK_DRAFT_ENABLED` | `bank-draft` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/bank-exec.md` |
+| `ACOS_BANK_EXEC_ENABLED` | `bank-exec` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/bank-exec.md` |
+| `ACOS_BANK_STATEMENTS_ENABLED` | `bank-statements` | IN (odczyt) | `0` | `docs/connectors/bank-statements.md` |
+| `ACOS_CALENDAR_ENABLED` | `calendar` | IN i OUT | `0` | `docs/connectors/calendar.md` |
+| `ACOS_CARRIER_DHLUPS_ENABLED` | `carrier-dhl-ups` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/carrier-dhl-ups.md` |
+| `ACOS_CARRIER_DPDGLS_ENABLED` | `carrier-dpd-gls` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/carrier-dpd-gls.md` |
+| `ACOS_CARRIER_INPOST_ENABLED` | `carrier-inpost` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/carrier-inpost.md` |
+| `ACOS_CRM_SAAS_ENABLED` | `crm-saas` | IN i OUT | `0` | `docs/connectors/crm-saas.md` |
+| `ACOS_EDEKLARACJE_ENABLED` | `edeklaracje` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/edeklaracje.md` |
+| `ACOS_ERP_EXTRA_ENABLED` | `erp-extra` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/erp-extra.md` |
+| `ACOS_ERP_READ_ENABLED` | `erp-read` | IN (odczyt) | `0` | `docs/connectors/erp-read.md` |
+| `ACOS_ESIGN_ENABLED` | `esign` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/esign.md` |
+| `ACOS_GUS_ENABLED` | `gus` | IN (odczyt) | `0` | `docs/connectors/gus.md` |
+| `ACOS_HELPDESK_SAAS_ENABLED` | `helpdesk-saas` | IN i OUT | `0` | `docs/connectors/helpdesk-saas.md` |
+| `ACOS_IMAP_IN_ENABLED` | `imap-in` | IN (odczyt) | `0` | `docs/connectors/imap-in.md` |
+| `ACOS_JPK_ENABLED` | `jpk` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/jpk.md` |
+| `ACOS_KSEF_WRITE_ENABLED` | `ksef-write` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/ksef-write.md` |
+| `ACOS_MESSENGERS_ENABLED` | `messengers` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/messengers.md` |
+| `ACOS_PAYMENTS_PL_ENABLED` | `payments-pl` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/payments-pl.md` |
+| `ACOS_PAYMENTS_STRIPE_ENABLED` | `payments-stripe` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/payments-stripe.md` |
+| `ACOS_PUBLISH_ENABLED` | `publish` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/publish.md` |
+| `ACOS_REGISTRIES_ENABLED` | `registries` | IN i OUT | `0` | `docs/connectors/registries.md` |
+| `ACOS_SHOP_MARKET_ENABLED` | `shop-market` | IN i OUT | `0` | `docs/connectors/shop-market.md` |
+| `ACOS_SHOP_OSS_ENABLED` | `shop-oss` | IN i OUT | `0` | `docs/connectors/shop-oss.md` |
+| `ACOS_SMS_GATEWAY_ENABLED` | `sms-gateway` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/sms-gateway.md` |
+| `ACOS_STORAGE_EXT_ENABLED` | `storage-ext` | IN i OUT | `0` | `docs/connectors/storage-ext.md` |
+| `ACOS_VIES_ENABLED` | `vies` | IN (odczyt) | `0` | `docs/connectors/vies.md` |
+| `ACOS_WHITELIST_ENABLED` | `whitelist` | IN (odczyt) | `0` | `docs/connectors/whitelist.md` |
+| `ACOS_ZUS_ENABLED` | `zus` | IN (odczyt) | `0` | `docs/connectors/zus.md` |
+| `ACOS_CARRIER_ENABLED` | `carrier` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/carrier.md` |
+| `ACOS_EMAIL_OUT_ENABLED` | `email-out` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/email-out.md` |
+| `ACOS_KSEF_READ_ENABLED` | `ksef-read` | IN (odczyt) | `0` | `docs/connectors/ksef-read.md` |
+| `ACOS_PO_WZ_IMPORT_ENABLED` | `po-wz-import` | IN (odczyt) | `0` | `docs/connectors/po-wz-import.md` |
+| `ACOS_SAAS_ENABLED` | `saas` | OUT (szkic, execute za bramką) | `0` | `docs/connectors/saas.md` |
+
+Trasy DLR bramki SMS (K20) rejestrują się tylko przy `ACOS_WEBHOOKS_IN_ENABLED=1` i `ACOS_SMS_GATEWAY_ENABLED=1`; każda trasa wymaga własnych zmiennych:
+
+| Zmienna | Znaczenie |
+|---|---|
+| `ACOS_SMSAPI_DLR_SECRET` | sekret, z którego wyprowadzany jest token `k` w `notify_url` SMSAPI (trasa `sms-smsapi`); pusty = trasa wyłączona |
+| `ACOS_TWILIO_AUTH_TOKEN` | token do weryfikacji podpisu Twilio (trasa `sms-twilio`); wartość tajna |
+| `ACOS_TWILIO_DLR_URL` | dokładny publiczny URL callbacku Twilio użyty w podpisie; trasa działa tylko przy obu zmiennych Twilio |
+
 ## `ACOS_BANK_EXEC_ENABLED`
 
 Domyślnie wyłączona (alias historyczny `BANK_EXEC_ENABLED`). Po włączeniu core podłącza `PaymentExecHandler` z adapterem `@acos/connector-bank-exec` wyłącznie w trybie draft: płatność po zatwierdzeniu człowieka (cztery oczy, limity, cisza nocna, kill-switch) zostaje `pending`, bez realnego przelewu. Realne wykonanie wymaga osobnej decyzji właściciela i nowego adaptera.

@@ -189,6 +189,8 @@ import { createBi } from './bi/wire.js';
 import { registerBiRoutes } from './bi/routes.js';
 import { createWebhooks, WebhookRunLoop } from './webhooks/wire.js';
 import { registerWebhookRoutes } from './webhooks/routes.js';
+import { wireInboundWebhooks, wireSmsDlr } from './connectors/wire.js';
+import { InboundWebhookRegistry } from './webhooks/inbound/index.js';
 import { registerAuthorityRoutes } from './authorities/routes.js';
 import { createControls } from './controls/wire.js';
 import { registerControlsRoutes } from './controls/routes.js';
@@ -950,6 +952,9 @@ const app = buildApp({
     registerFacilitiesRoutes(a, { ...(facilitiesW53 ? { service: facilitiesW53.service } : {}), authenticate: humanAuth });
     registerRndRoutes(a, { ...(rndW53 ? { service: rndW53.service } : {}), authenticate: humanAuth });
     registerBiRoutes(a, { ...(biW53 ? { service: biW53.service } : {}), authenticate: humanAuth });
+    const inboundRegistry = new InboundWebhookRegistry();
+    wireSmsDlr(inboundRegistry, process.env, channelCatalog.get('sms'));
+    wireInboundWebhooks(a, process.env, pool, () => clock.now(), inboundRegistry);
     registerWebhookRoutes(a, { ...(webhooksW9 ? { service: webhooksW9.service } : {}), authenticate: humanAuth });
     registerKillSwitchRoute(a, {
       service: killSwitch,

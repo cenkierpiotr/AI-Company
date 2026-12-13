@@ -3,3 +3,7 @@ export * from './settings.js';
 export * from './transport.js';
 export * from './window.js';
 export * from './errors.js';
+export * from './manifest.js';
+export * from './fetch-transport.js';
+export * from './retry.js';
+export * from './oauth2.js';

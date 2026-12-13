@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ConnectorApiError, ReplayTransport } from '@acos/connector-sdk';
-import { WhitelistConnector } from '../src/index.js';
+import { WhitelistConnector, createWhitelistConnector } from '../src/index.js';
 import { loadSession } from './helpers.js';
 
 const make = (): WhitelistConnector =>
@@ -47,5 +47,25 @@ describe('whitelist na nagraniach (bez sieci)', () => {
 
   it('brak nagrania = blad', async () => {
     await expect(make().search('5260001246', '2030-01-01')).rejects.toThrow(/brak nagrania/);
+  });
+});
+
+describe('whitelist: fabryka i limity', () => {
+  it('fabryka uderza w wl-api.mf.gov.pl', async () => {
+    let url = '';
+    const fetchImpl = (async (u: URL) => {
+      url = String(u);
+      return new Response('{"result":{"accountAssigned":"TAK"}}', { status: 200 });
+    }) as unknown as typeof fetch;
+    expect(await createWhitelistConnector({ fetchImpl }).checkAccount('5260001246', '61109010140000071219812874', '2026-12-10')).toBe(true);
+    expect(url).toBe('https://wl-api.mf.gov.pl/api/check/nip/5260001246/bank-account/61109010140000071219812874?date=2026-12-10');
+  });
+
+  it('429 to RATE_LIMITED, 5xx to UNAVAILABLE', async () => {
+    const mk = (s: number) => createWhitelistConnector({ fetchImpl: (async () => new Response('', { status: s, headers: { 'retry-after': '2' } })) as unknown as typeof fetch });
+    const e1 = await mk(429).search('5260001246', '2026-12-10').catch((x: unknown) => x);
+    const e2 = await mk(503).search('5260001246', '2026-12-10').catch((x: unknown) => x);
+    expect((e1 as ConnectorApiError).actionable.code).toBe('RATE_LIMITED');
+    expect((e2 as ConnectorApiError).actionable.code).toBe('UNAVAILABLE');
   });
 });

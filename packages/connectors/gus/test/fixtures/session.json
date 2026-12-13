@@ -3,7 +3,7 @@
     "request": {
       "method": "POST",
       "path": "/wsBIR/UslugaBIRzewnPubl.svc",
-      "body": "<Zaloguj><pKluczUzytkownika>klucz-testowy</pKluczUzytkownika></Zaloguj>"
+      "body": "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:ns=\"http://CIS/BIR/PUBL/2014/07\" xmlns:dat=\"http://CIS/BIR/PUBL/2014/07/DataContract\"><soap:Header xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><wsa:To>https://wyszukiwarkaregon.stat.gov.pl/wsBIR/UslugaBIRzewnPubl.svc</wsa:To><wsa:Action>http://CIS/BIR/PUBL/2014/07/IUslugaBIRzewnPubl/Zaloguj</wsa:Action></soap:Header><soap:Body><ns:Zaloguj><ns:pKluczUzytkownika>klucz-testowy</ns:pKluczUzytkownika></ns:Zaloguj></soap:Body></soap:Envelope>"
     },
     "response": {
       "status": 200,
@@ -15,7 +15,7 @@
     "request": {
       "method": "POST",
       "path": "/wsBIR/UslugaBIRzewnPubl.svc",
-      "body": "<DaneSzukajPodmioty><pParametryWyszukiwania><Nip>5260001246</Nip></pParametryWyszukiwania></DaneSzukajPodmioty>"
+      "body": "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:ns=\"http://CIS/BIR/PUBL/2014/07\" xmlns:dat=\"http://CIS/BIR/PUBL/2014/07/DataContract\"><soap:Header xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><wsa:To>https://wyszukiwarkaregon.stat.gov.pl/wsBIR/UslugaBIRzewnPubl.svc</wsa:To><wsa:Action>http://CIS/BIR/PUBL/2014/07/IUslugaBIRzewnPubl/DaneSzukajPodmioty</wsa:Action></soap:Header><soap:Body><ns:DaneSzukajPodmioty><ns:pParametryWyszukiwania><dat:Nip>5260001246</dat:Nip></ns:pParametryWyszukiwania></ns:DaneSzukajPodmioty></soap:Body></soap:Envelope>"
     },
     "response": {
       "status": 200,
@@ -27,7 +27,7 @@
     "request": {
       "method": "POST",
       "path": "/wsBIR/UslugaBIRzewnPubl.svc",
-      "body": "<DaneSzukajPodmioty><pParametryWyszukiwania><Nip>5260001247</Nip></pParametryWyszukiwania></DaneSzukajPodmioty>"
+      "body": "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:ns=\"http://CIS/BIR/PUBL/2014/07\" xmlns:dat=\"http://CIS/BIR/PUBL/2014/07/DataContract\"><soap:Header xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><wsa:To>https://wyszukiwarkaregon.stat.gov.pl/wsBIR/UslugaBIRzewnPubl.svc</wsa:To><wsa:Action>http://CIS/BIR/PUBL/2014/07/IUslugaBIRzewnPubl/DaneSzukajPodmioty</wsa:Action></soap:Header><soap:Body><ns:DaneSzukajPodmioty><ns:pParametryWyszukiwania><dat:Nip>5260001247</dat:Nip></ns:pParametryWyszukiwania></ns:DaneSzukajPodmioty></soap:Body></soap:Envelope>"
     },
     "response": {
       "status": 200,
@@ -39,7 +39,7 @@
     "request": {
       "method": "POST",
       "path": "/wsBIR/UslugaBIRzewnPubl.svc",
-      "body": "<DaneSzukajPodmioty><pParametryWyszukiwania><Nip>1111111111</Nip></pParametryWyszukiwania></DaneSzukajPodmioty>"
+      "body": "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:ns=\"http://CIS/BIR/PUBL/2014/07\" xmlns:dat=\"http://CIS/BIR/PUBL/2014/07/DataContract\"><soap:Header xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><wsa:To>https://wyszukiwarkaregon.stat.gov.pl/wsBIR/UslugaBIRzewnPubl.svc</wsa:To><wsa:Action>http://CIS/BIR/PUBL/2014/07/IUslugaBIRzewnPubl/DaneSzukajPodmioty</wsa:Action></soap:Header><soap:Body><ns:DaneSzukajPodmioty><ns:pParametryWyszukiwania><dat:Nip>1111111111</dat:Nip></ns:pParametryWyszukiwania></ns:DaneSzukajPodmioty></soap:Body></soap:Envelope>"
     },
     "response": {
       "status": 200,
@@ -51,7 +51,7 @@
     "request": {
       "method": "POST",
       "path": "/wsBIR/UslugaBIRzewnPubl.svc",
-      "body": "<DaneSzukajPodmioty><pParametryWyszukiwania><Nip>5260001248</Nip></pParametryWyszukiwania></DaneSzukajPodmioty>"
+      "body": "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:ns=\"http://CIS/BIR/PUBL/2014/07\" xmlns:dat=\"http://CIS/BIR/PUBL/2014/07/DataContract\"><soap:Header xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><wsa:To>https://wyszukiwarkaregon.stat.gov.pl/wsBIR/UslugaBIRzewnPubl.svc</wsa:To><wsa:Action>http://CIS/BIR/PUBL/2014/07/IUslugaBIRzewnPubl/DaneSzukajPodmioty</wsa:Action></soap:Header><soap:Body><ns:DaneSzukajPodmioty><ns:pParametryWyszukiwania><dat:Nip>5260001248</dat:Nip></ns:pParametryWyszukiwania></ns:DaneSzukajPodmioty></soap:Body></soap:Envelope>"
     },
     "response": {
       "status": 503,

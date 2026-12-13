@@ -26,6 +26,8 @@ const NOT_ROUTE_REGISTRARS = new Set([
   'registerSecurityHeaders', 'registerWeb', 'registerMetricsExposition', 'registerPhotoWebhook',
   'registerTelephonyProduction', 'registerTelephonyAdapters', 'registerModuleRoutes', 'registerIngestCompliance',
   'registerChannelTelephonyRoutes', 'registerAuthRoutes',
+  // K2: webhooki przychodzace uwierzytelnia podpis dostawcy (weryfikator na surowym ciele), nie sesja; pokrywa je test webhooks/inbound i sms-dlr-routes.
+  'registerInboundWebhookRoutes',
 ]);
 
 function deep(): unknown {

@@ -4,6 +4,7 @@
 // istniejące loginy są pomijane, pozycje skrzynki mają stałe intentId (enqueue pomija duplikaty).
 // Użycie: apps/web/e2e/server.ts przy E2E_SEED_COMPANY=1 (magazyny w pamięci), tylko staging i e2e.
 import { createHash, randomUUID } from 'node:crypto';
+import { INTENT_EMAIL_DRAFT_REPLY, INTENT_PAYMENT_PREPARE, INTENT_TASK_CREATE } from '../../packages/contracts/src/subjects.js';
 
 export type CompanyRole = 'admin' | 'approver' | 'viewer' | 'compliance';
 
@@ -60,21 +61,21 @@ interface Row {
 export const COMPANY_ITEMS: readonly Row[] = [
   {
     ref: 'ksef-faktura-0412',
-    type: 'intent.payment.prepare',
+    type: INTENT_PAYMENT_PREPARE,
     taint: 'internal',
     preview: false,
     payload: { recipient: 'Hurtownia Zielona Dolina Sp. z o.o.', iban: 'PL00000000000000000000000001', amount: 4280.9, currency: '', title: 'Faktura KSeF FV/2026/12/0412' },
   },
   {
     ref: 'ksef-faktura-0413',
-    type: 'intent.payment.prepare',
+    type: INTENT_PAYMENT_PREPARE,
     taint: 'internal',
     preview: false,
     payload: { recipient: 'Drukarnia Nadwiślańska S.A.', iban: 'PL00000000000000000000000002', amount: 1890, currency: '', title: 'Faktura KSeF FV/2026/12/0413' },
   },
   {
     ref: 'oferta-lead-0071',
-    type: 'intent.email.draft_reply',
+    type: INTENT_EMAIL_DRAFT_REPLY,
     taint: 'internal',
     preview: true,
     payload: {
@@ -85,14 +86,14 @@ export const COMPANY_ITEMS: readonly Row[] = [
   },
   {
     ref: 'followup-lead-0071',
-    type: 'intent.task.create',
+    type: INTENT_TASK_CREATE,
     taint: 'trusted',
     preview: false,
     payload: { title: 'Follow-up do oferty 71/2026', description: 'Zadzwoń do klienta po 3 dniach roboczych.', due: '2026-12-10' },
   },
   {
     ref: 'sms-klient-0188',
-    type: 'intent.email.draft_reply',
+    type: INTENT_EMAIL_DRAFT_REPLY,
     taint: 'internal',
     preview: true,
     payload: {
@@ -103,28 +104,28 @@ export const COMPANY_ITEMS: readonly Row[] = [
   },
   {
     ref: 'zamowienie-0903',
-    type: 'intent.payment.prepare',
+    type: INTENT_PAYMENT_PREPARE,
     taint: 'internal',
     preview: false,
     payload: { recipient: 'Meble Biurowe Północ Sp. z o.o.', iban: 'PL00000000000000000000000003', amount: 14900, currency: '', title: 'Zamówienie ZK/0903' },
   },
   {
     ref: 'onboarding-hr-0021',
-    type: 'intent.task.create',
+    type: INTENT_TASK_CREATE,
     taint: 'trusted',
     preview: false,
     payload: { title: 'Onboarding: nowa osoba w dziale sprzedaży', description: 'Przygotuj umowę, szkolenie ai-literacy i konto.', due: '2026-12-12' },
   },
   {
     ref: 'rodo-wniosek-0007',
-    type: 'intent.task.create',
+    type: INTENT_TASK_CREATE,
     taint: 'untrusted',
     preview: false,
     payload: { title: 'Wniosek podmiotu danych 7/2026', description: 'Prośba o usunięcie danych kontaktowych (dane wymyślone).', due: '2026-12-15' },
   },
   {
     ref: 'oferta-lead-0072',
-    type: 'intent.email.draft_reply',
+    type: INTENT_EMAIL_DRAFT_REPLY,
     taint: 'internal',
     preview: true,
     payload: {
@@ -135,14 +136,14 @@ export const COMPANY_ITEMS: readonly Row[] = [
   },
   {
     ref: 'ksef-faktura-0414',
-    type: 'intent.payment.prepare',
+    type: INTENT_PAYMENT_PREPARE,
     taint: 'internal',
     preview: false,
     payload: { recipient: 'Transport Szybki Sp. z o.o.', iban: 'PL00000000000000000000000004', amount: 760.4, currency: '', title: 'Faktura KSeF FV/2026/12/0414' },
   },
   {
     ref: 'sms-klient-0191',
-    type: 'intent.email.draft_reply',
+    type: INTENT_EMAIL_DRAFT_REPLY,
     taint: 'internal',
     preview: true,
     payload: {
@@ -153,21 +154,21 @@ export const COMPANY_ITEMS: readonly Row[] = [
   },
   {
     ref: 'spotkanie-zarzad-12',
-    type: 'intent.task.create',
+    type: INTENT_TASK_CREATE,
     taint: 'trusted',
     preview: false,
     payload: { title: 'Przygotuj podsumowanie tygodnia dla zarządu', description: 'KPI sprzedaży, otwarte faktury, zgłoszenia klientów.', due: '2026-12-11' },
   },
   {
     ref: 'budzet-ai-12',
-    type: 'intent.task.create',
+    type: INTENT_TASK_CREATE,
     taint: 'internal',
     preview: false,
     payload: { title: 'Zatwierdź budżet AI na grudzień', description: 'Limit dzienny na agenta i podział na piony.', due: '2026-12-08' },
   },
   {
     ref: 'windykacja-0388',
-    type: 'intent.email.draft_reply',
+    type: INTENT_EMAIL_DRAFT_REPLY,
     taint: 'internal',
     preview: true,
     payload: {
@@ -178,7 +179,7 @@ export const COMPANY_ITEMS: readonly Row[] = [
   },
   {
     ref: 'windykacja-0391',
-    type: 'intent.email.draft_reply',
+    type: INTENT_EMAIL_DRAFT_REPLY,
     taint: 'internal',
     preview: true,
     payload: {
@@ -189,21 +190,21 @@ export const COMPANY_ITEMS: readonly Row[] = [
   },
   {
     ref: 'ksiegowanie-0412',
-    type: 'intent.task.create',
+    type: INTENT_TASK_CREATE,
     taint: 'internal',
     preview: false,
     payload: { title: 'Draft zapisu księgowego: faktura FV/2026/12/0412', description: 'Zapis na kontach kosztów i rozrachunków, do zatwierdzenia przez księgową.', due: '2026-12-10' },
   },
   {
     ref: 'zatrudnienie-agenta-windykacji',
-    type: 'intent.task.create',
+    type: INTENT_TASK_CREATE,
     taint: 'trusted',
     preview: false,
     payload: { title: 'Zatrudnienie agenta AI: Asystent windykacji', description: 'Szkic roli z wywiadu SIPOC, persona i akredytacje do zatwierdzenia przez człowieka.', due: '2026-12-11' },
   },
   {
     ref: 'kampania-newsletter-12',
-    type: 'intent.email.draft_reply',
+    type: INTENT_EMAIL_DRAFT_REPLY,
     taint: 'internal',
     preview: true,
     payload: {
@@ -214,7 +215,7 @@ export const COMPANY_ITEMS: readonly Row[] = [
   },
   {
     ref: 'erp-kwarantanna-2',
-    type: 'intent.task.create',
+    type: INTENT_TASK_CREATE,
     taint: 'internal',
     preview: false,
     payload: { title: 'Import z ERP: 2 rekordy w kwarantannie', description: 'Rozbieżność NIP kontrahenta, sprawdź i zdecyduj.', due: '2026-12-10' },

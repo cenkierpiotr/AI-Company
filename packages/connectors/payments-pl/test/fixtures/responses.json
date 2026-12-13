@@ -1,0 +1,15 @@
+{
+  "p24_register_ok": { "data": { "token": "tok_abc123" }, "transactionId": "abc123", "url": "https://secure.przelewy24.pl/trnRequest/tok_abc123" },
+  "p24_status_new": { "status": "NEW" },
+  "p24_status_verified": { "status": "PAYMENT_VERIFIED" },
+  "p24_verify_ok": { "status": "SUCCESS" },
+  "p24_status_expired": { "status": "EXPIRED" },
+  "p24_error": { "status": "ERROR", "code": "INVALID_REQUEST" },
+  "payu_token": { "access_token": "atk_abc", "expires_in": 3600 },
+  "payu_order_ok": { "orderId": "o_123", "redirectUri": "https://merch-prod.snd.payu.com/redirect/o_123", "status": "NEW", "extOrderId": "INV-1" },
+  "payu_order_get_paid": { "status": "COMPLETED" },
+  "payu_order_get_new": { "status": "NEW" },
+  "payu_refund_ok": { "refund": { "refundId": "rf_1", "status": "COMPLETED", "amount": "123.00" } },
+  "payu_error": { "status": "ERROR", "code": "BAD_REQUEST" },
+  "event_bad": { "id": "x" }
+}

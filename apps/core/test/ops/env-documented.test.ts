@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { MODULE_FLAGS } from '../../src/module-flags.js';
+import { CONNECTOR_FLAGS, MODULE_FLAGS } from '../../src/module-flags.js';
 
 // Pada, gdy kod core/mcp-server czyta zmienną ENV nieopisaną w docs/operator/zmienne-srodowiskowe.md.
 const ROOT = resolve(__dirname, '../../../..');
@@ -49,6 +49,18 @@ describe('zmienne ENV są opisane w dokumentacji operatora', () => {
       const c = readFileSync(join(ROOT, f), 'utf8');
       const missing = MODULE_FLAGS.map((m) => m.flag).filter((v) => !c.includes(`${v}${sep}`));
       expect(missing, f).toEqual([]);
+    }
+  });
+
+  it('flagi konektorow IN/OUT sa opisane, w compose i w staging (domyslnie 0)', () => {
+    const names = [...CONNECTOR_FLAGS, 'ACOS_WEBHOOKS_IN_ENABLED'];
+    expect(names.filter((v) => !DOC.includes(`\`${v}\``))).toEqual([]);
+    for (const [f, sep] of [
+      ['infra/compose/app-defaults.env', '=0'],
+      ['infra/compose/docker-compose.staging.yml', ':-0}'],
+    ] as const) {
+      const c = readFileSync(join(ROOT, f), 'utf8');
+      expect(names.filter((v) => !c.includes(v) || !c.includes(sep)), f).toEqual([]);
     }
   });
 });

@@ -4,6 +4,19 @@ const SEGMENT = /^[a-z][a-z0-9_]*$/;
 export const AUDIT_SUBJECT = 'audit';
 export const DLQ_GUARDRAILS = 'dlq.guardrails';
 export const DLQ_INTENT = 'dlq.intent';
+// Typy intencji (koperta.type) uzywane w mapowaniu kategorii zatwierdzen i danych demo.
+export const INTENT_INTERNAL_SEND = 'intent.internal.send';
+export const INTENT_EMAIL_DRAFT_NEW = 'intent.email.draft_new';
+export const INTENT_EMAIL_DRAFT_REPLY = 'intent.email.draft_reply';
+export const INTENT_PAYMENT_PREPARE = 'intent.payment.prepare';
+export const INTENT_TASK_CREATE = 'intent.task.create';
+export const INTENT_KSEF_SEND = 'intent.ksef.send';
+export const INTENT_TAX_FILE = 'intent.tax.file';
+export const INTENT_PUBLICATION_PUBLISH = 'intent.publication.publish';
+export const INTENT_CONTRACT_DRAFT = 'intent.contract.draft';
+export const INTENT_HR_HIRE = 'intent.hr.hire';
+export const INTENT_DATA_DELETE = 'intent.data.delete';
+export const INTENT_KB_TAG = 'intent.kb.tag';
 export const EVT_TASK_STEP = 'evt.task.step';
 // Wiadomosc wewnetrzna (M2-T05): koperta z causation_depth; produkuje ja wylacznie core po przejsciu policy.
 export const EVT_INTERNAL_MESSAGE = 'evt.internal.message';
@@ -14,6 +27,10 @@ export const INTENT_FILTER_SUBJECT = 'intent.>';
 export const EVT_FILTER_SUBJECT = 'evt.>';
 export const EVT_LEAD_RECEIVED = 'evt.lead.received';
 export const EVT_ORDER_PLACED = 'evt.order.placed';
+// Konektory IN (sklepy, poczta): zdarzenia przychodzace z zewnatrz, zawsze taint=untrusted.
+export const EVT_ORDER_RECEIVED = 'evt.order.received';
+export const EVT_MAIL_RECEIVED = 'evt.mail.received';
+export const EVT_SMS_DLR = 'evt.sms.dlr';
 
 // Jedyny dozwolony ksztalt tematu: audit | dlq.<x> | (evt|cmd|intent).<a>.<b>.
 export const SUBJECT_PATTERN =

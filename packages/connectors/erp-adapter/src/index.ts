@@ -11,3 +11,7 @@ export * from './pipeline/clock.js';
 export * from './pipeline/retry.js';
 export * from './pipeline/rate-limit.js';
 export * from './pipeline/import.js';
+// Z1: manifest konektora ERP odczyt (reszta modulu read/ pozostaje pod sciezka src/read, bez kolizji nazw).
+export { connectorManifest as erpReadManifest } from './read/manifest.js';
+// Alias zgodny ze wzorcem pozostalych paczek (rejestr czyta `connectorManifest`); `erpReadManifest` zostaje bez zmian.
+export { connectorManifest } from './read/manifest.js';

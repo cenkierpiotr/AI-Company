@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ConnectorApiError, mapHttpError, type Connector, type HttpTransport } from '@acos/connector-sdk';
+import { ConnectorApiError, FetchHttpTransport, mapHttpError, type Connector, type HttpTransport } from '@acos/connector-sdk';
 
 /** Wynik wyszukania podmiotu na Bialej Liscie VAT (MF, wl-api.mf.gov.pl). */
 export interface WhitelistSubject {
@@ -84,4 +84,18 @@ export class WhitelistConnector implements Connector, WhitelistLookup {
     const r = await this.get(`/api/search/nip/${nip}?date=${date}`, SearchResp, 'search');
     return r.result.subject;
   }
+}
+
+export { connectorManifest } from './manifest.js';
+
+export const WHITELIST_BASE_URL = 'https://wl-api.mf.gov.pl';
+
+/** Fabryka: realny transport (FetchHttpTransport, timeout 20 s, redirect tylko w obrebie hosta). */
+export function createWhitelistConnector(opts: { fetchImpl?: typeof fetch } = {}): WhitelistConnector {
+  return new WhitelistConnector({
+    transport: new FetchHttpTransport(WHITELIST_BASE_URL, {
+      timeoutMs: 20_000,
+      ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}),
+    }),
+  });
 }

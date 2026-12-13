@@ -1,0 +1,8 @@
+{
+  "_source": "https://docs.stripe.com/api/checkout/sessions/create ; https://docs.stripe.com/api/refunds/create ; odczyt 2026-12-12; identyfikatory skrocone",
+  "session_open": {"id": "cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u", "object": "checkout.session", "mode": "payment", "payment_intent": null, "payment_status": "unpaid", "status": "open", "url": "https://checkout.stripe.com/c/pay/cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u#fid"},
+  "session_paid": {"id": "cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u", "object": "checkout.session", "mode": "payment", "payment_intent": "pi_3MtwBwLkdIwHu7ix28a3tqPa", "payment_status": "paid", "status": "complete", "url": null},
+  "refund_ok": {"id": "re_1Nispe2eZvKYlo2Cd31jOCgZ", "object": "refund", "amount": 1000, "payment_intent": "pi_3MtwBwLkdIwHu7ix28a3tqPa", "status": "succeeded"},
+  "error_invalid": {"error": {"type": "invalid_request_error", "message": "Invalid request"}},
+  "event_completed": {"id": "evt_1NG8Du2eZvKYlo2CUI8iAcsN", "object": "event", "type": "checkout.session.completed", "data": {"object": {"id": "cs_test_a11YYufWQzNY63zpQ6QSNRQhkUpVph4WRmzW0zWJO2znZKdVujZ0N0S22u", "client_reference_id": "INV-1"}}}
+}

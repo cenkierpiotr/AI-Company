@@ -153,7 +153,13 @@ describe('przesylka: szkic i zatwierdzenie', () => {
   });
 
   it('blad przewoznika: CARRIER_FAILED, przesylka zostaje szkicem', async () => {
-    const failing: CarrierPort = { requestPickup: async () => Promise.reject(new Error('503')), getStatus: async () => 'unknown' };
+    const failing: CarrierPort = {
+      requestPickup: async () => Promise.reject(new Error('503')),
+      getStatus: async () => 'unknown',
+      createShipment: async () => Promise.reject(new Error('503')),
+      getLabel: async () => Promise.reject(new Error('503')),
+      track: async () => [],
+    };
     const s = setup(failing);
     const sh = await draftShipment(s);
     expect(await code(s.svc.approveShipment(HUMAN, sh.id))).toBe('CARRIER_FAILED');

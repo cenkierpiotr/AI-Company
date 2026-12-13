@@ -89,6 +89,28 @@ if (process.env['E2E_SEED_COMPANY'] === '1') {
   await mod.seedMediumCompany({ accounts, inbox, passwordHash });
 }
 if (DEMO) {
+  // Metryki decyzji do nagrań (tylko demo): syntetyczne, deterministyczne wiersze zamiast zer (bez osób, bez kwot).
+  type Row = Awaited<ReturnType<typeof inbox.metricRows>>[number];
+  const base = Date.parse('2026-12-05T08:00:00.000Z');
+  const rows: Row[] = [];
+  for (let i = 0; i < 128; i += 1) {
+    const control = i % 11 === 0;
+    const outcome: Row['outcome'] = control ? (i % 66 === 0 ? 'control_missed' : 'control_caught') : i % 11 === 5 ? 'edited' : i % 17 === 3 ? 'rejected' : 'approved';
+    const ms = 22_000 + ((i * 7919) % 31) * 1000;
+    const decidedAt = new Date(base + i * 240_000);
+    rows.push({
+      zone: i % 5 === 0 ? 'critical' : i % 5 < 3 ? 'attention' : 'routine',
+      shownAt: new Date(decidedAt.getTime() - ms),
+      decidedAt,
+      expandedSections: i % 3,
+      outcome,
+      controlItem: control,
+      auditSample: i % 16 === 0,
+    });
+  }
+  inbox.metricRows = async () => rows;
+}
+if (DEMO) {
   // Historia zadania pokazowego (obieg faktury), widoczna w widoku postępu.
   const t = '44444444-4444-4444-8444-444444444444';
   emitStep(t, 1, 'tool_call', 'Pobrano fakturę z KSeF');

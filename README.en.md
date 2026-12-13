@@ -310,6 +310,44 @@ Install with `infra/install/install.sh` (manually `infra/bootstrap/bootstrap.sh`
 
 REST in `apps/core` (Fastify), contracts in `packages/contracts`. `apps/mcp-server` (`acos-mcp`) exposes tools such as `tasks_list`, `knowledge_query`, `domain_list_modules`, `domain_query`. Output Engine: adapters, webhooks, MCP clients and SaaS integrations.
 
+### IN/OUT connectors
+
+Status of all connectors: **built to the documentation, not verified live**. Clients and contract tests are based on examples from the providers' official documentation; nothing has been sent to a real service. Every connector is off by default (only the flag set to `=1` enables it), works in draft mode, and execution requires a gate and a reference to a human decision. Details: [docs/connectors/README.md](docs/connectors/README.md), [process matrix](docs/connectors/MACIERZ-PROCESOW.md).
+
+| Connector | Direction | Flag | Processes |
+|---|---|---|---|
+| [bank-draft](docs/connectors/bank-draft.md) | OUT | `ACOS_BANK_DRAFT_ENABLED` | p2p, payroll-monthly |
+| [bank-exec](docs/connectors/bank-exec.md) | OUT | `ACOS_BANK_EXEC_ENABLED` | p2p, payroll-monthly |
+| [bank-statements](docs/connectors/bank-statements.md) | IN | `ACOS_BANK_STATEMENTS_ENABLED` | order-to-cash, collections, accounting-close |
+| [calendar](docs/connectors/calendar.md) | IN/OUT | `ACOS_CALENDAR_ENABLED` | investor-relations |
+| [carrier-dhl-ups](docs/connectors/carrier-dhl-ups.md) | OUT | `ACOS_CARRIER_DHLUPS_ENABLED` | logistics-fulfilment |
+| [carrier-dpd-gls](docs/connectors/carrier-dpd-gls.md) | OUT | `ACOS_CARRIER_DPDGLS_ENABLED` | logistics-fulfilment |
+| [carrier-inpost](docs/connectors/carrier-inpost.md) | OUT | `ACOS_CARRIER_INPOST_ENABLED` | logistics-fulfilment |
+| [crm-saas](docs/connectors/crm-saas.md) | IN/OUT | `ACOS_CRM_SAAS_ENABLED` | sales-lead, crm-data-hygiene, support-ticket, itsm-change |
+| [edeklaracje](docs/connectors/edeklaracje.md) | OUT | `ACOS_EDEKLARACJE_ENABLED` | authority-filing |
+| [erp-extra](docs/connectors/erp-extra.md) | OUT | `ACOS_ERP_EXTRA_ENABLED` | order-to-cash, service-billing-invoice-draft |
+| [erp-read](docs/connectors/erp-read.md) | IN | `ACOS_ERP_READ_ENABLED` | order-to-cash, collections, accounting-close, p2p |
+| [esign](docs/connectors/esign.md) | OUT | `ACOS_ESIGN_ENABLED` | legal-contract, board-resolution, hr-recruitment |
+| [gus](docs/connectors/gus.md) | IN | `ACOS_GUS_ENABLED` | company-profile, sales-lead, p2p |
+| [helpdesk-saas](docs/connectors/helpdesk-saas.md) | IN/OUT | `ACOS_HELPDESK_SAAS_ENABLED` | support-ticket, itsm-change, sales-lead, crm-data-hygiene |
+| [imap-in](docs/connectors/imap-in.md) | IN | `ACOS_IMAP_IN_ENABLED` | p2p, sales-lead, support-ticket |
+| [jpk](docs/connectors/jpk.md) | OUT | `ACOS_JPK_ENABLED` | authority-filing |
+| [ksef-write](docs/connectors/ksef-write.md) | OUT | `ACOS_KSEF_WRITE_ENABLED` | order-to-cash |
+| [messengers](docs/connectors/messengers.md) | OUT | `ACOS_MESSENGERS_ENABLED` | order-to-cash, collections |
+| [payments-pl](docs/connectors/payments-pl.md) | OUT | `ACOS_PAYMENTS_PL_ENABLED` | order-to-cash, collections |
+| [payments-stripe](docs/connectors/payments-stripe.md) | OUT | `ACOS_PAYMENTS_STRIPE_ENABLED` | order-to-cash, collections |
+| [publish](docs/connectors/publish.md) | OUT | `ACOS_PUBLISH_ENABLED` | marketing-campaign, press-release, knowledge-publish, policies-publish |
+| [registries](docs/connectors/registries.md) | IN/OUT | `ACOS_REGISTRIES_ENABLED` | company-profile |
+| [shop-market](docs/connectors/shop-market.md) | IN/OUT | `ACOS_SHOP_MARKET_ENABLED` | order-to-cash, logistics-fulfilment |
+| [shop-oss](docs/connectors/shop-oss.md) | IN/OUT | `ACOS_SHOP_OSS_ENABLED` | order-to-cash, logistics-fulfilment |
+| [sms-gateway](docs/connectors/sms-gateway.md) | OUT | `ACOS_SMS_GATEWAY_ENABLED` | order-to-cash, collections |
+| [storage-ext](docs/connectors/storage-ext.md) | IN/OUT | `ACOS_STORAGE_EXT_ENABLED` | legal-contract, board-resolution, hr-recruitment, knowledge-publish |
+| [vies](docs/connectors/vies.md) | IN | `ACOS_VIES_ENABLED` | p2p, order-to-cash, company-profile |
+| [whitelist](docs/connectors/whitelist.md) | IN | `ACOS_WHITELIST_ENABLED` | p2p, collections, company-profile |
+| [zus](docs/connectors/zus.md) | IN | `ACOS_ZUS_ENABLED` | payroll-monthly, authority-filing |
+
+Receiving inbound webhooks is enabled by `ACOS_WEBHOOKS_IN_ENABLED=1` ([webhooks-in](docs/connectors/webhooks-in.md)).
+
 ### Roadmap
 
 - [x] Configurable approval policies (action category x agent x threshold x mode, presets Full freedom, Balanced, Cautious): implemented, the `approval_policies` flag is off by default on existing instances until dogfooding ends ([ADR-0025](docs/adr/0025-polityki-akceptacji.md), specification).

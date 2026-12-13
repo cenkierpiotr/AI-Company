@@ -85,3 +85,7 @@ export class FakeEdeklaracjaConnector implements Connector, EdeklaracjaPort {
     return r;
   }
 }
+
+export * from "./gate.js";
+export * from "./http-connector.js";
+export { connectorManifest } from "./manifest.js";

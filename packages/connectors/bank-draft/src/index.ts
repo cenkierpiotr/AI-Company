@@ -2,6 +2,10 @@ import { createHash } from 'node:crypto';
 import { assertMode, type Connector } from '@acos/connector-sdk';
 
 /** Metadane kompensacji: szkic platnosci cofa sie wylacznie przez anulowanie. */
+export * from './pain001.js';
+export * from './iban.js';
+export { connectorManifest } from './manifest.js';
+
 export const COMPENSATED_BY = 'cancel_payment_draft' as const;
 
 export interface BankDraftRequest {

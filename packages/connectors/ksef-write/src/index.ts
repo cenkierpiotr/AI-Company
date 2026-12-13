@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { assertMode, type Connector, type ModeGates } from '@acos/connector-sdk';
 import type { BlobStore } from '@acos/storage';
 
-export type KsefWriteErrorCode = 'NOT_APPROVED' | 'NIGHT_QUIET' | 'UNKNOWN_SUBMISSION' | 'ALREADY_CORRECTED' | 'REJECTED' | 'NO_TOKEN';
+export type KsefWriteErrorCode = 'NOT_APPROVED' | 'NIGHT_QUIET' | 'UNKNOWN_SUBMISSION' | 'ALREADY_CORRECTED' | 'REJECTED' | 'NO_TOKEN' | 'PROCESSING_TIMEOUT';
 
 export class KsefWriteError extends Error {
   constructor(
@@ -149,3 +149,7 @@ export class KsefWriteConnector implements Connector, KsefWritePort {
     return sub;
   }
 }
+
+export * from './fa3-check.js';
+export * from './http-transport.js';
+export { connectorManifest } from './manifest.js';

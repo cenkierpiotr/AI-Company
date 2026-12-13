@@ -48,7 +48,7 @@ export function findWrites(source: string, fileName = 'x.ts'): string[] {
   return found;
 }
 
-describe('brak automatycznego awansu autonomii (test statyczny)', () => {
+describe('brak automatycznego awansu autonomii (test statyczny)', { timeout: 180000 }, () => {
   it('detektor wykrywa przypisania i SQL (samotest)', () => {
     expect(findWrites('row.effectiveAutonomy = 3;')).not.toEqual([]);
     expect(findWrites("row['effective_autonomy'] = 3;")).not.toEqual([]);

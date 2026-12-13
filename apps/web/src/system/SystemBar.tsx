@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { SystemClock } from '@acos/contracts';
 import { ApiRequestError, apiFetch } from '../api/client';
 
 export interface SystemState {
@@ -82,7 +83,7 @@ export function SystemBar({ isAdmin }: { isAdmin: boolean }) {
   const load = useCallback(async () => {
     try {
       setState(await apiFetch<SystemState>('/api/v1/system/state'));
-      setLastOk(Date.now());
+      setLastOk(new SystemClock().nowMs());
       setFailure(undefined);
       failures.current = 0;
     } catch (e) {

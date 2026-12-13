@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ConnectorApiError, mapHttpError, type Connector, type HttpTransport } from '@acos/connector-sdk';
+import { ConnectorApiError, FetchHttpTransport, mapHttpError, type Connector, type HttpTransport } from '@acos/connector-sdk';
 
 export interface ViesResult {
   valid: boolean;
@@ -59,4 +59,18 @@ export class ViesConnector implements Connector, ViesLookup {
     const name = p.data.name && p.data.name !== '---' ? p.data.name : null;
     return { valid: p.data.isValid, name };
   }
+}
+
+export { connectorManifest } from './manifest.js';
+
+export const VIES_BASE_URL = 'https://ec.europa.eu';
+
+/** Fabryka: realny transport (FetchHttpTransport, timeout 20 s, redirect tylko w obrebie hosta). */
+export function createViesConnector(opts: { fetchImpl?: typeof fetch } = {}): ViesConnector {
+  return new ViesConnector({
+    transport: new FetchHttpTransport(VIES_BASE_URL, {
+      timeoutMs: 20_000,
+      ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}),
+    }),
+  });
 }

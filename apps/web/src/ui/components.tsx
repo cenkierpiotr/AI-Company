@@ -71,7 +71,6 @@ export function AgentAvatar({ id, name, size = 'md', status, gender, eager, deco
   const px = size === 'xl' ? 96 : size === 'lg' ? 64 : size === 'md' ? 40 : 32;
   return (
     <span className={`ui-avatar ui-avatar-${size}`} data-kind="ai" data-portrait={idn.n}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={portraitSrc(idn.n, px > 48 ? 192 : 96)}
         srcSet={`${portraitSrc(idn.n, 96)} 96w, ${portraitSrc(idn.n, 192)} 192w`}

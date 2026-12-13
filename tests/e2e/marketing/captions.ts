@@ -19,4 +19,4 @@ export const CAPTIONS: Record<string, FilmCaptions> = {
   '12-windykacja-ksiegowosc': { title: 'Windykacja i księgowość jako szkice', hook: 'Monit do dłużnika wychodzi dopiero po Twoim tak', steps: ['Należności przeterminowane na dziś', 'Monit przygotowany jako szkic e-mail', 'Zatwierdzenie przez księgową', 'Zapis księgowy też jako draft do akceptacji'] },
   '13-ustawienia-i-role': { title: 'Ustawienia, integracje i role', hook: 'Integracje włączasz świadomie, wszystko jest domyślnie wyłączone', steps: ['Administrator otwiera Ustawienia', 'Przełączniki integracji, każda zmiana w audycie', 'Zwykły użytkownik widzi mniejsze menu', 'Bez uprawnień administratora dostęp odrzucony'] },
 };
-export const CTA = { title: 'Zobacz AI Company OS w akcji', sub: 'Prezentacja produktu i nagrania z fikcyjnej firmy' };
+export const CTA = { title: 'Zobacz, jak działa AI Company OS', sub: 'Prezentacja produktu i nagrania z fikcyjnej firmy' };

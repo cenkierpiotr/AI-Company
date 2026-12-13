@@ -72,20 +72,44 @@ export async function install(ctx: BrowserContext): Promise<void> {
       const t = document.createElement('div');
       t.id = 'mk-caption';
       t.style.cssText = 'position:fixed;z-index:2147483647;left:50%;bottom:36px;transform:translateX(-50%);max-width:86vw;padding:14px 30px;border-radius:14px;background:rgba(15,23,42,.95);color:#fff;font:700 44px system-ui,sans-serif;text-align:center;pointer-events:none;display:none';
+      const pend = (window as unknown as { __mkCap?: string }).__mkCap;
+      if (pend) {
+        t.textContent = pend;
+        t.style.display = 'block';
+      }
       document.body.append(c, t);
       addEventListener('mousemove', (e) => {
         c.style.left = `${e.clientX}px`;
         c.style.top = `${e.clientY}px`;
       }, true);
     };
+    // Nagrania: nazwa produktu zostaje AI Company OS, ale bez kwot i walut (decyzja właściciela). Tylko harness nagrań, produkt bez zmian.
+    const scrub = (): void => {
+      if (!document.body) return;
+      // Przejściowy błąd pobrania stanu systemu: nie pokazuj komunikatu o błędzie w nagraniu (miejsce zostaje).
+      const sb = document.querySelector<HTMLElement>('.systembar');
+      if (sb) sb.style.visibility = /niedostępny/.test(sb.textContent ?? '') ? 'hidden' : '';
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        const v = n.nodeValue ?? '';
+        if (/\d[\d\s.,]*\s?(zł|PLN|jednostki)/.test(v)) n.nodeValue = v.replace(/\d[\d\s.,]*\s?(zł|PLN|jednostki)/g, '\u2013');
+      }
+    };
+    addEventListener('DOMContentLoaded', () => {
+      scrub();
+      new MutationObserver(scrub).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    });
     addEventListener('DOMContentLoaded', boot);
     setInterval(boot, 500);
   });
 }
 
 export async function caption(page: Page, text: string | undefined): Promise<void> {
+  // Element napisu powstaje po załadowaniu strony: poczekaj na niego (inaczej napis ginie po nawigacji), a tekst zapamiętaj na wypadek odtworzenia elementu.
+  await page.waitForFunction(() => Boolean(document.getElementById('mk-caption')), undefined, { timeout: 5000 }).catch(() => undefined);
   await page
     .evaluate((t) => {
+      (window as unknown as { __mkCap?: string }).__mkCap = t ?? '';
       const el = document.getElementById('mk-caption');
       if (!el) return;
       el.textContent = t ?? '';
@@ -125,7 +149,15 @@ async function runSteps(film: Film, ctx: Ctx, onShot: (name: string) => Promise<
   let active: number | undefined;
   for (const s of film.steps) {
     try {
-      if (s.as) await login(ctx.page, s.as);
+      if (s.as) {
+        // Zmiana persony: napis znika (nie wisi nad logowaniem/pulpitem).
+        if (ctx.mode === 'video' && active !== undefined) {
+          await caption(ctx.page, undefined);
+          mark?.(`x${active}`);
+          active = undefined;
+        }
+        await login(ctx.page, s.as);
+      }
       if (s.go) {
         // Przy zmianie ekranu stary napis znika od razu (znacznik x<i>), żeby nie wisiał nad innym ekranem.
         if (ctx.mode === 'video' && active !== undefined) {
@@ -136,7 +168,9 @@ async function runSteps(film: Film, ctx: Ctx, onShot: (name: string) => Promise<
         // 'domcontentloaded': przy obciążonej maszynie zdarzenie 'load' spóźnia się o kilka sekund względem widocznego ekranu.
         await ctx.page.goto(`${BASE}${s.go}`, { waitUntil: 'domcontentloaded' });
         // Nie nagrywaj pustych ekranów: czekaj aż zniknie komunikat ładowania.
-        await ctx.page.waitForFunction(() => !/Wczytywanie|Przygotowywanie/.test(document.body.innerText), undefined, { timeout: 10_000 }).catch(() => undefined);
+        await ctx.page
+          .waitForFunction(() => !/Wczytywanie|Przygotowywanie/.test(document.body.innerText) && (location.pathname === '/login' || /Kill-switch/.test(document.body.innerText)), undefined, { timeout: 15_000 })
+          .catch(() => undefined);
       }
       if (s.ready) await ctx.page.getByText(s.ready).first().waitFor({ state: 'visible', timeout: 10_000 }).catch(() => undefined);
       if (first && ctx.mode === 'video') await caption(ctx.page, caps?.hook);
@@ -227,6 +261,14 @@ export async function recordPortrait(browser: Browser, film: Film): Promise<bool
     recordVideo: { dir: tmp, size: { width: 1080, height: 1920 } },
   });
   await install(ctx);
+  // Rolka: napis dodaje montaż (ffmpeg); napis ze strony byłby przycięty, więc go ukrywamy.
+  await ctx.addInitScript(() => {
+    try {
+      const sh = new CSSStyleSheet();
+      sh.replaceSync('#mk-caption{display:none !important}');
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sh];
+    } catch { /* brak wsparcia */ }
+  });
   const page = await ctx.newPage();
   const t0 = Date.now();
   const marks: Record<string, number> = {};

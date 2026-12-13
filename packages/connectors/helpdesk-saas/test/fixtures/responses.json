@@ -1,0 +1,69 @@
+{
+  "_source": "Examples from official API docs (Zendesk, Freshdesk, Jira, Teams). Read 2026-12-12. No live call made; fixtures are doc examples only.",
+
+  "zendeskTicket": {
+    "id": 1000000000001,
+    "subject": "My printer is on fire!",
+    "status": "open",
+    "priority": "urgent",
+    "requester_id": 20978392,
+    "updated_at": "2026-12-10T09:00:00Z",
+    "url": "https://example.zendesk.com/api/v2/tickets/1000000000001"
+  },
+  "zendeskCreated": {
+    "ticket": {
+      "id": 1000000000999,
+      "subject": "My printer is on fire!",
+      "status": "open",
+      "priority": "urgent",
+      "requester_id": 20978392,
+      "updated_at": "2026-12-10T09:00:00Z",
+      "url": "https://example.zendesk.com/api/v2/tickets/1000000000999"
+    },
+    "audit": { "events": [] }
+  },
+  "zendeskComment": { "id": 42, "body": "The smoke is very colorful." },
+  "zendeskList": { "tickets": [ { "id": 1000000000001, "subject": "Ticket one", "status": "new", "updated_at": "2026-12-01T09:00:00Z" } ] },
+
+  "freshdeskTicket": {
+    "id": 10001,
+    "subject": "Cannot login",
+    "status": 2,
+    "priority": 2,
+    "requester_email": "jan@firma.pl",
+    "updated_at": "2026-12-09T10:00:00Z"
+  },
+  "freshdeskCreated": {
+    "id": 10002,
+    "subject": "Cannot login",
+    "description_text": "Cannot login",
+    "status": 2,
+    "priority": 2,
+    "requester_email": "jan@firma.pl",
+    "updated_at": "2026-12-09T10:00:00Z"
+  },
+  "freshdeskComment": { "id": 5001 },
+  "freshdeskList": [ { "id": 10001, "subject": "Cannot login", "status": 2, "requester_email": "jan@firma.pl", "updated_at": "2026-12-09T10:00:00Z" } ],
+
+  "jiraCreated": {
+    "id": "10000",
+    "key": "ITSM-1",
+    "self": "https://example.atlassian.net/rest/api/3/issue/10000",
+    "fields": {
+      "summary": "Change Request: swap the router",
+      "description": "Swap the core router at the night window.",
+      "status": { "name": "To Do" },
+      "issuetype": { "name": "Change Request" },
+      "priority": { "name": "High" },
+      "reporter": { "emailAddress": "it@firma.pl" }
+    }
+  },
+  "jiraComment": { "id": "10000", "comment": { "author": { "name": "it" } } },
+  "jiraList": {
+    "issues": [
+      { "id": "10000", "key": "ITSM-1", "fields": { "summary": "Change request", "status": { "name": "In Progress" }, "priority": { "name": "High" }, "reporter": { "emailAddress": "it@firma.pl" } } }
+    ]
+  },
+
+  "teamsOk": "1"
+}

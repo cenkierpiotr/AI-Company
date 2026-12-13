@@ -1,0 +1,8 @@
+<!-- Zrodlo: ZUS, EWD Specyfikacja We/Wy v2.25, rozdz. 2.1 "Struktura KEDU" (prolog kolekcji),
+     https://bip.zus.pl/documents/493361/12629824/WS_2024.12.20_M0704_E02_EWD_Specyfikacja_We_Wy_2.25.pdf/6b58d56c-9639-588a-77d8-3f37ba1915ab
+     odczyt 2026-12-12. -->
+<?xml version="1.0" encoding="UTF-8"?>
+<KEDU wersja_schematu="1" xmlns="http://www.zus.pl/2024/KEDU_5_6"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://www.zus.pl/2024/KEDU_5_6 kedu_5_6.xsd">
+</KEDU>

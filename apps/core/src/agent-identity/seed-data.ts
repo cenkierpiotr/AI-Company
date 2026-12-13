@@ -31,7 +31,7 @@ export interface Department {
   titles: string[];
 }
 
-// Katalog dzialow na bazie docs/mapa-dzialow-i-osob.md oraz katalogow agents/**. Wagi okreslaja udzial w populacji.
+// Katalog dzialow na bazie (dokument roboczy, poza tym repozytorium) oraz katalogow agents/**. Wagi okreslaja udzial w populacji.
 export const DEPARTMENTS: Department[] = [
   { code: 'zakupy', name: 'Zakupy (P2P)', weight: 7, titles: ['Specjalista ds. zakupów', 'Starszy specjalista ds. zakupów', 'Analityk dostawców', 'Koordynator zamówień', 'Kierownik zespołu zakupów'] },
   { code: 'ksiegowosc', name: 'Księgowość', weight: 8, titles: ['Księgowy', 'Starszy księgowy', 'Specjalista ds. VAT i JPK', 'Specjalista ds. rozrachunków', 'Główny księgowy zespołu'] },

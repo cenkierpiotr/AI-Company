@@ -11,6 +11,8 @@ export default tseslint.config(
     // tego wpisu nie przechodzilyby przez te reguly).
     files: ['**/*.{ts,tsx}'],
     rules: {
+      // Parametry/zmienne z prefiksem "_" sa celowo nieuzywane (sygnatury portow).
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }],
       // Jedna prawda o czasie: wylacznie Clock (packages/testing, instance-clock).
       'no-restricted-syntax': [
         'error',

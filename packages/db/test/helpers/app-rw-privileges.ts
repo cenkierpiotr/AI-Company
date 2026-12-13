@@ -85,6 +85,13 @@ export const APP_RW_DELETE_TABLE_LEVEL: readonly string[] = [
 
 /** Reszta: tylko SELECT/INSERT (+ ewentualnie kolumnowy GRANT UPDATE), bez UPDATE/DELETE/TRUNCATE na poziomie tabeli. */
 export const APP_RW_APPEND_ONLY: readonly string[] = [
+  // 0600: SELECT, INSERT oraz UPDATE tylko na wskazanych kolumnach (bez UPDATE na poziomie tabeli).
+  'approval_policies',
+  'approval_policy_history',
+  'approval_presets',
+  'approval_limits',
+  'approval_consents',
+  'approval_auto_actions',
   'kill_switch_cosign',
   'feature_settings',
   'adversarial_runs',
@@ -184,7 +191,9 @@ export const APP_RW_APPEND_ONLY: readonly string[] = [
   'ia_findings',
   'ia_reports',
   'idempotency_keys',
+  'imap_checkpoints',
   'import_batches',
+  'inbound_webhook_dedup',
   'inbox_drafts',
   'industry_apply_log',
   'ins_claims',

@@ -15,7 +15,6 @@ import { approveLabel, effectSentence, humanTitle, sourceRows } from './summary'
 import { XP_PER_DECISION, emitXp } from '../ui/xp-events';
 import { playSound } from '../ui/sound';
 import { AgentChip, Badge, EmptyState, ProgressBar } from '../ui/components';
-import { intentLabel } from '../ui/labels';
 import { ZoneList, type ListEntry } from './ZoneList';
 import { ZONE_LABELS, ZONE_ORDER, effectiveZone, type Zone } from './zones';
 

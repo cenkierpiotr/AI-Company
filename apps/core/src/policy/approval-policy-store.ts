@@ -1,4 +1,4 @@
-import type { ActionCategory, ApprovalLimitInput, ApprovalMode, ApprovalPolicy, ApprovalPolicyInput } from '@acos/contracts';
+import { SystemClock, type ActionCategory, ApprovalLimitInput, ApprovalMode, ApprovalPolicy, ApprovalPolicyInput } from '@acos/contracts';
 import { randomUUID } from 'node:crypto';
 import type { Queryable } from '../safety/counter-store.js';
 
@@ -92,7 +92,7 @@ export class InMemoryApprovalPolicyStore implements ApprovalPolicyStore {
   fallback: ApprovalMode = 'auto';
   enforcement = true;
   writes = 0;
-  constructor(private readonly nowMs: () => number = () => Date.now()) {}
+  constructor(private readonly nowMs: () => number = () => new SystemClock().nowMs()) {}
 
   async listPolicies(): Promise<ApprovalPolicy[]> {
     return [...this.policies.values()];

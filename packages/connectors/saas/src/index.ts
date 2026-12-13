@@ -194,3 +194,4 @@ export class FakeSaasTransport implements HttpTransport {
     return { status: this.script.shift() ?? 200, headers: {}, body: '{}' };
   }
 }
+export { connectorManifest } from './manifest.js';

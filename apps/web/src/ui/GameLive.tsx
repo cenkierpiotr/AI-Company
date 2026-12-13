@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { SystemClock } from '@acos/contracts';
 import { ProgressBar } from './components';
 import { playSound } from './sound';
 import { XP_EVENT, type XpEventDetail } from './xp-events';
@@ -11,10 +12,10 @@ const QUEST = 5;
 interface Saved { level: number; day: string; today: number; streak: number; lastDay: string }
 
 function today(): string {
-  return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+  return new SystemClock().now().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
 }
 function yesterday(): string {
-  return new Date(Date.now() - 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+  return new Date(new SystemClock().nowMs() - 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
 }
 
 export function readSaved(): Saved {

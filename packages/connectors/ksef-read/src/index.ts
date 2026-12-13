@@ -11,3 +11,4 @@ export * from './export-crypto.js';
 export * from './zip.js';
 export * from './export.js';
 export * from './fake-ksef-export-server.js';
+export { connectorManifest } from './manifest.js';

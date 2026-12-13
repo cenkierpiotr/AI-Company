@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FakeCarrierConnector, pickupIdempotencyKey } from '../src/index.js';
+import { runCarrierContract } from '../src/contract.js';
 
 describe('FakeCarrierConnector', () => {
   it('tryb draft, kierunek out', () => {
@@ -35,3 +36,5 @@ describe('FakeCarrierConnector', () => {
     await expect(new FakeCarrierConnector().requestPickup({ orderRef: 'O', kind: 'outbound', parcels: 0, idempotencyKey: 'k' })).rejects.toThrow();
   });
 });
+
+runCarrierContract(() => new FakeCarrierConnector(), 'FakeCarrierConnector');

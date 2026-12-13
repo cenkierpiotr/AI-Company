@@ -1,3 +1,4 @@
+import { SystemClock } from '@acos/contracts';
 import { portraitFor, portraitSrc } from './agent-identity';
 import type { DashboardDto } from '../dashboard/model';
 
@@ -169,7 +170,7 @@ export const ZONE_ROLE: Record<OfficeZone, { m: string; f: string; area: string 
 };
 
 /** Względny czas po polsku ("5 min temu", "2 godz. temu", "wczoraj"). */
-export function timeAgo(iso: string, now: Date = new Date()): string {
+export function timeAgo(iso: string, now: Date = new SystemClock().now()): string {
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return '';
   const s = Math.max(0, Math.round((now.getTime() - t) / 1000));

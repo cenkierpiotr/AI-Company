@@ -15,6 +15,7 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@acos/connector-sdk": "workspace:*"
+    "@acos/connector-sdk": "workspace:*",
+    "@acos/contracts": "workspace:*"
   }
 }

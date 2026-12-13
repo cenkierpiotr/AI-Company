@@ -1,0 +1,39 @@
+{
+  "_zrodlo": "Fixture'y z dokumentacji publicznej API (odczyt 2026-12-12); identyfikatory skrócone/syntetyczne.",
+  "wordpress": {
+    "_url": "https://developer.wordpress.org/rest-api/reference/posts/ (odczyt 2026-12-12)",
+    "post_draft": {
+      "id": 123,
+      "link": "https://example.com/?p=123",
+      "guid": { "rendered": "https://example.com/?p=123" },
+      "title": { "rendered": "Komunikat" },
+      "content": { "rendered": "Tresc komunikatu" },
+      "status": "draft"
+    },
+    "error_invalid": { "code": "rest_invalid_param", "message": "Invalid parameter(s): status", "data": { "status": 400 } }
+  },
+  "facebook": {
+    "_url": "https://developers.facebook.com/docs/pages-api/posts (odczyt 2026-12-12)",
+    "post_response": { "id": "1234567890_9876543210" },
+    "error_oauth": { "error": { "message": "Invalid OAuth access token", "type": "OAuthException", "code": 190 } }
+  },
+  "linkedin": {
+    "_url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api?view=li-lms-2026-11 (odczyt 2026-12-12)",
+    "create_headers": { "x-restli-id": "urn:li:share:6844785523593134080", "x-restli-request-id": "abc123" },
+    "error_missing_field": {
+      "Message": "Field validation failed",
+      "message": "MISSING_FIELD: A required field is missing. Ensure all required fields such as author, visibility, distribution, and lifecycleState are present.",
+      "status": 400
+    },
+    "error_urn": {
+      "message": "INVALID_URN_TYPE: {field} value {value} must be a {urnType} URN",
+      "status": 400
+    }
+  },
+  "youtube": {
+    "_url": "https://developers.google.com/youtube/v3/docs/videos/insert oraz /docs/videos (odczyt 2026-12-12)",
+    "video_private": { "id": "dQw4w9WgXcQ", "kind": "youtube#video", "snippet": { "title": "Tydzien w danych", "description": "Opis" }, "status": { "privacyStatus": "private", "uploadStatus": "uploaded" } },
+    "error_quota": { "error": { "code": 403, "message": "The request cannot be completed because you have exceeded your quota.", "errors": [{ "reason": "quotaExceeded", "domain": "youtube.quota" }] } },
+    "error_badrequest": { "error": { "code": 400, "message": "Bad Request", "errors": [{ "reason": "badRequest" }] } }
+  }
+}

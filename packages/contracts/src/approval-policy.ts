@@ -1,4 +1,18 @@
 import { z } from 'zod';
+import {
+  INTENT_INTERNAL_SEND,
+  INTENT_EMAIL_DRAFT_NEW,
+  INTENT_EMAIL_DRAFT_REPLY,
+  INTENT_PAYMENT_PREPARE,
+  INTENT_TASK_CREATE,
+  INTENT_KSEF_SEND,
+  INTENT_TAX_FILE,
+  INTENT_PUBLICATION_PUBLISH,
+  INTENT_CONTRACT_DRAFT,
+  INTENT_HR_HIRE,
+  INTENT_DATA_DELETE,
+  INTENT_KB_TAG,
+} from './subjects.js';
 
 // Polityki akceptacji (ADR-0025): człowiek ustawia, gdzie chce akceptować akcje agentów.
 // Rejestr kategorii, tryby, schematy zod (strict) i presety jako dane. Bez zależności od core.
@@ -52,19 +66,19 @@ export const HIGH_RISK_CATEGORIES: readonly ActionCategory[] = ['payment', 'tax_
 
 // Mapowanie typu intencji na kategorię. Intencja spoza tabeli = uncategorized.
 const INTENT_CATEGORY: Readonly<Record<string, ActionCategory>> = {
-  'intent.internal.send': 'email_internal',
-  'intent.email.draft_new': 'email_external',
-  'intent.email.draft_reply': 'email_external',
-  'intent.payment.prepare': 'payment',
-  'intent.task.create': 'task_ops',
+  [INTENT_INTERNAL_SEND]: 'email_internal',
+  [INTENT_EMAIL_DRAFT_NEW]: 'email_external',
+  [INTENT_EMAIL_DRAFT_REPLY]: 'email_external',
+  [INTENT_PAYMENT_PREPARE]: 'payment',
+  [INTENT_TASK_CREATE]: 'task_ops',
   // Intencje domenowe rejestrowane przez moduły (przyszłe typy trafiają tu świadomie).
-  'intent.ksef.send': 'tax_filing',
-  'intent.tax.file': 'tax_filing',
-  'intent.publication.publish': 'publication',
-  'intent.contract.draft': 'contract_legal',
-  'intent.hr.hire': 'hr_hiring',
-  'intent.data.delete': 'data_deletion',
-  'intent.kb.tag': 'kb_housekeeping',
+  [INTENT_KSEF_SEND]: 'tax_filing',
+  [INTENT_TAX_FILE]: 'tax_filing',
+  [INTENT_PUBLICATION_PUBLISH]: 'publication',
+  [INTENT_CONTRACT_DRAFT]: 'contract_legal',
+  [INTENT_HR_HIRE]: 'hr_hiring',
+  [INTENT_DATA_DELETE]: 'data_deletion',
+  [INTENT_KB_TAG]: 'kb_housekeeping',
 };
 
 export function categoryOfIntent(type: string): ResolvedCategory {

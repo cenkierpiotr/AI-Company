@@ -85,3 +85,7 @@ export class FakeZusConnector implements Connector, ZusPort {
     return r;
   }
 }
+
+export * from './kedu.js';
+export * from './file-connector.js';
+export * from './manifest.js';

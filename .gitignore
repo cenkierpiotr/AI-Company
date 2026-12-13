@@ -27,3 +27,9 @@ docs/marketing/screens/[0-9]*-*/
 docs/marketing/screens/.gallery.json
 docs/reference/*.mp4
 docs/ui/stitch/html/
+
+# artefakty emisji tsc obok zrodel w konektorach
+packages/connectors/*/src/**/*.js
+packages/connectors/*/src/**/*.d.ts
+packages/connectors/*/src/*.js
+packages/connectors/*/src/*.d.ts

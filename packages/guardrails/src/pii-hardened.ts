@@ -36,7 +36,6 @@ export function isValidIban(s: string): boolean {
 }
 
 const ZERO_WIDTH = /[​-‏⁠⁦-⁩﻿­]/g;
-// eslint-disable-next-line no-control-regex
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g;
 
 /**

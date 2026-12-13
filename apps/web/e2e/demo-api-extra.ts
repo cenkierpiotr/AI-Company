@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { COMPANY_ITEMS } from '../../../scripts/demo/seed-medium-company.ts';
 
 type Reply = { code: (n: number) => { send: (b: unknown) => unknown }; header: (k: string, v: string) => Reply; send: (b: unknown) => unknown };
-type Handler = (req: { params: Record<string, string> }, reply: Reply) => Promise<unknown>;
+type Handler = (req: { params: Record<string, string>; body?: unknown }, reply: Reply) => Promise<unknown>;
 interface App {
   get: (path: string, h: Handler) => unknown;
   post: (path: string, h: Handler) => unknown;

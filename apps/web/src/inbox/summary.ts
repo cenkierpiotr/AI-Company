@@ -1,3 +1,4 @@
+import { SystemClock } from '@acos/contracts';
 import { buildEffectPreview } from './effect-preview';
 import { addressList, formatAmount } from './render-draft';
 import { intentLabel } from '../ui/labels';
@@ -6,7 +7,7 @@ type Payload = Record<string, unknown>;
 const str = (v: unknown): string => (typeof v === 'string' ? v : v === undefined || v === null ? '' : String(v));
 
 /** Czas wzgledny po polsku: "teraz", "9 godz. temu", "2 dni temu". */
-export function timeAgo(iso: string | undefined, now: number = Date.now()): string {
+export function timeAgo(iso: string | undefined, now: number = new SystemClock().nowMs()): string {
   if (!iso) return '';
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return '';

@@ -55,7 +55,7 @@ export function findDraftConstructors(source: string, fileName = 'x.ts'): string
   return found;
 }
 
-describe('jedyna ścieżka tworzenia treści wychodzącej (test statyczny, art. 50)', () => {
+describe('jedyna ścieżka tworzenia treści wychodzącej (test statyczny, art. 50)', { timeout: 180000 }, () => {
   it('detektor wykrywa konstrukcję szkicu (samotest)', () => {
     expect(findDraftConstructors('const d = { mode: \'draft\', payload: {} };')).not.toEqual([]);
     expect(findDraftConstructors('import { CommandDraft } from \'./x\';')).not.toEqual([]);

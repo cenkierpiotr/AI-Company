@@ -1,4 +1,4 @@
-import { categoryOfIntent, type ApprovalMode, type Envelope, type ResolvedCategory } from '@acos/contracts';
+import { SystemClock, categoryOfIntent, type ApprovalMode, type Envelope, type ResolvedCategory } from '@acos/contracts';
 import { resolveApprovalMode, type ResolvedApproval } from './approval-policy.js';
 import type { ApprovalLimit, ApprovalPolicyStore } from './approval-policy-store.js';
 import { isConsentRequired } from './hard-floors.js';
@@ -46,7 +46,7 @@ function limitFor(limits: readonly ApprovalLimit[], agentId: string, category: s
 export class StoreApprovalResolver implements ApprovalResolver {
   constructor(
     private readonly store: ApprovalPolicyStore,
-    private readonly nowMs: () => number = () => Date.now(),
+    private readonly nowMs: () => number = () => new SystemClock().nowMs(),
   ) {}
 
   async resolve(env: Envelope, agentId: string, ctx: { untrustedExecParam: boolean; killSwitchEngaged: boolean }): Promise<ApprovalResolution> {

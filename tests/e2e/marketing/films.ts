@@ -83,11 +83,11 @@ export const FILMS: Film[] = [
     id: '3-telefon-sms',
     title: 'Telefon i SMS pod kontrolą',
     steps: [
-      ...inbox('konsultantka'),
-      { go: '/zgloszenie', shot: 'zgloszenie-klienta', caption: 1 },
-      { go: '/inbox', act: pickAll(/Odpowiedź e-mail/, 'Status zgłoszenia 188'), shot: 'draft-sms', caption: 2 },
-      { act: approve, mutating: true, shot: 'wyslano', caption: 3 },
-      { go: '/ksiazka-adresowa', shot: 'kolejki-i-kontakty' },
+      // Napis 0 stoi nad formularzem zgłoszenia (przyjęcie zgłoszenia), potem skrzynka ze szkicem.
+      { as: 'konsultantka', go: '/zgloszenie', shot: 'zgloszenie-klienta', caption: 0 },
+      { go: '/inbox', act: pickAll(/Odpowiedź e-mail/, 'Status zgłoszenia 188'), shot: 'draft-sms', caption: 1 },
+      { act: approve, mutating: true, shot: 'wyslano', caption: 2 },
+      { go: '/ksiazka-adresowa', shot: 'kolejki-i-kontakty', caption: 3 },
       { go: '/zespoly', shot: 'zespol-obslugi' },
     ],
   },
@@ -106,7 +106,9 @@ export const FILMS: Film[] = [
     id: '5-szef',
     title: 'Szef widzi wszystko',
     steps: [
-      { as: 'prezeska', go: '/inbox', act: pickAll(/Zadanie/, 'Zatwierdź budżet AI', true), shot: 'budzet-ai', caption: 0 },
+      // Najpierw wybór pozycji (z hakiem na ekranie), dopiero potem napis 0: nie wisi nad inną pozycją skrzynki.
+      { as: 'prezeska', go: '/inbox', act: pickAll(/Zadanie/, 'Zatwierdź budżet AI', true) },
+      { ready: 'Zatwierdź budżet AI', act: hold(2200), shot: 'budzet-ai', caption: 0 },
       { go: '/admin/metryki', act: hold(3500), shot: 'metryki-decyzji', caption: 1 },
       { go: '/admin/ekonomia', shot: 'ekonomia-ai' },
       { go: '/zespoly', act: hold(3500), shot: 'zespoly-uprawnienia', caption: 2 },
@@ -178,7 +180,7 @@ const DAY: Array<[string, string, string, ((c: Ctx) => Promise<void>) | undefine
 FILMS.push({
   id: '8-dzien-firmy',
   title: 'Jeden dzień firmy, dziewięć ról',
-  steps: DAY.map(([as, go, shot, act], i): Step => ({ as, go, ...(act ? { act } : {}), shot: `rola-${shot}`, caption: Math.min(3, Math.floor(i / 2.3)) })),
+  steps: DAY.map(([as, go, shot, act], i): Step => ({ as, go, ...(act ? { act } : {}), shot: `rola-${shot}`, caption: Math.floor(i / 3) })).concat([{ go: '/zespoly', act: hold(2500), caption: 3 }]),
 });
 
 // Filmy 9-13 (galeria perspektyw): pulpit, AI HR, działy, windykacja i księgowość, ustawienia i role.

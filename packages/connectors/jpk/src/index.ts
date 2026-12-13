@@ -91,3 +91,8 @@ export class FakeJpkConnector implements Connector, JpkPort {
     return r;
   }
 }
+
+export * from "./v7m3.js";
+export * from "./package.js";
+export * from "./http-connector.js";
+export { connectorManifest } from "./manifest.js";

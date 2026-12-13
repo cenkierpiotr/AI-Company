@@ -1,0 +1,9 @@
+[
+  {"request":{"method":"POST","path":"/v1/documents"},"response":{"status":201,"headers":{},"body":"{\"id\":\"env-1\",\"status\":\"sent\"}"}},
+  {"request":{"method":"GET","path":"/v1/documents/env-1"},"response":{"status":200,"headers":{},"body":"{\"status\":\"completed\"}"}},
+  {"request":{"method":"GET","path":"/v1/documents/env-1/signed"},"response":{"status":200,"headers":{},"body":"{\"files\":[{\"name\":\"umowa.pdf\",\"mime\":\"application/pdf\",\"contentBase64\":\"JVBERg==\"}]}"}},
+  {"request":{"method":"GET","path":"/v1/documents/missing"},"response":{"status":404,"headers":{},"body":"{}"}},
+  {"request":{"method":"GET","path":"/v1/documents/limited"},"response":{"status":429,"headers":{"retry-after":"2"},"body":"{}"}},
+  {"request":{"method":"GET","path":"/v1/documents/limited"},"response":{"status":200,"headers":{},"body":"{\"status\":\"sent\"}"}},
+  {"request":{"method":"GET","path":"/v1/documents/broken"},"response":{"status":200,"headers":{},"body":"{\"x\":1}"}}
+]

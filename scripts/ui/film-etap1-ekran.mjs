@@ -11,7 +11,6 @@ const only = process.argv[3] ? process.argv[3].split(',') : null;
 const base = `http://127.0.0.1:${process.env.E2E_PORT ?? 3150}`;
 const browser = await chromium.launch({ executablePath: process.env.E2E_CHROMIUM ?? '/usr/bin/chromium' });
 const MASK = `(() => { const re1=/PL\\d{10,}/g, re2=/(?<![\\d.])\\d{1,3}(?:\\s?\\d{3})*[.,]\\d{2}(?![\\d.])(\\s?(PLN|zł|EUR|USD))?/gi; const run=()=>{ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ const v=n.nodeValue; const r=v.replace(re1,'PL** **** ****').replace(re2,'***'); if(r!==v) n.nodeValue=r; } }; run(); new MutationObserver(run).observe(document.body,{subtree:true,childList:true,characterData:true}); })()`;
-const T = 1000;
 // kroki: [rodzaj, arg]: wait ms | scroll px (plynnie ~1.5 s) | click tekst | hover tekst | goto sciezka
 const SPEC = {
   s02: ['/inbox', ['wait', 2500], ['scroll', 500], ['wait', 3500], ['scroll', 400], ['wait', 3500]],
